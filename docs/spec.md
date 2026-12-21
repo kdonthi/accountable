@@ -37,6 +37,10 @@ Where the intent leaves a choice open, this spec makes it and marks it **Decisio
 
 **C10. Real data in git.** `data/` must be in `.gitignore` before the first database is created, so real data never gets committed (`RUN-6`).
 
+**C11. Open deals of a deleted organization.** Kept open, they would still count in the pipeline and could stay late forever. So the delete dialog lists them and lets the user mark them Lost or keep them open (`DEL-7`).
+
+**C12. A contact who changes organization.** A deal stores its own organization, so by default it would stay behind. Sometimes the deal goes with the person and sometimes it doesn't, so the user is asked once for all of that contact's open deals (`CON-3`).
+
 # Part 1: Requirements
 
 **Scope.** A single-user sales CRM running locally, with five sections (Dashboard, Organizations, Contacts, Deals, Pipeline), four kinds of record, activities with follow-ups, sample data and a reset command.
@@ -90,6 +94,7 @@ These apply to the Organizations, Contacts and Deals tables.
 
 - **CON-1** The Contacts table can be filtered by status: all, lead, qualified or customer.
 - **CON-2** A contact's page shows their details, their organization, the deals they're the main contact on, and their timeline.
+- **CON-3** When a contact's organization is changed and they're the main contact on open deals with their old organization, the user is asked once whether to move all of those deals to the new organization or keep them. Won and lost deals never move.
 
 ## Deals (DEAL)
 
@@ -131,6 +136,7 @@ These apply to the Organizations, Contacts and Deals tables.
 - **DEL-4** Deleting a contact also deletes their own activities and follow-ups.
 - **DEL-5** Deleting a deal also deletes its activities and follow-ups.
 - **DEL-6** Deleting an activity deletes only that activity.
+- **DEL-7** When an organization with open deals is deleted, the user chooses whether those deals are marked Lost or kept open. Won and lost deals always keep counting in the figures, whatever happens to their organization.
 
 ## Dashboard (DASH)
 
@@ -172,7 +178,7 @@ These apply to the Organizations, Contacts and Deals tables.
 | --- | --- |
 | 1 Setup and first run | RUN-1, RUN-2, RUN-3, SEED-1, DASH-1 |
 | 2 Tables, persistence, reset, ghosts | TBL-1 to TBL-6, RUN-4, RUN-5, DEL-1, DEL-2, ORG-3 |
-| 3 Status filter, linked records | CON-1, CON-2, ORG-2, DEAL-3 |
+| 3 Status filter, linked records | CON-1, CON-2, CON-3, ORG-2, DEAL-3 |
 | 4 Pipeline | PIPE-1 to PIPE-7, DEAL-1, DEAL-2, DEAL-6 |
 | 5 Timelines and follow-ups | ACT-1 to ACT-7, DASH-7 |
 | 6 Dashboard figures | DASH-3 to DASH-9 |
@@ -308,12 +314,24 @@ Dragging a card within its own column changes only its `position` and records no
 
 Every delete opens a dialog with counts from `/api/delete-preview` (DEL-1):
 
-- **Organization:** "Delete Northwind Traders? It will be hidden from Organizations. Its 4 contacts and 3 deals stay, and will show it as deleted." Sets `deleted_at`. Ghosts are left out of the Organizations table and the organization pickers in forms. Wherever a contact or deal shows one, the name appears struck through with "(deleted)".
+- **Organization:** "Delete Northwind Traders? It will be hidden from Organizations. Its 4 contacts and 3 deals stay, and will show it as deleted." If it has open deals, the dialog adds: "Northwind Traders has 2 open deals worth $63,000. They'll stay in your pipeline." with two buttons, **Mark them as Lost** and **Keep them open** (DEL-7). Marking them Lost goes through the normal stage change (section 3, Stage changes), so each gets a timeline entry and today's close date, all in the same transaction as the delete. Sets `deleted_at`. Ghosts are left out of the Organizations table and the organization pickers in forms. Wherever a contact or deal shows one, the name appears struck through with "(deleted)".
 - **Contact:** "Delete Jane Doe? Her 5 activities and follow-ups will be deleted too." If the contact is the main contact on any deal, the dialog says instead "Jane Doe is the main contact on 3 deals. Change their main contact first.", with links to those deals. The backend refuses it too, with `409`.
 - **Deal:** "Delete Website redesign? Its 6 activities and follow-ups will be deleted too."
 - **Activity:** "Delete this call?"
 
 Deletes of contacts, deals and activities are permanent, and each happens in one database transaction.
+
+### Changing a contact's organization
+
+When the contact form is saved with a different organization, and the contact is the main contact on open deals whose organization is the old one, one question appears before saving (CON-3):
+
+"Jane Doe is the main contact on 2 open deals with Acme Ltd: Website redo and Training. Move them to Globex too?" with **Move both deals** ("Move all 3 deals" for more) and **Keep them with Acme Ltd**, plus Cancel.
+
+- The question is asked once for all of those deals together, never deal by deal.
+- Only open deals whose organization is the contact's old one are included. Deals already with another organization (the consultant case), and won and lost deals, never move.
+- Moving changes only `deals.organization_id`. Stage, probability, positions and timelines stay as they are.
+- The contact change and any deal moves are saved in one transaction.
+- If there are no such deals, the form saves without asking.
 
 ### Validation
 
@@ -326,16 +344,16 @@ JSON over HTTP under `/api`. Money is sent as integer cents. Dates are `YYYY-MM-
 | Method and path | Purpose |
 | --- | --- |
 | `GET /api/organizations?q=&sort=&order=&page=&page_size=` | Table list; ghosts left out |
-| `POST /api/organizations` · `GET/PATCH/DELETE /api/organizations/{id}` | Create, read (with its contacts and deals), edit, delete (ghost) |
+| `POST /api/organizations` · `GET/PATCH/DELETE /api/organizations/{id}` | Create, read (with its contacts and deals), edit, delete (ghost). `DELETE …?open_deals=lost\|keep` says what happens to its open deals; it's required when there are any |
 | `GET /api/contacts?q=&status=&sort=&order=&page=&page_size=` | Table list, filterable by status |
-| `POST /api/contacts` · `GET/PATCH/DELETE /api/contacts/{id}` | Read includes organization, deals and timeline |
+| `POST /api/contacts` · `GET/PATCH/DELETE /api/contacts/{id}` | Read includes organization, deals and timeline. A PATCH that changes the organization takes `move_open_deals: true\|false`, required when the contact has open deals with the old organization (`422` if missing) |
 | `GET /api/deals?q=&stage=&sort=&order=&page=&page_size=` | Table list, with `is_late` on each row |
 | `POST /api/deals` · `GET/PATCH/DELETE /api/deals/{id}` | Read includes organization, main contact and timeline |
 | `POST /api/deals/{id}/move` | Body `{stage, before_id, after_id}`; changes stage and/or position in one call |
 | `GET /api/pipeline` | All deals grouped by stage in position order, with totals per column and for the board |
 | `POST /api/activities` · `PATCH/DELETE /api/activities/{id}` | Log, edit, delete; PATCH also marks a follow-up done |
 | `GET /api/dashboard?months=3\|6\|12` | All dashboard figures in one response |
-| `GET /api/delete-preview/{kind}/{id}` | The counts the delete dialog shows |
+| `GET /api/delete-preview/{kind}/{id}` | The counts the delete dialog shows, including an organization's open deals and their total value |
 
 List responses are `{items, total, page, page_size}`. **Decision:** page size 25, choosable as 10, 25 or 50. Search matches anywhere in the name fields, email, organization name and deal name, ignoring case.
 
@@ -351,7 +369,7 @@ A left sidebar with the five sections and the Accountable name, and a content ar
 - Headline figures: open pipeline value, expected revenue, revenue won in the period, deals won in the period, late deals.
 - **Line chart:** revenue won per month over the period.
 - **Bar chart:** deals won per month over the period, with deals lost alongside if it reads well.
-- **Funnel:** value that reached each stage, New to Won. A deal counts in every stage up to the furthest stage it reached, from its stage-change history.
+- **Funnel:** value that reached each stage, New to Won. A deal counts in every stage up to the furthest stage it reached, from its stage-change history. A deal dragged past stages, or added straight into a later column, is treated as having gone through the stages it skipped, so it counts in those too.
 - **Pipeline visual:** open value per stage, with expected revenue.
 - **Recent activity:** the 10 latest activities, including stage changes, each linked to its contact or deal.
 - **Follow-ups:** follow-ups not done, overdue first then by date, with "Mark done" on each. Overdue ones are marked in Raspberry and say how many days overdue.
