@@ -379,7 +379,8 @@ The timeline is newest first and has a "Log activity" form (type, description, w
 ### Pipeline
 
 - One column per stage, left to right.
-- Each column header shows the count, total value and expected revenue. The board header shows total value and expected revenue of open deals.
+- Each open column's header shows its count, its **total** (the sum of its deals' values) and its **expected** revenue with the stage's probability, for example "Total $290K · Expected $145K at 50%". Won and Lost show their count and total only.
+- The board header shows the open value, expected revenue and late count, and one bar that splits the open value by stage. Each stage's name, value and share are written under the bar, so narrow stages stay readable. A line under it explains how expected revenue is worked out. Won and Lost aren't in the bar, because they aren't open.
 - Each card shows the deal name, organization, value and close date. Late cards show a Raspberry "Late" badge.
 - Drag and drop uses a mature library, for example dnd-kit, and also works from the keyboard. Totals update the moment a card is dropped.
 - Each column has "Add deal", which opens the deal form at that stage.
@@ -533,6 +534,18 @@ Rough layouts to show what goes where on each screen. The final look comes from 
 
 From the brand skill. Light mode only.
 
+### Chosen mockup
+
+**Mockup 4** (`docs/mockups/mockup-4.html`, with `mockup-4-dashboard.png` and `mockup-4-pipeline.png`) is the look to build. It combines the parts Kaushik liked from mockups 2 and 3:
+
+- **From mockup 3:** the top bar with tabs and search instead of a sidebar; the dashboard's opening sentence in Instrument Serif ("You have $1.2M in open deals…"); the strip of headline figures; the top-down sales funnel; the overall layout and the open, airy panels.
+- **From mockup 2:** the "Open pipeline by stage" panel with one brand colour per stage; follow-ups beside the revenue chart, with overdue ones highlighted; recent activity in the row below; and the whole pipeline page, with its stage-coloured column headers, the bar showing open value by stage, and white cards on the page background.
+- **New in mockup 4:** the top-down funnel spans the bottom of the dashboard in the stage colours, with each stage's value and its share of the stage before.
+
+Reasons: mockup 1 used only shades of Sea Green and didn't use the range of colours the brand offers. Giving each stage the same colour everywhere (New Sea Green, Qualified Marigold, Proposal Coral, Negotiation Cerulean, Won dark Sea Green `#047857`, Lost grey `#8FA6AE`) makes the dashboard and the pipeline read as one system, while Raspberry stays kept for late and overdue (C4). Stage names always sit next to their colour, so colour is never the only way to tell stages apart.
+
+Mockups 1 to 3 stay in `docs/mockups/` for reference.
+
 ### Type
 
 Fonts are bundled with the app through `@fontsource` packages, not loaded from Google Fonts, because the app must work offline (C1).
@@ -565,7 +578,7 @@ Chart and stage colours follow the brand's order (Sea Green, Marigold, Coral, th
 
 - Single-series charts (revenue won, deals won): Sea Green.
 - Two series together (won and lost): Sea Green and Coral.
-- Pipeline stages: the four open stages in Sea Green, Marigold, Coral and Cerulean; Won in a darker Sea Green; Lost in a Midnight tint. Raspberry is kept for late and overdue only (C4).
+- Pipeline stages, everywhere a stage appears (pipeline columns, the stage bar, the open pipeline panel, the funnel): New Sea Green, Qualified Marigold, Proposal Coral, Negotiation Cerulean, Won `#047857`, Lost `#8FA6AE`. Raspberry is kept for late and overdue only (C4).
 
 ### Avoid
 
