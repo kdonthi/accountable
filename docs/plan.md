@@ -16,6 +16,7 @@ Everything below is new, except `.gitignore`, `docs/STATUS.md` and `docs/spec.md
 | `package-lock.json` | Locked JavaScript dependencies |
 | `pyproject.toml`, `uv.lock` | The Python project (FastAPI, uvicorn, SQLAlchemy, pydantic; pytest and httpx for tests), Python 3.12 |
 | `scripts/dev.mjs` | Checks ports 8000 and 5173 are free (C9), then starts the backend and frontend together, and prints the address |
+| `scripts/requirements.mjs` | `npm run check:requirements`: every requirement ID in the spec has a test, or a reason it's checked by hand |
 | `scripts/seed.mjs` | Runs the backend's reset command, passing `--yes` through |
 | `.gitignore` | Add `data/` so the database and backups are never committed (RUN-6, C10). `*.db` is already ignored |
 
@@ -27,16 +28,20 @@ Everything below is new, except `.gitignore`, `docs/STATUS.md` and `docs/spec.md
 | `backend/accountable/config.py` | Database path from `ACCOUNTABLE_DB` (default `data/accountable.db`), backup folder, "today" from the computer's local date, with an override for tests |
 | `backend/accountable/db.py` | SQLAlchemy Core `MetaData` and the four tables from spec §2, with foreign keys, indexes and checks; engine setup with SQLite foreign keys turned on; `create_all` on start |
 | `backend/accountable/stages.py` | The stages, their order, usual probabilities and "open" set (DEAL-5) |
+| `backend/accountable/errors.py` | The errors rules raise (not found, conflict, field errors), each turned into an HTTP status by the API |
 | `backend/accountable/schemas.py` | Pydantic models for every request and response, with the field rules from spec §2 (DATA-5) |
 | `backend/accountable/repo/organizations.py` | Organization queries: list with search, sort and paging leaving ghosts out; get with contacts and deals; create, update, ghost |
 | `backend/accountable/repo/contacts.py` | Contact queries; changing organization with or without moving their open deals, in one transaction (CON-3); delete (refused while on a deal, DEL-3; deletes own activities, DEL-4) |
 | `backend/accountable/repo/deals.py` | Deal queries, `is_late`, create, update, delete (DEL-5) |
 | `backend/accountable/repo/activities.py` | Log, edit, delete, mark done; timelines for a contact (own plus its deals' activities, ACT-3) and for a deal |
+| `backend/accountable/repo/common.py` | Shared paging, sorting and JSON shapes for the repository modules |
+| `backend/accountable/repo/previews.py` | What a delete would do, for the delete dialog |
 | `backend/accountable/rules.py` | The single `change_stage` function (spec §3: probability, stage-change entry, close date, customer status) and position maths for moves, including renumbering |
 | `backend/accountable/dashboard.py` | All dashboard figures for 3, 6 or 12 months, including the funnel from stage history (C3) |
 | `backend/accountable/seed.py` | Builds the sample data with dates counted from today (spec §7, SEED-1 to SEED-4) |
 | `backend/accountable/reset.py` | The reset command: asks for confirmation unless `--yes`, copies the database to `data/backups/`, rebuilds it with fresh sample data (RUN-5) |
 | `backend/accountable/api/__init__.py` | FastAPI app, router wiring, error handlers (`422` per field, `404`, `409`) |
+| `backend/accountable/api/deps.py` | One database transaction per request, and the paging parameters |
 | `backend/accountable/api/organizations.py`, `contacts.py`, `deals.py`, `activities.py`, `pipeline.py`, `dashboard.py`, `delete_preview.py` | The endpoints in spec §4 |
 | `backend/accountable/api/test_support.py` | `POST /api/test/reset`, registered only when `ACCOUNTABLE_TEST=1`, so e2e tests can start each test from sample data |
 | `backend/accountable/main.py` | Entry point for uvicorn; creates and seeds the database on first start (RUN-3) |
@@ -53,13 +58,16 @@ Everything below is new, except `.gitignore`, `docs/STATUS.md` and `docs/spec.md
 | `frontend/src/styles/tokens.css` | Brand colours, text versions of colours, stage colours, surfaces, radii, type scale (spec §6) |
 | `frontend/src/styles/global.css` | Base styles, focus rings, number font with tabular figures |
 | `frontend/src/lib/api.ts` | Typed API client; turns `422` responses into field messages |
+| `frontend/src/lib/types.ts` | The shapes the API returns |
+| `frontend/src/lib/queries.ts` | Shared data fetching: pickers, today's date, refreshing after changes |
 | `frontend/src/lib/format.ts` | Money (`$12,500`, `$1.2M`), dates, "3 days overdue" (UI-4) |
 | `frontend/src/lib/stages.ts` | Stage names, order, colours and probabilities, matching the backend |
-| `frontend/src/components/` | `AppShell` (top bar with tabs and search, as in mockup 4), `Panel`, `Button`, `Badge` (Late, status), `Dialog`, `SidePanel`, `DataTable`, `SearchBox`, `Pager`, `FormField`, `OrgName` (shows ghosts struck through, ORG-3), `Timeline`, `ActivityForm`, `EmptyState` |
+| `frontend/src/components/` | `AppShell` (top bar with tabs and search, as in mockup 4), `Panel`, `Button`, `Badge` (Late, status), `Dialog` (also the side panel), `DataTable` (with its search box and pager), `FormField`, `OrgName` (shows ghosts struck through, ORG-3), `Timeline` (with `ActivityForm`), `DeleteDialog`, `States` (loading, empty, error), `Toasts` |
 | `frontend/src/pages/Dashboard.tsx` and `frontend/src/pages/dashboard/` | Period picker, opening sentence, figures strip, revenue line chart, follow-ups, deals-won bar chart, open pipeline by stage, recent activity, top-down funnel |
 | `frontend/src/pages/Organizations.tsx`, `OrganizationPage.tsx` | Table and record page |
 | `frontend/src/pages/Contacts.tsx`, `ContactPage.tsx` | Table with status filter, and record page |
 | `frontend/src/pages/Deals.tsx`, `DealPage.tsx` | Table with late badges, and record page |
+| `frontend/src/pages/Search.tsx` | Results from the top bar's search box, across organizations, contacts and deals |
 | `frontend/src/pages/Pipeline.tsx` and `frontend/src/pages/pipeline/` | Board, columns, cards, stage bar, totals, drag and drop |
 | `frontend/src/forms/` | Organization, contact and deal forms (the deal form fills the organization from the contact, DEAL-4; the contact form asks once whether to move open deals when the organization changes, CON-3) |
 | `frontend/src/**/*.test.ts(x)` | The frontend tests listed under Proof |
@@ -251,6 +259,7 @@ At the end of phase 7, a short script lists every requirement ID in Part 1 of th
 | `test_seed.py` | Sample data covers every stage, status and industry spread, has late deals and overdue and upcoming follow-ups, and dates move with "today" (SEED-1 to SEED-4) |
 | `test_reset.py` | Without `--yes` and with "no", nothing changes; with yes, a backup file appears with the old data and the database holds fresh sample data (RUN-5) |
 | `test_persistence.py` | Data written by one app instance is read by a new one on the same file (RUN-4) |
+| `test_security.py` | Requests addressed to any host name other than `localhost` or `127.0.0.1` are refused, so a website can't reach the API through DNS rebinding |
 | `test_performance.py` | With 500 organizations, 500 contacts and 500 deals, every list, the pipeline and the dashboard answer in under 300 ms (RUN-7) |
 
 ### Frontend unit tests (Vitest, next to the code)

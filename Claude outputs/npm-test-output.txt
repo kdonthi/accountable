@@ -1,0 +1,63 @@
+> test
+> npm run test:backend && npm run test:frontend && npm run test:e2e
+> test:backend
+> uv run pytest
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+........................................................................ [ 70%]
+..............................                                           [100%]
+102 passed in 7.10s
+> test:frontend
+> npm --workspace frontend run test
+> test
+> vitest run
+ RUN  v3.2.7 /home/claude/acc/frontend
+ ✓ src/forms/DealForm.test.tsx (3 tests) 290ms
+ ✓ src/forms/ContactForm.test.tsx (3 tests) 242ms
+ ✓ src/components/DataTable.test.tsx (3 tests) 157ms
+ ✓ src/components/DeleteDialog.test.tsx (5 tests) 151ms
+ ✓ src/components/OrgName.test.tsx (2 tests) 78ms
+ ✓ src/lib/format.test.ts (6 tests) 10ms
+ ✓ src/lib/stages.test.ts (3 tests) 7ms
+ ✓ src/pages/pipeline/totals.test.ts (5 tests) 5ms
+ Test Files  8 passed (8)
+      Tests  30 passed (30)
+   Start at  23:04:31
+   Duration  6.40s (transform 279ms, setup 702ms, collect 636ms, tests 939ms, environment 2.41s, prepare 550ms)
+> test:e2e
+> npm --workspace e2e run test
+> test
+> playwright test
+[WebServer] warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+[WebServer] INFO:     Started server process [5137]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+Running 26 tests using 1 worker
+  ✓   1 contacts.spec.ts:3:1 › add, filter and edit contacts (3.1s)
+  ✓   2 contacts.spec.ts:37:1 › moving a contact to another organization asks once about their open deals (CON-3) (1.4s)
+  ✓   3 contacts.spec.ts:60:1 › keeping the deals with the old organization (1.2s)
+  ✓   4 contacts.spec.ts:71:1 › a contact on a deal can't be deleted; one without deals can (DEL-3, DEL-4) (1.8s)
+  ✓   5 contacts.spec.ts:91:1 › dialogs keep their buttons inside, even with a very long organization name (1.2s)
+  ✓   6 dashboard.spec.ts:3:1 › the period picker changes the charts (DASH-2) (1.6s)
+  ✓   7 dashboard.spec.ts:13:1 › a follow-up marked done on the dashboard disappears (ACT-7, DASH-7) (1.3s)
+  ✓   8 dashboard.spec.ts:22:1 › winning a deal and adding a follow-up change the figures (DASH-9) (4.1s)
+  ✓   9 deals.spec.ts:3:1 › add a deal with its organization filled in from the contact (DEAL-4) (2.4s)
+  ✓  10 deals.spec.ts:24:1 › late deals stand out; edit and delete (DEAL-2, TBL-5, DEL-5) (2.0s)
+  ✓  11 look.spec.ts:7:1 › every screen renders with the brand fonts and no outside requests (9.1s)
+  ✓  12 organizations.spec.ts:3:1 › add, search, sort, page and edit organizations (3.2s)
+  ✓  13 organizations.spec.ts:40:1 › deleting an organization with no open deals makes it a ghost (2.3s)
+  ✓  14 organizations.spec.ts:58:1 › deleting an organization with open deals: Mark them as Lost (1.4s)
+  ✓  15 organizations.spec.ts:73:1 › deleting an organization with open deals: Keep them open (1.3s)
+  ✓  16 persistence.spec.ts:5:1 › changes survive a reload and a new browser session (2.4s)
+  ✓  17 pipeline-failure.spec.ts:5:1 › if a move can't be saved, the card goes back and the user is told (PIPE-7) (2.5s)
+  ✓  18 pipeline.spec.ts:6:1 › drag a card to another column: stage, probability and totals change (PIPE-2, PIPE-6, DEAL-6) (3.4s)
+  ✓  19 pipeline.spec.ts:25:1 › a card dropped higher in its own column stays there after a reload (PIPE-3) (2.7s)
+  ✓  20 pipeline.spec.ts:37:1 › winning a deal makes its contact a customer (DEAL-7, DEAL-8) (2.8s)
+  ✓  21 pipeline.spec.ts:47:1 › add a deal straight into a column (PIPE-4) (1.7s)
+  ✓  22 pipeline.spec.ts:62:1 › cards move with the keyboard too (2.3s)
+  ✓  23 pipeline.spec.ts:73:1 › Won and Lost show every won and lost deal, and long columns scroll (PIPE-5) (1.1s)
+  ✓  24 start.spec.ts:4:1 › opens on the dashboard with sample data everywhere (2.1s)
+  ✓  25 timeline.spec.ts:3:1 › log, see, edit and delete activities; stage changes appear by themselves (ACT-1 to ACT-6) (2.2s)
+  ✓  26 timeline.spec.ts:41:1 › a follow-up can be marked done from the timeline (ACT-7) (1.1s)
+  26 passed (1.1m)
+exit=0

@@ -1,0 +1,21 @@
+{
+  "name": "accountable",
+  "private": true,
+  "description": "Accountable: a sales CRM that runs on your own computer",
+  "workspaces": [
+    "frontend",
+    "e2e"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "seed": "node scripts/seed.mjs",
+    "test": "npm run test:backend && npm run test:frontend && npm run test:e2e",
+    "test:backend": "uv run pytest",
+    "test:frontend": "npm --workspace frontend run test",
+    "test:e2e": "npm --workspace e2e run test",
+    "check:requirements": "node scripts/requirements.mjs"
+  }
+}

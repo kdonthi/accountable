@@ -1,0 +1,348 @@
+/* Dashboard and pipeline layouts, from mockup 4. */
+
+.small {
+  font-size: 12.5px;
+}
+
+/* ---------- dashboard ---------- */
+.lede {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+.statement {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  line-height: 1.1;
+  margin-top: 8px;
+  max-width: 900px;
+}
+.statement .good {
+  color: var(--sea-green-text);
+}
+.statement .warn {
+  color: var(--raspberry-text);
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px;
+}
+.figure {
+  padding: 16px 20px;
+  border-radius: 16px;
+}
+.figure:hover {
+  background: var(--tint);
+}
+.figure-label {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.figure-value {
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.grid-wide {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+.grid-wide > .panel:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.chart.fill {
+  flex: 1;
+  min-height: 260px;
+}
+.grid-three,
+.half-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.grid-three {
+  align-items: stretch;
+}
+.grid-three > .panel:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.followups,
+.recent {
+  list-style: none;
+}
+.followups li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+}
+.followups li.over {
+  background: var(--alert-tint);
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin: 0 -12px 4px;
+}
+.fu-title {
+  font-weight: 500;
+  font-size: 14px;
+}
+.fu-title:hover {
+  text-decoration: underline;
+}
+.fu-sub {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.fu-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  white-space: nowrap;
+  font-size: 12.5px;
+}
+.recent li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+}
+.stage-bars {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+}
+.stage-bars li {
+  display: grid;
+  grid-template-columns: 86px 1fr 52px 86px;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+.sb-name {
+  text-align: right;
+}
+.sb-track {
+  height: 28px;
+}
+.sb-fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.sb-value {
+  font-weight: 600;
+  font-size: 12.5px;
+}
+.sb-exp {
+  font-size: 11.5px;
+  text-align: right;
+}
+.funnel {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0;
+}
+.funnel li {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) 90px 180px;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+.funnel-track {
+  display: flex;
+  justify-content: center;
+}
+.funnel-bar {
+  height: 46px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 15px;
+}
+.funnel-value {
+  font-size: 15px;
+  font-weight: 600;
+}
+.funnel-share {
+  font-size: 12.5px;
+}
+
+/* ---------- pipeline ---------- */
+.pipeline-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.summary-figures {
+  display: flex;
+  gap: 28px;
+  align-items: baseline;
+}
+.summary-figures .big {
+  font-size: 22px;
+  font-weight: 600;
+}
+.stage-bar {
+  display: flex;
+  gap: 2px;
+}
+.stage-seg {
+  flex-basis: 0;
+  min-width: 110px;
+}
+.stage-fill {
+  height: 30px;
+  border-radius: 4px;
+}
+.stage-label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.stage-value {
+  font-size: 12px;
+  margin: 2px 0 0 15px;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(168px, 1fr));
+  gap: 12px;
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.board-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.col-head {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.col-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.col-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+.col-figures {
+  display: flex;
+  flex-direction: column;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 8px;
+  gap: 2px;
+}
+.col-figures b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.col-cards {
+  scrollbar-width: thin;
+  scrollbar-color: #c6d3d7 transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: max(420px, calc(100vh - 230px));
+  min-height: 80px;
+  overflow-y: auto;
+  border-radius: 14px;
+  padding: 2px;
+}
+.board-col.over .col-cards {
+  background: rgba(17, 138, 178, 0.08);
+}
+.col-empty {
+  border: 1px dashed #c6d3d7;
+  border-radius: 12px;
+  padding: 18px 10px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+.deal-card {
+  background: var(--panel);
+  border-radius: var(--radius-card);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-card);
+  cursor: grab;
+  touch-action: none;
+}
+.deal-card.lifted {
+  box-shadow: var(--shadow-float);
+  cursor: grabbing;
+}
+.card-name {
+  font-weight: 600;
+  font-size: 14px;
+  display: block;
+}
+.card-name:hover {
+  text-decoration: underline;
+}
+.card-org {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.card-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 12.5px;
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.card-date {
+  margin-left: auto;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.col-add {
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--cerulean-text);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px;
+}
+.col-add:hover {
+  background: #fff;
+}

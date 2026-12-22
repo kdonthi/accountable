@@ -43,6 +43,9 @@ htmlcov/
 coverage.xml
 coverage/
 
+# Accountable's data: the database and its backups (never committed)
+data/
+
 # Local databases
 *.db
 *.sqlite
