@@ -1,0 +1,22 @@
+const assert = require('node:assert/strict')
+const m = require('./monterey')
+const status = (id,facts) => m.resolve(m.items.find(r=>r.id===id).trigger,facts)
+assert.equal(new Set(m.items.map(r=>r.id)).size,m.items.length)
+for(const r of m.items){
+  for(const k of r.sources)assert.ok(m.sources[k][1].startsWith('https://'))
+  for(const k of r.trigger.split(/[|&]/))assert.ok(['always','confirm'].includes(k)||Object.hasOwn(m.questions,k))
+  assert.ok(r.inputs && r.evidence && r.check)
+}
+assert.equal(status('L01',{}),'required')
+assert.equal(status('L02',{calam:false}),'conditional')
+assert.equal(status('L02',{discretionary:true}),'required')
+assert.equal(status('L02',{calam:false,discretionary:false}),'inactive')
+assert.equal(status('C08',{district:true}),'conditional')
+assert.equal(status('C08',{district:true,fixtures:true}),'required')
+assert.equal(status('C08',{district:false}),'inactive')
+assert.equal(status('E01',{single:true}),'confirm')
+assert.equal(status('M01',{}),'conditional')
+// Model a delivery that drops both the plumbing drawing and its index entry.
+const required=m.items.filter(r=>m.resolve(r.trigger,{single:true})==='required').map(r=>r.id)
+const delivered=new Set(required.filter(id=>id!=='P01'))
+assert.deepEqual(required.filter(id=>!delivered.has(id)),['P01'])

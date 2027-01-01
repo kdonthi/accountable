@@ -1,6 +1,12 @@
 # Home Design Engine
 
-**Reference design confirmed.** One 40-foot shipping container in Hollister, California.
+**The first-level housing plan is the source of truth for the entire construction drawing package.** It must contain or explicitly reference everything needed to regenerate every required sheet from one saved revision. The floor plan is one view of that housing plan.
+
+Work backwards from the package. Every dimension, material, system connection, route, detail, calculation and professional decision must be recorded in the plan, linked to a specific version of its source or reproducible from those inputs. A correction made during drawing review belongs back in the plan. No design decision may live only in a finished drawing, a generator script or an AI conversation.
+
+**Success test.** Give an independent team the saved plan and the resources it identifies. Without seeing the original drawings or asking for missing design decisions, they should be able to reproduce the same design across the entire package. If any required input is missing, the plan must identify the gap and the affected sheets. The package remains incomplete.
+
+**Reference design confirmed.** One 40-foot shipping container in unincorporated Monterey County, California.
 
 ## Problem
 
@@ -16,7 +22,11 @@ The home should give residents privacy, a kitchen, a bathroom and space for ever
 
 ## MVP
 
-Choose from nine editable layouts for a single 40-foot container in Hollister without selecting a parcel. Users can move interior walls, doors, windows and fixtures within design constraints. Keep outputs consistent as the design changes and check it against a limited set of California and Hollister requirements, with unverified checks clearly marked.
+The MVP delivers a subset of the package. The same source-of-truth requirement applies to every output from day one. A designer can start without a parcel and add site evidence and professional decisions to the plan as they become available.
+
+Build two connected engines. The Home Design Engine turns layout and material choices into a home model. The Rule Engine checks that model against design constraints and applicable regulations before generating the drawings, report, materials list and instructions.
+
+Choose from three editable layouts for a single 40-foot container in unincorporated Monterey County without selecting a parcel. Users can add rooms, combine uses in one space and arrange furniture, appliances, fixtures and fittings from a catalog. They can move interior walls, doors and windows within design constraints. Keep outputs consistent as the design changes and check it against a limited set of California and Monterey County requirements, with unverified checks clearly marked.
 
 ### Users
 
@@ -24,8 +34,8 @@ The founder is the first designer and has no architectural training. The editor 
 
 ### Expected inputs
 
-- A chosen layout template. Site information is optional.
-- Design constraints and applicable local requirements.
+- A chosen layout template and a catalog of materials and components. Site information is optional.
+- Design constraints and applicable local requirements. Users can optionally supply a housing regulation document.
 - The designer’s choices, entered visually or through a text-based design language (DSL).
 
 ### MVP delivery order
@@ -36,7 +46,8 @@ Both steps belong to the MVP.
 
 - Two synchronized ways to edit the home directly in the app — an interactive, dimensioned 2D floor plan and a full DSL editor.
 - A 3D view of the same design.
-- A validation report that explains conflicts, uncertainties and items requiring professional review.
+- A way to generate draft constraints from housing regulations, trace them to the original text and preview their effect on a design.
+- A validation report that distinguishes checks on the home, the site and their compatibility. Explain conflicts, uncertainties and items requiring professional review.
 - PDF exports of the floor plan and validation report, plus an editable DSL file.
 
 **Step 2 — Materials and construction guidance**
@@ -51,16 +62,17 @@ Immediately follow with a bill of materials and draft construction instructions 
 
 ### MVP completion criteria
 
-The MVP is complete when both steps work correctly across all nine templates and representative variations.
+The MVP is complete when both steps work correctly across all three templates and representative variations.
 
 - Users can configure a standardized home without architectural drafting expertise.
 - Saved designs survive a restart. Editing a copy leaves the original unchanged.
-- All generated outputs remain consistent with the design model.
+- Reopening the saved housing plan and resolving its references regenerates every MVP output without manual corrections or hidden project inputs.
 - Users can understand and resolve design issues the engine identifies.
+- Users can compare generated constraints with their sources and identify missing context. Draft constraints cannot change the active validation report.
 
 ### Outside the MVP
 
-DXF, IFC and GLB exports, 20-foot container layouts, cloud storage, accounts, sharing and AI-assisted editing are deferred. Only Hollister needs real rule coverage. Automated extraction from code documents, a dedicated rule language and support for additional cities can follow later.
+DXF, IFC and GLB exports, 20-foot container layouts, cloud storage, accounts, sharing and AI-assisted editing are deferred. Only unincorporated Monterey County needs local rule coverage. Comprehensive code extraction, a dedicated rule language and support for additional jurisdictions can follow later.
 
 Land discovery, site feasibility, neighborhood planning, supplier pricing, procurement and delivery management belong outside this release. Full code coverage, permit-ready drawings and construction authorization are also out of scope.
 
@@ -73,4 +85,4 @@ Land discovery, site feasibility, neighborhood planning, supplier pricing, procu
 ## Questions deferred to the design stage
 
 - Which housing classification should we use for the example?
-- Which candidate California and Hollister rules should a qualified professional verify first?
+- Which code path and site evidence apply to the selected roof and foundation checks?

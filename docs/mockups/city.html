@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>City diagram · Home Design Engine</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f5;color:#073b4c;font:15px/1.5 'Instrument Sans',system-ui,sans-serif}main{max-width:1320px;margin:auto;padding:22px 4% 60px}header,nav,.row,.spread,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.spread{justify-content:space-between}header{margin-bottom:26px}header b{font-size:18px;letter-spacing:-.6px}button,select{font:inherit;font-size:14px;font-weight:600;color:inherit;cursor:pointer;border:0;background:#edf3f3;border-radius:11px;padding:10px 15px}button:hover{background:#ccede6}button[aria-pressed=true]{background:#073b4c;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #118ab2;outline-offset:2px}nav{gap:4px;background:white;border-radius:14px;padding:4px}nav button{background:white}h1,h2,h3,p{margin:0}h1{font-size:clamp(35px,4vw,51px);letter-spacing:-2px;line-height:1.15}h2{font-size:23px;letter-spacing:-.8px}h3{font-size:17px}p{color:#43636d;margin:6px 0 12px}small,code,.mono{font:12px/1.55 'JetBrains Mono',monospace}small{text-transform:uppercase;letter-spacing:1px;font-weight:bold;color:#4b6970}.white,article,aside{background:white;border-radius:20px;padding:22px;min-width:0}.tools{margin:19px 0 14px;gap:8px}.tools button{display:flex;align-items:center;gap:9px;background:white;flex:1;justify-content:center;padding:12px}.tools button[aria-pressed=true]{background:#073b4c}.ico{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;color:#073b4c}.ico svg{width:21px;height:21px}.stage{border-radius:14px;background:radial-gradient(#cfdfde .8px,transparent 1px) 0 0/16px 16px,#f6f9f8;margin:15px 0;overflow:auto}.stage svg{display:block;width:100%;min-width:640px}.grip{cursor:grab;touch-action:none}.grip:active{cursor:grabbing}.grip:hover .halo{stroke-width:5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.split{display:grid;grid-template-columns:275px 1fr;align-items:start;gap:16px;margin-top:20px}.list{display:grid;gap:3px}.list button{text-align:left;background:white;font-size:13px;padding:9px}.list code{display:inline-block;width:48px;color:#23786c}.list [aria-pressed=true] code{color:#77f5d4}.chip{background:#dcf8ee;border-radius:9px;font-size:13px;padding:6px 10px;font-weight:600}.chip:hover{background:#b9efdd}.hint{font-size:13px;color:#506870}.accent{background:#06d6a0}input{accent-color:#087e69;width:min(380px,100%)}.slider{flex:1;min-width:180px;display:grid;gap:6px}.slider label{font-weight:600}.slider output{font:14px monospace}.tile{padding:17px;border-radius:14px;background:#f2f6f6}.tile p{margin-bottom:0;font-size:14px}.tile:nth-child(1){background:#dff8ef}.tile:nth-child(2){background:#fff4d9}.tile:nth-child(4){background:#feece6}details{background:#f3f7f7;border-radius:12px;margin:8px 0;padding:12px 15px}summary{font-weight:650;cursor:pointer}details code,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin:10px 0}pre{background:#073b4c;color:#c8f7e9;border-radius:14px;padding:17px;max-height:440px;overflow:auto}a{color:#076d62}footer{margin-top:24px;font-size:13px}section[hidden]{display:none}hr{height:12px;border:0;margin:0}.sub{margin-top:18px}.key{display:inline-block;width:10px;height:10px;border-radius:4px;margin-right:7px}#affected{gap:6px;margin-top:10px}#state{color:#086750}.controls{align-items:flex-start}.model{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:20px}.model details{background:white}.model aside{align-self:start}.row select{max-width:100%}
+@media(max-width:820px){.split,.model,.grid{grid-template-columns:1fr}.list{grid-template-columns:1fr 1fr;max-height:210px;overflow:auto}.tools button{flex-basis:28%;font-size:13px;padding:7px;gap:4px}main{padding:15px}nav button{font-size:13px;padding:9px}.white,article,aside{padding:15px}.stage svg{min-width:670px}header{margin-bottom:18px}.list button{font-size:12px}.list code{display:block}.ico{width:26px;height:26px}.spread{gap:12px}}
+</style>
+<main>
+<header><div class="row"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#06d6a0"/><path d="M7 29V14l25-5v20H7m6 0V17m6 12V16m6 13V15" fill="none" stroke="#073b4c" stroke-width="2.6"/></svg><b>Home Design Engine</b></div>
+<nav aria-label="Explore"><button>Diagrams</button><button>16 sheets</button><button>Data model</button></nav></header>
+<section>
+<div class="spread"><h1>City diagram</h1><span class="chip">40 ft high cube · Monterey County, CA</span></div>
+<p>One home, six editable views. Start with a template and change only what matters to you.</p>
+<div class="tools" id="layers"></div>
+<article>
+<div class="spread"><div><small id="eyebrow"></small><h2 id="title"></h2></div><button id="reset">Reset example</button></div>
+<div id="canvas" class="stage"></div>
+<div class="row controls" id="controls"></div>
+</article>
+<div class="grid"><article><small>What you decide</small><p id="choice"></p><small>Already in the template</small><p id="defaults"></p></article>
+<article><small>Sheets using these record types</small><div id="affected" class="row"></div><p class="hint">Select a sheet to see its inputs. Links show dependencies, not approval.</p><button id="inspect">Inspect live data ↗</button></article></div>
+</section>
+<section hidden>
+<h1>Work backwards</h1><p>Choose a sheet. See what to draw, accept from a template, calculate and send for review.</p>
+<div class="split"><aside class="list" id="sheets"></aside><article id="detail"></article></div>
+</section>
+<section hidden>
+<h1>Under the diagram</h1><p>Each object has one ID. Other views refer to it. Open a record to see its proposed fields and which sheets use it.</p>
+<div class="model"><div><small>Proposed records · fields and relationships</small>
+<p class="hint">IDs link records. Lists use []. Measure in mm from the southwest finished corner, east, north and up. Mounting heights start at the finished floor. Missing evidence stays unknown.</p>
+<div id="dict"></div></div>
+<aside><div class="spread"><h2>Live example</h2><button id="download" class="accent">Save JSON</button></div>
+<p>This compact example powers the mockups. Connections use [service, from ID, to ID]. Production records also need port IDs, status and evidence.</p><pre id="json"></pre>
+<h3>How a change travels</h3><p>Move Sink1 in Layout. Plumbing draws to its new position because the connection points to Sink1. The cabinet and route still need review.</p>
+<h3>Keep decisions traceable</h3><p>Store accepted choices against a revision. Leave AI suggestions pending until accepted. Recheck dependent records after edits. Never carry a professional sign-off to changed work automatically.</p></aside></div>
+</section>
+<footer>Concept study · Example geometry and routes only · Changes last until refresh. <a href="../research/minimum-building-model.md">Research notes</a> · <a href="https://www.countyofmonterey.gov/government/departments-a-h/housing-community-development/permit-center/forms-applications/minimum-plan-check-submittal-checklist-13240">County checklist</a> · <a href="https://www.countyofmonterey.gov/government/departments-a-h/housing-community-development/permit-center/forms-applications/building-permit-submittal-requirements">Submittal guide</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s)
+const records={
+project:['Brief & revision','projectId, revision, template@version, catalog@version, jurisdiction, intendedUse, occupants, accessNeeds[], conversionLocation, scope, owner, preparer, valuationUSD','The owner supplies the brief. Pin versions so the design can be reproduced.'],
+shell:['Container','id, type, exteriorSize[3], finishedSize[3], floorDatum, faceIds[], serial, conditionReportId','Start with nominal dimensions. Verify the actual unit before engineering.'],
+wall:['Walls & zones','walls[{id, from[2], to[2], height, assemblyId}], zones[{id, use, anchor[2], boundaryIds[]}]','Draw a partition once. Several uses can occupy one open space.'],
+opening:['Doors & windows','id, wallId, offset, width, height, sill, operation, swing, productId, clearWidth, clearHeight','Offset starts at the named wall origin. Product clearances are separate from rough openings.'],
+part:['Products & assemblies','id@version, size[3], layers[{materialId, thickness}], clearance, ports[{id, service, localXYZ}], performance, listingId, specId','Catalog records include tested configurations, performance units and product evidence.'],
+fixture:['Fixed objects','id, partId, hostId, xyz[3], rotationDeg, roomId','Place each sink, stove and appliance once. Transform catalog ports with their parent.'],
+roof:['Roof','id, assemblyId, perimeter[xy], slope, highEdge, outlets[], penetrationIds[], framingRef','Accept a template or choose roof form and drainage side.'],
+network:['Connections','id, service, from{objectId,portId}, to{objectId,portId}, routeXYZ[], sizingRef, status','Store endpoints first. A proposed connection can exist without a designed route.'],
+water:['Plumbing','fixtureIds[], waterSourceId, heaterId, dischargeId, wasteInvert, pressureKPa, ventIds[], networkIds[]','Supply and waste have separate endpoints. Leave depths and capacities unknown until verified.'],
+power:['Electrical','serviceId, panelId, devices[{id, partId, xyz, watts, volts}], circuits[{id, deviceIds[], protectionRef}], networkIds[]','Link appliances by ID. Nameplate data comes from the product.'],
+air:['Mechanical','zoneIds[], equipmentIds[], terminals[{id, xyz, flowLps}], exhaustIds[], condensateId, networkIds[], loadCalcId','Record the comfort preference and candidate locations. Sizing is a separate decision.'],
+safety:['Life safety','devices[{id, kind, xyz}], exitIds[], sleepingZoneIds[], pathXY[], suppressionRef, hazardMapId','Use real opening IDs for the path. Record alarms and egress assumptions separately.'],
+site:['Parcel & placement','parcelId, address, surveyId, CRS, boundaryXY[], northDeg, easements[], roads[], vegetation[], existingBuildings[], homeOriginXY, rotationDeg, utilityPoints[], hazardRefs[]','Link a survey. Transform local home coordinates onto the site once.'],
+grade:['Terrain & drainage','datum, existingXYZ[], proposedXYZ[], padLevel, drainagePaths[], outfallId, disturbancePolygon, erosionControls[]','Use a common vertical datum for topography, pad and utilities.'],
+structure:['Supports & steel','shellId, openingIds[], penetrations[], supportXYZ[], foundationRef, connectionIds[], framingIds[], loadsRef, soilReportId, calculationId','Only reference reviewed engineering details for the matching site and module revision.'],
+energy:['Energy scenario','climateZone, conditionedZoneIds[], assemblyIds[], glazingIds[], equipmentIds[], solarRef, method, reportId','Orientation comes from site placement. Link performance to exact catalog versions.'],
+evidence:['Review & provenance','id, subjectId, field, source, value, status, revision, reviewer, documentRef, dependsOn[]','Distinguish assumed, proposed, accepted and verified values. Missing means unknown.']
+}
+// Each row links a proposed sheet to its source records and closest editable view.
+const sheets=[
+['G001','Cover',0,'project site evidence','Enter owner, project scope, address, parcel number, intended use and estimated value.','Template name, preparer fields and sheet titles.','Index, floor area, lot coverage and floor area ratio when parcel and existing areas are known.','Confirm occupancy, code edition, construction type, special inspections and deferred items. Attach valuation evidence.'],
+['C101','Site plan',5,'site shell grade network','Identify the parcel. Place and rotate the home. Mark access and intended service points.','Survey boundaries, easements, roads, vegetation, utilities, existing buildings and north.','Project footprint, distances to boundaries and utility offsets.','Verify survey, setbacks, hazards, fire access, water and wastewater availability.'],
+['C102','Grading & drainage',5,'site grade roof structure','Identify areas to disturb, preserve or pave. Indicate entry and preferred finished level.','Survey elevations, drainage features and roof outlets.','Compare proposed and existing grades where both are supplied. Project drainage arrows.','Civil reviewer establishes grades, discharge, erosion control, excavation and any shoring.'],
+['A101','Floor plan',0,'shell wall opening fixture part','Approve uses and partitions. Place openings, fixtures and fixed furniture.','Shell dimensions, lining, door swings, product sizes and clearances.','Dimension finished spaces, show swings and label rooms.','Verify shell dimensions, circulation, accessibility and clearances.'],
+['A102','Elevations',0,'shell wall opening part roof grade site','Choose exterior finish, opening heights and roof profile.','Product profiles, wall heights, assembly thicknesses and surveyed grade.','Project all four sides, roofline and opening heights. Apply geographic labels after orientation.','Confirm grade reference, weather protection and exterior material suitability.'],
+['A103','Sections',0,'shell wall opening roof part structure grade','Confirm ceiling height, floor build-up and any level changes.','Layers, opening heads, roof levels and support references.','Slice through selected walls, floors, openings and roof. Dimension headroom.','Resolve support, insulation continuity, condensation and junctions.'],
+['A104','Construction details',0,'shell wall opening fixture roof network part structure','Pick a wall, roof and floor assembly. Identify wet areas and unusual penetrations.','Catalog layer order, fasteners, flashing and matching installation references.','Call out repeated junctions and flag missing detail references.','Check waterproofing, thermal bridging, fire assemblies and steel penetrations.'],
+['A105','Schedules',0,'opening fixture part','Accept product models, sizes, finishes and substitutions.','Manufacturer data, operation, performance and clear dimensions.','Group by product, count instances and list tagged locations.','Confirm current specifications and supplier substitutions.'],
+['A106','Fire & life safety',4,'safety wall opening fixture site part','Identify sleeping zones, intended exit and any access needs. Accept or move proposed alarms.','Door swings, clear product openings, obstructions and mapped hazards.','Plot paths, show alarms and flag absent egress data.','Verify escape openings, travel paths, alarm coverage, separation, suppression and fire access.'],
+['S101','Foundation',5,'structure shell site grade network','Confirm placement, entry level and any decks. Provide available soils information.','Actual shell support points, service crossings and surveyed elevations.','Overlay supports, anchor references and penetration conflicts once supplied.','Engineer establishes soil assumptions, foundation, loads and anchorage. Check soils report or accepted waiver.'],
+['S102','Structural framing',0,'structure shell wall opening network roof fixture','Identify openings, removed steel, roof additions and heavy mounted equipment.','Container condition, measured frame geometry, proposed cuts and equipment weights.','Map proposed cutouts and remaining wall segments. Link each to a review item.','Engineer verifies load paths, bracing, reinforcement, welds and connection details.'],
+['S103','Roof framing',3,'roof shell structure part network air','Choose roof form, overhangs, equipment and preferred drainage side.','Roof assembly, product weights, slope, outlets and penetrations.','Project roof outline, falls and equipment conflicts. Reference supplied framing.','Verify uplift, support, waterproofing, roof fire evidence and truss calculations if used.'],
+['M101','Mechanical',3,'air network wall shell fixture part roof energy','Choose comfort zones, fuel preference, equipment and acceptable vent locations.','Room volumes, equipment ports, envelope properties and service clearances.','Diagram air connections, exhaust, condensate and proposed terminal locations.','Confirm loads, ventilation rates, equipment selection, ducts, discharge and mechanical isometric.'],
+['E101','Electrical',2,'power network fixture part wall site air water safety','Place lights, switches and outlets. Identify major appliances and preferred panel position.','Device ratings, equipment loads, switches and circuit references.','Draw device symbols and connections. Sum known connected loads and flag missing ratings.','Verify utility capacity, demand, circuit assignments, conductor sizing and protection.'],
+['P101','Plumbing',1,'water network fixture wall part site grade structure','Select wet fixtures, heater location, supply and sewer or septic preference.','Port positions, fixture types, available service points and discharge elevation.','Build a fixture list and connection diagram. Project an isometric once 3D routes exist.','Confirm pressure, venting, pipe sizes, slopes and penetrations. Verify service approvals.'],
+['EN101','Energy',3,'energy site shell opening wall roof part air water power','Choose envelope, glazing, heating, hot water and solar preferences.','Climate data, orientation, product performance and conditioned spaces.','Group glazing by direction and compute areas for energy software.','Confirm compliance path, approved calculations, Title 24 forms and field verification scope.']
+]
+const layers=[
+['Layout','#06d6a0','M3 3H21V21H3ZM10 3V14M10 10H21','Place the window and sink','Set the window offset and sink position. Drag a colored handle or use the sliders.','Shell, bathroom partition, room uses, cabinet run and product dimensions.'],
+['Plumbing','#79d3ed','M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2ZM9 15q0 3 3 3','Connect the wet fixtures','Move the sink or service point. Choose which connection to trace.','Sink, shower and toilet ports follow their fixtures. Lines show intent only.'],
+['Electrical','#ffc145','M14 2L4 14H11L10 22L20 9H13Z','Place a light and switch','Move the light or the switch. Dashed links show control and supply relationships.','A sample panel (P) and one lighting group. Wiring and circuit design remain open.'],
+['Air','#b8bcff','M3 8H14a3 3 0 1 0-3-3M3 12H19a3 3 0 1 1-3 3M3 16H9a3 3 0 1 1-3 3','Plan air supply and exhaust','Position the supply terminal and bath exhaust. Check where each meets the shell.','A sample comfort zone and two proposed connections. Arrows do not establish airflow rates.'],
+['Safety','#f78c6b','M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6ZM8 12L11 15L16 9','Mark the sleeping area and exit','Move the smoke alarm and the illustrative path start. Review the exit path against furniture.','Entry door, sleeping area and fixed objects come from Layout. This sketch does not certify safe escape.'],
+['Site','#b8dc8b','M12 22Q4 14 4 9a8 8 0 1 1 16 0Q20 14 12 22ZM15 9a3 3 0 1 1-6 0a3 3 0 1 1 6 0','Place the home on a sample lot','Drag the house or set both offsets. Observe the boundary distances.','A fictional 24 × 12 m parcel. No survey, required setbacks or actual terrain supplied.']
+]
+const initial={
+project:{template:'CypressStudy@1',catalog:'Demo@1',units:'mm',revision:1,parcelId:null},
+shell:{id:'H1',finishedSize:[11800,2200,2400],exteriorSize:[12192,2438,2896]},
+wall:{id:'P1',from:[9600,0],to:[9600,2200]},
+opening:{W1:{wallId:'South',offset:2400,width:1200,height:1000,sill:850},D1:{wallId:'South',offset:4900,width:900}},
+fixture:{Sink1:{partId:'KitchenSink',xyz:[8300,1850,900]},WC1:{xyz:[10300,1800,0]},Shower1:{xyz:[11200,1700,0]}},
+water:{inlet:[9150,2200],outlet:[9900,0]},
+power:{Panel1:[6400,0],Light1:[4250,1100,2400],Switch1:[7850,0,1100]},
+air:{Supply1:[4250,1600,2400],Exhaust1:[10550,880,2400]},
+safety:{Alarm1:[2650,1450,2400],pathStart:[1450,550],exitId:'D1'},
+site:{sampleOnly:true,size:[24000,12000],homeOriginXY:[4700,5000],surveyId:null},
+network:[['water','inlet','Sink1'],['water','inlet','WC1'],['water','inlet','Shower1'],['waste','Sink1','outlet'],['waste','WC1','outlet'],['waste','Shower1','outlet'],['power','Panel1','Switch1'],['control','Switch1','Light1']]
+}
+let home=structuredClone(initial),layer=0,service='water'
+const fields={
+window:['Window offset','opening.W1.offset',450,3500,'opening'],
+sink:['Sink center','fixture.Sink1.xyz.0',7700,9100,'fixture'],
+inlet:['Supply inlet','water.inlet.0',7800,11200,'water'],
+outlet:['Waste outlet','water.outlet.0',8300,11300,'water'],
+light:['Ceiling light','power.Light1.0',1100,9000,'power'],
+switch:['Wall switch','power.Switch1.0',7400,9100,'power'],
+supply:['Air supply','air.Supply1.0',1000,8600,'air'],
+exhaust:['Bath exhaust','air.Exhaust1.0',9950,11450,'air'],
+alarm:['Smoke alarm','safety.Alarm1.0',500,9000,'safety'],
+start:['Path start','safety.pathStart.0',450,2850,'safety'],
+east:['From west','site.homeOriginXY.0',0,11800,'site'],
+north:['From south','site.homeOriginXY.1',0,9550,'site']}
+const current=()=>[['window','sink'],['sink',service==='water'?'inlet':'outlet'],['light','switch'],['supply','exhaust'],['alarm','start'],['east','north']][layer]
+const value=k=>fields[k][1].split('.').reduce((o,p)=>o[p],home)
+function set(k,n){
+ const [,path,min,max]=fields[k],keys=path.split('.'),key=keys.pop(),obj=keys.reduce((o,p)=>o[p],home)
+ n=Math.min(max,Math.max(min,Math.round(n/50)*50))
+ if(obj[key]!==n){obj[key]=n;home.project.revision++}
+}
+const ink='#073b4c',teal='#008364',blue='#087fae',gold='#aa6500',purple='#6553b5',red='#c24a30'
+const rect=(x,y,w,h,c,s='none',r=5,t=1.6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="${s}" rx="${r}" stroke-width="${t}"/>`
+const line=(d,c=ink,w=2,dash='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${dash}"/>`
+const text=(x,y,v,c=ink,size=15)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="${size}" font-weight="650">${v}</text>`
+const dot=(x,y,r,c,s='none',w=1.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${s}" stroke-width="${w}"/>`
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const grip=(k,x,y,c,icon)=>`<g class="grip" data-key="${k}"><title>Drag ${fields[k][0]}</title><circle class="halo" cx="${x}" cy="${y}" r="18" fill="white" stroke="${c}" stroke-width="2"/>${dot(x,y,14,c)+text(x,y+5,icon,'white',15)}</g>`
+const tree=(x,y,r)=>dot(x+4,y+5,r,'#a7c5ab')+dot(x,y,r,'#bddda1','#7daa80')+repeat(5,i=>dot(x+Math.sin(i*1.256)*r*.56,y+Math.cos(i*1.256)*r*.56,r*.4,'#d4eab9'))+dot(x,y,r*.42,'#9bc284')
+const X=x=>70+x/10,Y=y=>314-y/10
+function drawing(){
+ const {fixture:f,opening:o,power,air,safety,water}=home
+ const pt=([x,y])=>[X(x),Y(y)]
+ const sx=X(f.Sink1.xyz[0]),wx=X(o.W1.offset),door=X(o.D1.offset),wall=X(home.wall.from[0])
+ const bed=rect(93,111,204,125,'#fff',ink,9)+rect(103,120,38,48,'#fffcf2','#bac4b6',9)+rect(103,177,38,48,'#fffcf2','#bac4b6',9)+rect(151,111,146,125,'#99d6bf','#508f81',7)+rect(151,111,22,125,'#c6ead6','#508f81')+repeat(6,i=>line('M190 '+(124+i*20)+'h93','#afdfce',3))
+ const lounge=rect(354,131,200,123,'#f6d4a9','none',16)+repeat(10,i=>line('M365 '+(142+i*11)+'h177','#ffebcf',2))+rect(349,105,216,84,'#699699',ink,13)+repeat(2,i=>rect(367+i*90,123,88,61,'#afd3cc',ink,10))+rect(351,107,211,17,'#87b5ae',ink,8)+dot(463,226,28,'#d19765',ink)+dot(459,222,26,'#f1c18d',ink)+tree(468,216,9)+tree(610,136,27)
+ const galley=rect(735,99,284,73,'#eed7b1',ink)+repeat(7,i=>line('M'+(748+i*41)+' 103v64','#ccac85',1))+rect(742,106,56,57,ink)+repeat(4,i=>dot(757+i%2*25,121+Math.floor(i/2)*25,9,'#476471','#fff'))+rect(sx-35,106,70,55,'#d5e5e6',ink,8)+rect(sx-28,113,56,40,'#a5c5cc',ink,7)+dot(sx,141,4,ink)+line('M'+sx+' 105v19',ink,5)
+ const bath=rect(wall+4,99,211,210,'#d7ebeb','none',0)+repeat(7,i=>line('M1036 '+(104+i*30)+'h208M'+(1040+i*30)+' 102v206','white',2))+rect(1147,104,94,94,'#e7f6f8',ink)+line('M1149 106l90 90m0 -90l-90 90','#b1cccd')+dot(1194,151,5,ink)+rect(1073,119,54,62,'white',ink,25)+rect(1070,105,60,18,'white',ink)+rect(1162,249,78,55,'#e8c293',ink)+rect(1172,255,58,41,'white',ink,16)+dot(1201,275,4,ink)
+ const shell=rect(70,94,1180,220,'#fffbef','none',0)+repeat(10,i=>line('M73 '+(107+21*i)+'h1172','#eddfc7',1))
+ const frame=rect(70,94,1180,220,'none',ink,1,10)+line('M1030 95v112m0 80v28',ink,8)+line('M1030 287h80a80 80 0 0 0-80-80','#597580',2)+rect(door,307,90,15,'#f6f9f8','none',0)+line('M560 314v-90a90 90 0 0 1 90 90','#55747a',2)+rect(wx,307,o.W1.width/10,14,'#8fd9ef',ink,0)+line('M'+wx+' 314h'+o.W1.width/10,'white',2)
+ let body=shell+bed+lounge+galley+bath+frame
+ const dim=line('M70 39v23m0 -11h1180m0 -12v23','#758e96',1.4)+rect(535,29,250,40,'#f6f9f8')+text(660,56,'11,800 mm  ·  finished',ink,17)
+ if(!layer){
+ body+=text(191,277,'Sleep')+text(454,280,'Living')+text(870,241,'Kitchen')+text(1158,230,'Bath')+text(605,358,'Entry')+line('M605 341v-16m-6 6 6-6 6 6')
+ body+=grip('window',wx+o.W1.width/20,314,teal,'↔')+grip('sink',sx,132,blue,'↔')+text(wx+o.W1.width/20,360,'W1 · '+value('window')+' mm',teal)+text(sx,202,'Sink1',blue)
+ }else if(layer<5){
+ body='<g opacity=".38">'+body+'</g>'+frame
+ if(layer===1){
+ const c=service==='water'?blue:'#98603b',port=service==='water'?'inlet':'outlet',end=pt(water[port])
+ const coords={...water,...Object.fromEntries(Object.entries(f).map(([k,v])=>[k,v.xyz]))}
+ for(const [kind,a,b] of home.network.filter(r=>r[0]===service)){
+ const [x,y]=pt(coords[a]),[xx,yy]=pt(coords[b])
+ body+=line('M'+x+' '+y+'V208H'+xx+'V'+yy,c,4,service==='water'?'':'8 6')
+ }
+ body+=dot(...pt(f.WC1.xyz),8,c,'white',3)+dot(...pt(f.Shower1.xyz),8,c,'white',3)+grip('sink',sx,129,c,'S')+grip(port,...end,c,'↔')+text(372,205,service==='water'?'Water supply · proposed':'Waste · proposed',c,21)+text(372,236,'Three sample connections only')+text(sx,179,'Sink1',c)
+ }else if(layer===2){
+ const [,panel,sw]=home.network.find(r=>r[0]==='power'),[,,lamp]=home.network.find(r=>r[0]==='control')
+ const [x,y]=pt(power[lamp]),[a,b]=pt(power[sw]),[u,v]=pt(power[panel])
+ body+=line('M'+u+' '+v+'V270H'+a+'V314M'+a+' 270V204H'+x,gold,4,'9 6')+dot(u,v,14,ink)+text(u,v+5,'P','white')+text(u,360,'Panel')+grip('light',x,y,gold,'☀')+grip('switch',a,b,gold,'S')+text(x,y-32,'Light 01',gold)+text(a,286,'Switch',gold)
+ }else if(layer===3){
+ const [x,y]=pt(air.Supply1),[a,b]=pt(air.Exhaust1)
+ body+=line('M'+x+' 94V'+y+'m-30 14 -25 25m55 -15v34m30 -44 25 25M'+a+' '+b+'V94m-8 9 8-9 8 9',purple,4)+grip('supply',x,y,purple,'≋')+grip('exhaust',a,b,purple,'↑')+text(x,260,'Supply',purple)+text(a,272,'Exhaust',purple)
+ }else{
+ const [x,y]=pt(safety.Alarm1),[a,b]=pt(safety.pathStart),exit=o[safety.exitId],cx=X(exit.offset+exit.width/2)
+ body+=line('M'+a+' '+b+'V282H'+cx+'V350m-8 -8 8 8 8-8',red,4,'9 6')+grip('alarm',x,y,red,'A')+grip('start',a,b,red,'•')+text(x,y-32,'Alarm',red)+text(cx+62,356,'Exit '+safety.exitId,red)
+ }
+ }else{
+ const [e,n]=home.site.homeOriginXY,x=360+e/40,y=352-(n+home.shell.exteriorSize[1])/40,w=home.shell.exteriorSize[0]/40,h=home.shell.exteriorSize[1]/40
+ return rect(360,52,600,300,'#e2f0d8','#628776',0)+rect(360,363,600,27,'#d4dfe0')+line('M370 376h580','white',2,'20 12')+tree(407,106,30)+tree(438,83,19)+tree(901,306,23)+text(660,36,'24 m · example parcel')+text(260,204,'12 m')+line('M1030 129v-50m-10 15 10-15 10 15')+text(1030,66,'N')+line('M360 '+(y+h/2)+'H'+x+'M'+(x+w/2)+' '+(y+h)+'V352',teal,2,'6 5')+text(205,253,'West · '+e+' mm',teal)+text(1100,254,'South · '+n+' mm',teal)+`<g data-key="house" class="grip">${rect(x,y,w,h,ink,'white',6,3)+repeat(19,i=>line('M'+(x+12+i*15)+' '+(y+5)+'v50','#365968',3))+rect(x+65,y+12,175,37,ink)+text(x+w/2,y+36,'✥  Drag home','white',17)}</g>`
+ }
+ return dim+body
+}
+const uses=(s,key)=>s[3].split(' ').includes(key)
+const chips=items=>items.map(s=>`<button class="chip" data-sheet="${s[0]}">${s[0]} · ${s[1]}</button>`).join('')
+const dictionary=k=>`<details id="rec-${k}"><summary>${records[k][0]} <code style="display:inline"> · ${k}</code></summary><code>${records[k][1]}</code><p>${records[k][2]}</p><div class="row">${chips(sheets.filter(s=>uses(s,k)))}</div></details>`
+$('#dict').innerHTML=Object.keys(records).map(dictionary).join('')
+const controls=$('#controls'),canvas=$('#canvas')
+function draw(){
+ canvas.innerHTML=`<svg viewBox="0 0 1320 406" role="img" aria-label="${layers[layer][3]} · use controls below to edit">${drawing()}</svg>`
+ current().forEach(k=>{
+ const el=$('#v-'+k)
+ el.value=value(k)
+ $('#out-'+k).textContent=value(k).toLocaleString('en-US')+' mm'
+ })
+ $('#json').textContent=JSON.stringify(home,null,2)
+}
+function diagram(i){
+ layer=i
+ const [,color,,title,choice,defaults]=layers[i]
+ $('#layers').innerHTML=layers.map(([n,c,d],j)=>`<button aria-pressed="${i===j}" data-view="${j}"><span class="ico" style="background:${c}"><svg viewBox="0 0 24 24"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${n}</button>`).join('')
+ $('#eyebrow').textContent='0'+(i+1)+' / 06  ·  '+name+'   /   Drag colored handles'
+ $('#title').textContent=title
+ $('#choice').textContent=choice
+ $('#defaults').textContent=defaults
+ controls.innerHTML=current().map((k,j)=>{
+ const [label,path,min,max]=fields[k]
+ return `<div class="slider"><label for="v-${k}"><span class="key" style="background:${layer?color:j?blue:teal}"></span>${label} &nbsp;<output id="out-${k}"></output></label><input type="range" id="v-${k}" data-edit="${k}" min="${min}" max="${max}" step="50"></div>`
+ }).join('')+(i===1?`<label>Trace <select id="trace"><option value="water">Supply</option><option value="waste">Waste</option></select></label>`:'')
+ if(i===1)$('#trace').value=service
+ $('#affected').innerHTML=chips(sheets.filter(s=>current().some(k=>uses(s,fields[k][4]))))
+ draw()
+}
+function sheet(i){
+ const [id,name,view,refs,...columns]=sheets[i]
+ $('#sheets').innerHTML=sheets.map(([code,label],j)=>`<button data-sheet="${code}" aria-pressed="${i===j}"><code>${code}</code>${label}</button>`).join('')
+ $('#detail').innerHTML=`<div class="spread"><div><small>Proposed sheet · ${id}</small><h2>${name}</h2></div><button class="accent" data-view="${view}">Explore ${layers[view][0]} ↗</button></div>
+ <div class="grid">${columns.map((v,j)=>`<div class="tile"><h3>${['You specify','Template or records','Software derives','Professional review'][j]}</h3><p>${v}</p></div>`).join('')}</div>
+ <h3 class="sub">Source fields</h3><p class="hint">Select a record to see its fields and all dependent sheets.</p>
+ <div class="row">${refs.split(' ').map(k=>`<button data-record="${k}">${records[k][0]}</button>`).join('')}</div>
+ <h3 class="sub">What can wait?</h3><p>${['G001','C101','C102','S101','EN101'].includes(id)?'No parcel selected. Keep site-dependent results blank until verified site data is available.':'Draft from template assumptions. Keep missing evidence visible and revisit the sheet when the parcel and products are known.'}</p>
+ <p class="hint">Sheet IDs and groupings are illustrative. The county checklist calls out plumbing and mechanical isometrics for single-family homes. Confirm the scope of separate trade sheets for this project.</p>`
+}
+function tab(i){
+ document.querySelectorAll('section').forEach((el,j)=>el.hidden=i!==j)
+ document.querySelectorAll('nav button').forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+ window.scrollTo(0,0)
+}
+document.querySelectorAll('nav button').forEach((el,j)=>el.onclick=()=>tab(j))
+function inspect(k){
+ tab(2)
+ const el=$('#rec-'+k)
+ el.open=true
+ el.scrollIntoView({block:'center'})
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.sheet){sheet(sheets.findIndex(s=>s[0]===b.dataset.sheet));tab(1);$('#sheets [aria-pressed=true]').scrollIntoView({block:'nearest'})}
+ if(b.dataset.view!==undefined){diagram(+b.dataset.view);tab(0)}
+ if(b.dataset.record)inspect(b.dataset.record)
+})
+$('#inspect').onclick=()=>inspect(fields[current()[0]][4])
+$('#reset').onclick=()=>{home=structuredClone(initial);service='water';diagram(layer)}
+$('#download').onclick=()=>{
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([$('#json').textContent],{type:'application/json'}))
+ link.href=url;link.download='city-diagram-example.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+controls.oninput=e=>{if(e.target.dataset.edit){set(e.target.dataset.edit,+e.target.value);draw()}}
+controls.onchange=e=>{if(e.target.id==='trace'){service=e.target.value;diagram(1)}}
+let drag
+canvas.onpointerdown=e=>{
+ const g=e.target.closest('[data-key]')
+ if(!g||drag)return
+ const k=g.dataset.key
+ canvas.setPointerCapture(e.pointerId)
+ drag={k,id:e.pointerId,x:e.clientX,y:e.clientY,scale:1320/canvas.querySelector('svg').getBoundingClientRect().width,base:k==='house'?value('east'):value(k),north:value('north')}
+}
+canvas.onpointermove=e=>{
+ if(!drag||e.pointerId!==drag.id)return
+ const {k,x,y,base,north,scale}=drag
+ if(k==='house'){set('east',base+(e.clientX-x)*scale*40);set('north',north-(e.clientY-y)*scale*40)}
+ else set(k,base+(e.clientX-x)*scale*10)
+ draw()
+}
+canvas.onlostpointercapture=()=>drag=null
+diagram(0);sheet(3);tab(0)
+</script></html>

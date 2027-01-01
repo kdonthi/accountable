@@ -1,0 +1,8 @@
+{
+  "id":"Case B",
+  "source":"2015 MLS listing and public facts panel. Independent street photo.",
+  "facts":{"built":1956,"bedrooms":2,"stories":1,"area":1210,"lot":4792,"garage":"Detached","fireplace":"Living","patio":"Kitchen"},
+  "units":"ft and ft²",
+  "bathEvidence":{"listing":1.5,"publicRecord":1},
+  "observations":["Single car garage","Bungalow with wood floors and open beam ceilings","Roof covering listed as tar and gravel","Front porch. Entry between two windows, approximately central.","Patio off kitchen"]
+}

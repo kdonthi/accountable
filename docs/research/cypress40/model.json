@@ -1,0 +1,158 @@
+{
+  "units": "mm",
+  "origin": "Front left finished floor. X right, Y toward back, Z up. Coordinates are nominal.",
+  "shell": [
+    12192,
+    2438,
+    2896
+  ],
+  "finished": [
+    11800,
+    2200,
+    2400
+  ],
+  "partitionX": [
+    9600,
+    9700
+  ],
+  "D2_start_width_height": [
+    180,
+    800,
+    2050
+  ],
+  "exterior_face_x_width_height_sill": {
+    "D1": [
+      "Front",
+      4800,
+      900,
+      2100,
+      0
+    ],
+    "W1": [
+      "Front",
+      850,
+      1400,
+      1000,
+      900
+    ],
+    "W2": [
+      "Front",
+      3100,
+      1250,
+      1200,
+      800
+    ],
+    "W3": [
+      "Front",
+      6800,
+      1450,
+      1000,
+      900
+    ],
+    "W4": [
+      "Back",
+      7300,
+      1100,
+      600,
+      1200
+    ],
+    "W5": [
+      "Back",
+      9850,
+      600,
+      450,
+      1650
+    ]
+  },
+  "objects_x_y_width_depth_height": {
+    "Bed": [
+      200,
+      730,
+      2050,
+      1370,
+      500
+    ],
+    "Sofa": [
+      2920,
+      1370,
+      1700,
+      780,
+      780
+    ],
+    "Table": [
+      3320,
+      390,
+      900,
+      500,
+      420
+    ],
+    "Wardrobe": [
+      5000,
+      1600,
+      1000,
+      600,
+      2100
+    ],
+    "Counter": [
+      6250,
+      1600,
+      2550,
+      600,
+      900
+    ],
+    "Hob": [
+      6500,
+      1650,
+      500,
+      500,
+      60
+    ],
+    "Sink": [
+      7500,
+      1650,
+      700,
+      500,
+      200
+    ],
+    "Fridge": [
+      8850,
+      1500,
+      650,
+      700,
+      1900
+    ],
+    "Vanity": [
+      9780,
+      1690,
+      800,
+      510,
+      850
+    ],
+    "WC": [
+      10700,
+      1450,
+      440,
+      750,
+      760
+    ],
+    "Shower": [
+      10900,
+      0,
+      900,
+      900,
+      2100
+    ]
+  },
+  "notes": "Hob and sink are worktop inserts. Outer datum offsets are assumed. No parcel or engineering data.",
+  "siteExampleOnly": {
+    "size": [
+      24000,
+      16000
+    ],
+    "origin": [
+      5000,
+      6000
+    ]
+  },
+  "floorAllowance": 230
+}

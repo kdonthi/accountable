@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From a listing to three drawings · Home Design Engine</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f5;color:#073b4c;font:15px/1.52 'Instrument Sans',system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:25px 4% 60px}header,.row,nav,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font-size:17px;font-weight:700}header span:first-letter{color:#009978}a{color:#096456;font-weight:600}h1{font-size:clamp(34px,4.7vw,61px);line-height:1.07;letter-spacing:-.055em;margin:32px 0 12px}h2{font-size:24px;letter-spacing:-.7px;margin:0 0 9px}h3{margin:4px 0;font-size:17px}p{margin:5px 0 14px;color:#43636d}.lead{font-size:17px;max-width:850px}
+small,.tag,code{font:600 12px/1.55 'JetBrains Mono',monospace;letter-spacing:.4px}small,.tag{text-transform:uppercase}.tag{background:#d5f8ec;padding:6px 10px;border-radius:7px}button{font:600 14px system-ui;color:inherit;border:none;border-radius:11px;cursor:pointer;padding:11px 14px;background:#eaf0f2}button:hover{background:#cbefe6}button[aria-pressed=true]{color:white;background:#073b4c}button:focus-visible{outline:3px solid #118ab2;outline-offset:2px}.tabs{justify-content:flex-start;gap:6px}
+nav{margin:21px 0 12px}nav button{flex:1;background:white;padding:16px 10px}article,aside{padding:21px;background:white;border-radius:18px;min-width:0}.layout{display:grid;grid-template-columns:340px 1fr;gap:14px}.step{position:relative;border-radius:14px;padding:15px;background:#dff8ef}.step+.step{margin-top:18px}.step+.step:before{content:"";position:absolute;left:30px;height:18px;width:2px;top:-18px;background:#62878c}.step:nth-child(2){background:#fff1ce}.step:nth-child(3){background:#fbe7dc}.step p{font-size:14px;margin:4px 0}.step code{font-size:13px;overflow-wrap:anywhere}
+#diagram{display:block;width:100%;height:415px;object-fit:contain;margin:15px auto}#result{background:#eff5f5;border-radius:12px;padding:14px}#result p{margin:3px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}.three b{display:block;font-size:30px;letter-spacing:-1px}.three p{font-size:14px;margin-bottom:0}.scroll{overflow:auto}table{width:100%;text-align:left;border-collapse:collapse;font-size:14px}td,th{padding:10px}tbody tr:nth-child(odd){background:#f1f6f6}td:first-child{font-weight:600}td small{display:block;font-size:10px}.hit{color:#007257}.miss{color:#b04326}.skip{color:#64727c}summary{cursor:pointer;font-weight:700}details{padding:10px 0}pre{background:#073b4c;color:#cff2df;white-space:pre-wrap;overflow-wrap:anywhere;max-height:350px;overflow:auto;padding:16px;border-radius:12px;font-size:13px}.note{padding:16px;background:#fff1cf;border-radius:12px;margin:16px 0}footer{font-size:13px;margin-top:22px}.muted{font-size:13px}.sub{margin-top:16px}
+@media(max-width:840px){.layout,.three{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}article,aside{padding:14px}.scroll table{min-width:640px}#diagram{height:290px}.tabs button{flex:1;padding:9px}.step{padding:10px}header{font-size:14px}}
+</style>
+<main>
+<header><span>◩ &nbsp; Home Design Engine</span><a href="index.html">Open editable study ↗</a></header>
+<h1>One house, three drawings</h1>
+<p class="lead">Follow a fact from a listing to a line on a plan. Then see what two attempts got right at 805 Filmore Street, Monterey.</p>
+<nav aria-label="Trace a decision"></nav>
+<div class="layout">
+<aside id="trace"></aside>
+<article><div class="row"><div class="tabs" id="runs"></div><a id="full">Enlarge ↗</a></div>
+<img id="diagram" alt="Selected sheet">
+<div id="result" aria-live="polite"></div></article>
+</div>
+<article class="sub">
+<div class="row"><h2>What an editor needs to capture</h2><a href="../../mockups/city.html">Browse all 16 sheets ↗</a></div>
+<p>Draw a footprint once. Each room and opening references its parent. A room name alone cannot locate a wall.</p>
+<div class="scroll"><table><thead><tr><th>Input panel</th><th>Record to store</th><th>Output</th><th>Still missing</th></tr></thead><tbody>
+<tr><td>Brief</td><td>Use, source, dates, disputed facts</td><td>Titles and assumptions</td><td>Which measurements are verified?</td></tr>
+<tr><td>Site</td><td>Parcel corners, street edge, building transform, garage</td><td>C101 · Position and offsets</td><td>Survey, grades and utilities</td></tr>
+<tr><td>Layout</td><td>Outline, partitions, room IDs, fixture and opening coordinates</td><td>A101 · Plan and dimensions</td><td>Measured room boundaries</td></tr>
+<tr><td>Facade</td><td>Wall ID, opening offset, width, sill, height, roof profile</td><td>A102 · Street view</td><td>Opening sizes and roof levels</td></tr>
+<tr><td>Service overlays</td><td>Fixture ID, ports, circuits, paths and review status</td><td>Plumbing, power, air and safety</td><td>Outside this test. No engineering inferred.</td></tr>
+</tbody></table></div>
+<details><summary>Inspect the fresh agent’s actual model</summary><pre id="data"></pre></details>
+</article>
+<h2 style="margin-top:32px">How well did the guesses travel?</h2>
+<p>Both versions use the same property. Run A used the public listing and a separate house for sheet conventions. Run B used a fresh agent and an anonymized brief. Only the evaluator sees both attempts here.</p>
+<div class="three" id="metrics"></div>
+<article>
+<div class="row"><h2>Check the evidence</h2><div id="kind" class="tabs"></div></div>
+<p id="rule"></p><div id="score" class="scroll"></div>
+<p class="muted">Exact categories and counts. Areas and dimensions must fall within 5% of the reference. Empty or ambiguous fields are skipped. Feet and square feet are rounded here only.</p>
+<div class="note"><b>Most useful next input</b> &nbsp; Ask the user to trace the exterior corners before arranging rooms. A total area cannot reveal a rear wing. Measure the street edge and mark the entrance to tie the plan to the site.</div>
+</article>
+<article class="sub"><h2>Keep the answer out of the generator</h2>
+<p><b>01 &nbsp; Prepare.</b> Give a fresh agent a case ID and independent observations. Withhold the address, prior predictions, examples, reference drawings and scores.</p>
+<p><b>02 &nbsp; Generate.</b> The agent resolves conflicts explicitly and writes a model. A renderer projects the model into three SVGs. Save the input, generator, model and predictions with their checksums.</p>
+<p><b>03 &nbsp; Evaluate.</b> Join frozen predictions to the separately maintained reference table by field name. Count the fields that were provided separately from the spatial relationships that had to be inferred.</p>
+<p><b>04 &nbsp; Revise.</b> Use misses to improve the questions in the editor. Evaluate those changes on a different, unseen house.</p>
+<p class="muted">Run B is a fresh-context replication. The coordinator had already seen the answers and prepared the anonymized brief from earlier observations. The worker shared the machine with instructions to read only the staged files. This is procedural separation, not an access-controlled experiment. One property cannot measure general accuracy.</p>
+<details><summary>Audit files and sources</summary>
+<p><a href="index.html">Editable Run A</a> · <a href="SHA256SUMS">A checksums</a> · <a href="blind/input.json">Blind brief</a> · <a href="blind/model.json">B model</a> · <a href="blind/prediction.json">B predictions</a> · <a href="blind/SHA256SUMS">B checksums</a> · <a href="../../../.agents/skills/home-diagrams/SKILL.md">Reusable skill</a></p>
+<p><a href="https://www.redfin.com/CA/Monterey/805-Filmore-St-93940/home/14962040">Independent listing</a> · <a id="source">City of Monterey ARC packet, April 16, 2025</a>. Pages 24 and 28 cover another property. Pages 87–96 include existing and proposed work at Filmore. Only existing conditions count. Image excerpts credited to Lee–Jagoe Architecture, Exhibit A. The packet does not establish the original 1956 construction or present conditions.</p>
+</details></article>
+<footer>Research mockup · Three schematic sheets · No permit or engineering approval</footer>
+</main>
+<script src="model.js"></script><script src="evaluation.js"></script><script src="replication.js"></script>
+<script>
+const packet='https://agendas.monterey.gov/OnBaseAgendaOnline/Documents/DownloadFileBytes/Architectural_Review_Committee_Meeting_6173_Agenda_Packet_4_16_2025_4_00_00_PM.pdf?documentType=5&isAttachment=True&meetingId=6173#page='
+document.querySelector('#source').href=packet+87
+const $=s=>document.querySelector(s)
+const topics=[
+ ['01  Footprint',1,'area','Living area','The listing gives 1,210 ft². There is no measured outline.','Store the exterior corners. If missing, label the chosen perimeter as an assumption.','A101 · Floor plan','The perimeter controls wall runs, the site footprint and the facade width.','shape','The existing rear wing is hatched for removal. It counts as part of the original home.'],
+ ['02  Room placement',1,'kitchenZone','Kitchen and patio','The listing connects the patio to the kitchen. It never says which side faces the street.','Place a kitchen region and a patio connection relative to the street.','A101 · Floor plan','A room position locates its fixtures. Water and waste still need separate endpoints.','kitchenZone','The submitted cover labels the retained kitchen at the front left. See p. 87.'],
+ ['03  Site',0,'lot','Parcel area','4,792 ft² from the listing. There are no boundary coordinates in the brief.','Set the lot shape, street edge and house origin. Distances follow from placement.','C101 · Site plan','Place the garage and house on the same parcel. Compare the distance from the front line to the house wall.','front','The existing front setback is 24′ 5″. Page 77 distinguishes it from the minimum.'],
+ ['04  Street elevation',2,'entry','Front door','The street photo shows a door between two windows.','Link the entry to a front wall. A door offset sets its position in the plan and elevation.','A102 · Street elevation','Project horizontally from the front wall. Add opening heights and the roof profile.','roof','The existing street view shows a flat roof. Covering material alone does not determine shape.']
+]
+const attempts=[predict(baseline),replica.expected]
+let topic=0,run=1
+function tabs(el,labels,active,fn){
+ const parent=$(el)
+ parent.replaceChildren(...labels.map((s,i)=>{const b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',i===active);b.onclick=()=>fn(i);return b}))
+}
+const fmt=x=>x==null?'—':typeof x==='number'?+x.toFixed(2):x
+function trace(){
+ tabs('nav',topics.map(t=>t[0]),topic,i=>{topic=i;trace()})
+ tabs('#runs',['A · Original','B · Fresh agent','City excerpt'],run,i=>{run=i;trace()})
+ const [,i,key,title,input,store,output,projection,test,why]=topics[topic]
+ const fields=[
+ ['home','parcel'],['rooms.Kitchen','patio'],['home','garage','drive'],['doors.0','roof']
+ ][topic]
+ const data=fields.map(path=>path+' = '+JSON.stringify(path.split('.').reduce((v,k)=>v[k],replicaModel),(k,v)=>typeof v==='number'?+v.toFixed(2):v)).join('\n')
+ const info=spatial.find(t=>t[0]===test)
+ $('#trace').innerHTML=`<div class="step"><small>01 · Evidence</small><h3>${title}</h3><p>${input}</p></div><div class="step"><small>02 · Model decision</small><p>${store}</p><code>${key} · A ${fmt(attempts[0][key])} / B ${fmt(attempts[1][key])}</code><details><summary>Run B fields</summary><pre>${data}</pre><p>Rectangles use left, front, width and depth in feet. Openings use axis, wall coordinate, start, width, sill and height.</p></details></div><div class="step"><small>03 · Generated view</small><h3>${output}</h3><p>${projection}</p></div>`
+ const code=['C101','A101','A102'][i]
+ $('#diagram').src=$('#full').href=run===2?['site','plan','front'][i]+'-evidence.png':(run===1?'blind/':'')+code+(run===0&&i===2?'-display':'')+'.svg'
+ $('#diagram').alt=(run===2?'City reference excerpt':run===1?'Fresh prediction':'Original prediction')+' · '+output
+ $('#result').innerHTML=`<b>${info[1]} &nbsp; · &nbsp; A ${fmt(attempts[0][test])} &nbsp; / &nbsp; B ${fmt(attempts[1][test])} &nbsp; / &nbsp; City ${fmt(info[2])}</b><p>${why} <a href="${packet+info[3]}">p. ${info[3]}</a></p>`
+}
+const counts=r=>r.filter(x=>x.match).length+' / '+r.filter(x=>x.match!==null).length
+$('#metrics').innerHTML=attempts.map((p,i)=>`<article><small>${i?'B · Fresh agent':'A · Original'}</small><b>${counts(grade(spatial,p))}</b><p>Spatial checks matched</p></article>`).join('')+'<article><small>Independent properties</small><b>1</b><p>Two runs on the same house</p></article>'
+function table(i){
+ tabs('#kind',['Spatial guesses','Listing facts'],i,table)
+ const [a,b]=attempts.map(p=>grade(i?checks:spatial,p))
+ const cell=r=>`<td class="${r.match===null?'skip':r.match?'hit':'miss'}">${fmt(r.value)}<small>${r.match===null?'Skip':r.match?'Match':'Miss'}</small></td>`
+ $('#rule').textContent='A matched '+counts(a)+'. B matched '+counts(b)+'. '+(i?'These fields reflect source agreement, not prediction skill.':'Skipped fields stay visible. Both runs use the same scoring rules.')
+ $('#score').innerHTML='<table><thead><tr><th>Check</th><th>Run A</th><th>Run B</th><th>City</th><th>Why</th></tr></thead><tbody>'+a.map((r,j)=>`<tr><td>${r.name}</td>${cell(r)}${cell(b[j])}<td>${fmt(r.ref)}</td><td><a href="${packet+r.page}">p. ${r.page}</a> · ${r.note}</td></tr>`).join('')+'</tbody></table>'
+}
+$('#data').textContent=JSON.stringify(replicaModel,null,2)
+trace();table(0)
+</script></html>

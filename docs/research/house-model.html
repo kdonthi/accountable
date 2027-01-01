@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading a house through its systems</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f5;color:#073b4c;font:16px/1.55 'Instrument Sans',system-ui,sans-serif}
+main{width:min(1120px,93%);margin:auto;padding:28px 0 56px}a{color:#056484}nav,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{font-size:14px}nav strong{margin-right:auto}
+h1,h2,h3,p{margin:0 0 12px}h1,h2{letter-spacing:-.045em;line-height:1.07}h1{font-size:clamp(36px,5vw,62px);margin:38px 0 14px}h2{font-size:32px}p{max-width:78ch}
+section{margin:40px 0}article,details,figure{padding:22px;border-radius:18px;background:white;min-width:0;margin:0}
+small{font:600 12px/1.6 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#126650;display:block;margin-bottom:6px}
+button{border:0;background:white;padding:10px 15px;border-radius:12px;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+button[aria-pressed=true]{background:#06d6a0}button:hover{box-shadow:inset 0 0 0 2px #118ab2}
+.grid,.pair{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin:14px 0}.pair{grid-template-columns:1.35fr 1fr}
+figure{color:white;background:#073b4c}figure small{color:#06d6a0}figure button{color:#073b4c;font-size:14px}svg{width:100%;display:block;margin:18px 0}
+figcaption{color:#cdd8db;font-size:14px;margin-top:16px}summary{cursor:pointer;font-weight:700;font-size:19px}
+details[open] summary{margin-bottom:18px}li{margin-bottom:10px}article p:last-child{margin:0}
+#finding{background:#fff0cf;padding:14px;border-radius:12px}footer{font-size:14px}
+@media(max-width:800px){.grid,.pair{grid-template-columns:1fr}nav strong{width:100%}figure,article{padding:16px}.row{gap:7px}button{font-size:14px;padding:9px}}
+</style>
+<main>
+<nav><strong>Residential systems / Research notes</strong><a href="#read">Drawings</a><a href="#edit">Change test</a><a href="#idea">Design question</a></nav>
+<h1>One housing plan, every sheet</h1>
+<p><strong>The first-level housing plan is the source of truth for the entire construction package.</strong> From one saved revision and its versioned references, another team must be able to recreate every required drawing without seeing the originals.</p>
+<p>The floor plan is one view. Read each sheet below and ask what the housing plan must capture to reproduce it. If a required decision is missing, flag the affected sheets and keep the package incomplete. <a href="../intent.md">Product intent</a></p>
+<p>A sink symbol tells us where someone washes dishes. Can we also tell where the water comes from, where it drains and whether the pipes fit behind the cabinet? Each answer needs different evidence.</p>
+<section id="read">
+<small>01 / Read the drawings</small>
+<h2>One home, several views</h2>
+<p>Start with the 550 sq ft Lemoore home. Switch disciplines to see what each sheet adds. The San Luis Obispo example is a separate home and shows another way to present the same information.</p>
+<div class="row" id="tabs"></div>
+<div class="grid" aria-live="polite">
+<article><small>Visible on the sheet</small><h3 id="headline"></h3><p id="visible"></p><div id="refs"></div></article>
+<article><small>What we can carry forward</small><h3 id="reuse"></h3><p id="carry"></p></article>
+<article><small>Still open</small><h3 id="question"></h3><p id="gap"></p></article>
+</div>
+<p><strong>Reading rule.</strong> Check the contents of each page. A sheet title can point to an empty schedule. A symbol in a legend can describe a device without locating it in the home.</p>
+</section>
+<section id="edit">
+<small>02 / Try a change</small><h2>Move the sink. What else moves?</h2>
+<p>This invented kitchen isolates one question from the drawings. Switch views, then move the sink. Watch which parts of the design remain true.</p>
+<div class="pair">
+<figure><small>Illustration · plan view · no scale</small>
+<div class="row" id="modes"><button>Layout</button><button>Connections</button><button>Pipe paths</button></div>
+<svg viewBox="0 0 540 265" role="img" aria-label="Schematic kitchen with movable sink and three service points">
+<defs><pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#255666"/></pattern></defs>
+<rect width="540" height="265" fill="url(#paper)"/>
+<path d="M8 250V10H532V250" fill="none" stroke="white" stroke-width="5"/>
+<path d="M8 114H532M114 10V114M290 10V114M466 10V114" fill="none" stroke="#91acb5" stroke-width="2"/>
+<g id="lines" fill="none" stroke-width="4"></g>
+<g id="sink" transform="translate(202 0)">
+<rect x="-65" y="24" width="130" height="75" rx="14" stroke="#06d6a0" stroke-width="4" fill="#073b4c"/>
+<circle cy="61" r="8" fill="#06d6a0"/><path d="M-10 24V41H10" fill="none" stroke="white" stroke-width="4"/>
+<g id="ports"><circle cx="-28" cy="99" r="6" fill="#ff977a"/><circle cy="99" r="6" fill="#69d9ff"/><circle cx="28" cy="99" r="6" fill="#ffc145"/></g></g>
+<g id="ends" font-size="18" text-anchor="middle">
+<g fill="#ff977a"><circle cx="90" cy="213" r="7"/><text x="90" y="244">Hot</text></g>
+<g fill="#69d9ff"><circle cx="245" cy="213" r="7"/><text x="245" y="244">Cold</text></g>
+<g fill="#ffc145"><circle cx="445" cy="213" r="7"/><text x="445" y="244">Waste</text></g></g>
+</svg>
+<button id="move">Move sink one bay right</button><figcaption id="legend"></figcaption>
+</figure>
+<article aria-live="polite"><small id="state"></small><h3 id="result"></h3><p id="finding"></p>
+<p><strong>Stays the same</strong><br>One sink, one product selection and the same three intended services in this example.</p>
+<p><strong>Needs review after a move</strong><br>Cabinet fit, actual pipe paths, drain elevation, wall or floor penetrations and any conflict with framing. Pipe lengths and fittings remain uncertain until a route is chosen.</p></article>
+</div>
+</section>
+<section>
+<small>03 / Work backwards</small><h2>Who can answer each question?</h2>
+<div class="grid">
+<article><h3>Ask the resident</h3>Where should the sink go? Which lights should this switch operate? What rooms need independent temperature control? Record preferences and known constraints.</article>
+<article><h3>Let software help</h3>Count placed fixtures, project confirmed positions into other views and list affected drawings. AI can suggest routes or equipment. Keep alternatives visible until someone selects one.</article>
+<article><h3>Get design evidence</h3>Check product connection locations, utility conditions, structural clearances, loads and sizing with the relevant designer. Identify the drawing, measurement or calculation behind each decision.</article>
+</div>
+</section>
+<section id="idea">
+<small>04 / A hypothesis to test</small><h2>Could we start with three questions?</h2>
+<details><summary>Explore a possible model</summary>
+<p>Try representing a house through three questions. Each can be answered independently, so a user can describe intent while a physical design is still missing.</p>
+<ol>
+<li><strong>What exists, and where?</strong> Spaces, assemblies and equipment have stable identities. A sink belongs in a particular cabinet. Its connection points move with it.</li>
+<li><strong>What serves or controls what?</strong> Hot water feeds the sink. A switch controls two lights. An air system serves a room. These relationships can survive a move.</li>
+<li><strong>Where does the physical work go?</strong> A chosen path can branch, cross walls or share a segment with other paths. One control relationship may have no dedicated cable at all.</li>
+</ol>
+<p>For each answer, distinguish what someone observed, what someone proposed and what a reviewer confirmed. Keep the source and the design version. Leave unanswered questions visible.</p>
+<p><strong>Test before choosing a schema.</strong> Move a sink without duplicating it. Add a second fixture to a shared supply without counting the shared pipe twice. Change which lights a switch controls without inventing a wire path. Then see whether the same approach can describe a duct serving two rooms.</p>
+<p><strong>Open question.</strong> Does a gravity drain need its own representation for slope and elevation, or can it share a route description with ducts and conduit? Test with a vertical section and a branch before deciding.</p>
+</details>
+</section>
+<footer>Source notes · <a href="residential-systems.md">Residential systems research and page references</a>. The illustrations are hypothetical. The examples do not establish local permit requirements.</footer>
+</main>
+<script>
+const sheets=[
+['Plumbing','Water supply','Hot and cold lines connect the water heater and supply to fixtures. Tables list fixture units and sizing information.',[14],'Fixture identity','Use the sink location for the floor plan and water views. Trace hot and cold separately.','Where does waste go?','A water supply plan leaves the drain destination, vent, slope and vertical clearances open.'],
+['Electrical','Devices and panel','The electrical sheet combines device symbols, control arcs and a panel schedule. The other home shows lighting controls alongside mechanical and finish plans.',[13,0],'Two kinds of links','Which switch operates a light and which circuit supplies it are separate questions. Changing one need not change the other.','Where is the cable?','An arc can describe control intent. It cannot establish the physical cable run or its length.'],
+['Mechanical','Equipment and installation','Lemoore shows how an air handler sits in the attic. San Luis Obispo locates equipment and summarizes ventilation.',[11,0],'Location and access','An equipment symbol anchors a plan view. A section adds heights, supports and the space around it.','How does air get there?','Check the distribution design, loads, airflow, exhaust destination and service access. An equipment location alone cannot resolve them.'],
+['Architecture','Rooms and fixtures','The floor plan locates rooms, partitions, openings and fixtures. A section adds the vertical relationship between floor, walls and roof.',[4,5],'Shared locations','Use the room and wall locations to align trade views. A floor plan can establish which room contains a sink.','Where are the hookups?','The sink footprint does not locate its individual supply and waste connections. Check the selected product and installation detail.'],
+['Structure','Supports and framing','The foundation and bracing plan, roof framing and details show where building elements support one another.',[9,10,11],'Check crossings','Compare proposed service paths against actual framing positions. A crossing in plan needs a height check.','Can a pipe pass through?','A drawing overlap alone cannot confirm a clash or authorize an opening. Review the member, elevation and connection detail.'],
+['Life safety','Alarm symbols','The San Luis Obispo electrical legend identifies smoke and carbon monoxide alarm symbols.',[0],'Use the same room plan','Match placed symbols to the legend and their rooms. Track sleeping areas and exits when reviewing layout changes.','Is coverage complete?','A legend cannot establish installed locations, required coverage or suppression design. Keep those questions open.']
+]
+const get=id=>document.getElementById(id)
+const lemoore='https://www.lemoore.gov/DocumentCenter/View/1338/Accessory-Dwelling-ADU--Pre-Approved-Plan-550-sq-ft-ADU---CITY-OF-LEMOORE-2026?bidId=#page='
+const slo='https://www.slocounty.ca.gov/departments/planning-building/forms-documents/pre-reviewed-adu-forms-and-documents/bid-sets/manzanita-plan-2a-bid-set#page=9'
+function select(id,i){[...get(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+sheets.forEach(([name,title,obs,pages,reuse,carry,q,gap],i)=>{
+ const btn=document.createElement('button')
+ btn.textContent=name
+ btn.onclick=()=>{
+ select('tabs',i)
+ Object.entries({headline:title,visible:obs,reuse,carry,question:q,gap}).forEach(([id,value])=>get(id).textContent=value)
+ get('refs').innerHTML=pages.map(n=>n?'<a href="'+lemoore+n+'">Lemoore p. '+n+'</a>':'<a href="'+slo+'">San Luis Obispo p. 9</a>').join(' · ')
+ }
+ get('tabs').append(btn)
+})
+get('tabs').firstChild.click()
+let mode=1,moved=false
+function draw(){
+ select('modes',mode)
+ const x=moved?378:202
+ get('sink').setAttribute('transform','translate('+x+' 0)')
+ for(const id of ['ends','ports'])get(id).style.display=mode?'':'none'
+ get('lines').innerHTML=mode?[90,245,445].map((end,i)=>{
+ const offset=(i-1)*28
+ const path=mode===1?'M'+(x+offset)+' 99 L'+end+' 213':'M'+(202+offset)+' 99 V'+(137+i*22)+' H'+end+' V213'
+ return '<path d="'+path+'" stroke="'+['#ff977a','#69d9ff','#ffc145'][i]+'" stroke-dasharray="'+(mode===1?'6 6':moved?'12 4':'none')+'"/>'
+ }).join(''):''
+ get('move').textContent=moved?'Restore original location':'Move sink one bay right'
+ get('legend').textContent=['The green basin is the only sink in this kitchen.','Dotted lines show intended connections. Their lengths have no physical meaning.',moved?'Dashed paths show the previous proposal. Their ends no longer meet the sink.':'Solid lines show example paths in plan. Heights and sizes are unknown.'][mode]
+ get('state').textContent=moved?'After the move':'Initial position'
+ get('result').textContent=['Where is the sink?','What connects to it?','Where could the pipes run?'][mode]
+ get('finding').textContent=[
+ moved?'The footprint moved. Update the cabinet opening and interior elevation.':'A footprint is enough to count the sink and locate its cabinet.',
+ moved?'All three connections followed the sink. No physical pipe route has been recalculated.':'The hot, cold and waste points belong to the sink. Here we assume the destinations are known.',
+ moved?'The old paths stop at the previous cabinet. Flag them for redesign and withhold final quantities.':'These paths are a proposal. A section would help check their elevation against the structure.'
+ ][mode]
+}
+;[...get('modes').children].forEach((b,i)=>b.onclick=()=>{mode=i;draw()})
+get('move').onclick=()=>{moved=!moved;draw()}
+draw()
+</script></html>

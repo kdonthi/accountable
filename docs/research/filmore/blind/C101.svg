@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="Arial,sans-serif">
+<rect x="0" y="0" width="1200" height="900" fill="#fffefa" stroke="none" stroke-width="1"/>
+<path d="M800 40L800 860" stroke="#19343b" stroke-width="1"/>
+<text transform="translate(842 84) rotate(0)" font-size="38" fill="#137972" font-weight="700" text-anchor="start">C101</text>
+<text transform="translate(842 132) rotate(0)" font-size="28" fill="#19343b" font-weight="700" text-anchor="start">Site plan</text>
+<text transform="translate(842 165) rotate(0)" font-size="15" fill="#617579" font-weight="500" text-anchor="start">Case B    /    ft and ft²    /    schematic</text>
+<path d="M842 212L1155 212" stroke="#617579" stroke-width="1"/>
+<text transform="translate(842 239) rotate(0)" font-size="13" fill="#af512e" font-weight="700" text-anchor="start">PARCEL</text>
+<text transform="translate(842 266) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">4,792 ft² reported. The rectangular</text>
+<text transform="translate(842 288) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">shape and all offsets are estimates.</text>
+<path d="M842 330L1155 330" stroke="#617579" stroke-width="1"/>
+<text transform="translate(842 357) rotate(0)" font-size="13" fill="#af512e" font-weight="700" text-anchor="start">DWELLING</text>
+<text transform="translate(842 384) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">33′ × 36′ 8″ assumed. The front</text>
+<text transform="translate(842 406) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">dimension ends at the wall.</text>
+<path d="M842 448L1155 448" stroke="#617579" stroke-width="1"/>
+<text transform="translate(842 475) rotate(0)" font-size="13" fill="#af512e" font-weight="700" text-anchor="start">ACCESS</text>
+<text transform="translate(842 502) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">Assumed driveway along the right side</text>
+<text transform="translate(842 524) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">to a detached single garage. Street</text>
+<text transform="translate(842 546) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">shown below.</text>
+<path d="M842 588L1155 588" stroke="#617579" stroke-width="1"/>
+<text transform="translate(842 615) rotate(0)" font-size="13" fill="#af512e" font-weight="700" text-anchor="start">UNVERIFIED</text>
+<text transform="translate(842 642) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">Survey, orientation, structure and</text>
+<text transform="translate(842 664) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">services remain unknown.</text>
+<text transform="translate(842 835) rotate(0)" font-size="15" fill="#19343b" font-weight="700" text-anchor="start">RESEARCH ONLY   /   DO NOT SCALE</text>
+<rect x="226" y="83.16666666666674" width="336" height="698.8333333333333" fill="#f1f5eb" stroke="#19343b" stroke-width="2"/>
+<rect x="485" y="278" width="70" height="504" fill="#e0e3df" stroke="#617579" stroke-width="1"/>
+<text transform="translate(525.5999999999999 523) rotate(-90)" font-size="13" fill="#617579" font-weight="600" text-anchor="middle">DRIVE</text>
+<rect x="401" y="336.33333333333337" width="84" height="70" fill="#f5eddd" stroke="#af512e" stroke-width="1"/>
+<text transform="translate(443.0 376.33333333333337) rotate(0)" font-size="12" fill="#19343b" font-weight="700" text-anchor="middle">PATIO</text>
+<rect x="338" y="663" width="63" height="35" fill="#f5eddd" stroke="#af512e" stroke-width="1"/>
+<text transform="translate(369.5 685.5) rotate(0)" font-size="12" fill="#19343b" font-weight="700" text-anchor="middle">PORCH</text>
+<rect x="450" y="117" width="91" height="161" fill="#e0efea" stroke="#19343b" stroke-width="2"/>
+<text transform="translate(495.5 193.5) rotate(0)" font-size="14" fill="#19343b" font-weight="700" text-anchor="middle">GARAGE</text>
+<text transform="translate(495.5 213.5) rotate(0)" font-size="13" fill="#617579" font-weight="500" text-anchor="middle">13′ × 23′</text>
+<rect x="254" y="406.33333333333337" width="231" height="256.66666666666663" fill="#e0efea" stroke="#19343b" stroke-width="2"/>
+<text transform="translate(369.5 530.6666666666667) rotate(0)" font-size="14" fill="#19343b" font-weight="700" text-anchor="middle">DWELLING</text>
+<text transform="translate(369.5 550.6666666666667) rotate(0)" font-size="13" fill="#617579" font-weight="500" text-anchor="middle">33′ × 36′ 8″</text>
+<path d="M464 278L527 278" stroke="#137972" stroke-width="5"/>
+<path d="M359 663L380 663" stroke="#af512e" stroke-width="5"/>
+<path d="M226 48.16666666666674L562 48.16666666666674" stroke="#617579" stroke-width="1"/>
+<path d="M221 53.16666666666674L231 43.16666666666674" stroke="#617579" stroke-width="1"/>
+<path d="M557 53.16666666666674L567 43.16666666666674" stroke="#617579" stroke-width="1"/>
+<text transform="translate(394.0 39.16666666666674) rotate(0)" font-size="14" fill="#617579" font-weight="500" text-anchor="middle">48′</text>
+<path d="M191 782L191 83.16666666666674" stroke="#617579" stroke-width="1"/>
+<path d="M186 787L196 777" stroke="#617579" stroke-width="1"/>
+<path d="M186 88.16666666666674L196 78.16666666666674" stroke="#617579" stroke-width="1"/>
+<text transform="translate(182.0 432.58333333333337) rotate(-90)" font-size="14" fill="#617579" font-weight="500" text-anchor="middle">99′ 10″</text>
+<path d="M289 782L289 663" stroke="#617579" stroke-width="1"/>
+<path d="M284 787L294 777" stroke="#617579" stroke-width="1"/>
+<path d="M284 668L294 658" stroke="#617579" stroke-width="1"/>
+<text transform="translate(280.0 722.5) rotate(-90)" font-size="14" fill="#617579" font-weight="500" text-anchor="middle">17′</text>
+<path d="M226 782L562 782" stroke="#19343b" stroke-width="4"/>
+<text transform="translate(394.0 831) rotate(0)" font-size="16" fill="#19343b" font-weight="700" text-anchor="middle">STREET</text>
+</svg>

@@ -1,0 +1,380 @@
+{
+  "id": "Case B",
+  "source": "2015 MLS listing and public facts panel. Independent street photo.",
+  "facts": {
+    "built": 1956,
+    "bedrooms": 2,
+    "stories": 1,
+    "area": 1210,
+    "lot": 4792,
+    "garage": "Detached",
+    "fireplace": "Living",
+    "patio": "Kitchen"
+  },
+  "units": "ft and ft²",
+  "bathEvidence": {
+    "listing": 1.5,
+    "publicRecord": 1
+  },
+  "observations": [
+    "Single car garage",
+    "Bungalow with wood floors and open beam ceilings",
+    "Roof covering listed as tar and gravel",
+    "Front porch. Entry between two windows, approximately central.",
+    "Patio off kitchen"
+  ],
+  "origin": "Street at bottom. Parcel front left is (0,0). Local coordinates start at the dwelling front left. x increases right, y rearward, z above floor. Rectangles use x,y,width,depth. Openings use axis, fixed coordinate, start, width, sill, height.",
+  "decisions": {
+    "baths": 1.5,
+    "reason": "Use the listing for the interior program. The public count may omit a half bath."
+  },
+  "assumptions": [
+    "Exact published areas used as targets for two rectangular outlines. All spans, offsets, placements and heights are estimates.",
+    "Assume 48 ft frontage, a 17 ft front yard and right driveway to a rear single garage.",
+    "Two bedrooms share the left side. Front living and dining lead to a rear kitchen with a patio.",
+    "Listing count selected over public record. Assume full and half baths plus laundry off a central hall.",
+    "Assume flat roof from covering and beam description. All openings, fixtures, porch and roof geometry are speculative."
+  ],
+  "missing": [
+    "Survey, compass bearing and topography",
+    "Measured plans and elevations",
+    "Structural, utility and drainage information"
+  ],
+  "parcel": [
+    0,
+    0,
+    48,
+    99.83333333333333
+  ],
+  "frontEdge": "y=0",
+  "street": "STREET",
+  "home": [
+    4,
+    17,
+    33,
+    36.666666666666664
+  ],
+  "garage": [
+    32,
+    72,
+    13,
+    23
+  ],
+  "drive": [
+    37,
+    0,
+    10,
+    72
+  ],
+  "porch": [
+    12,
+    -5,
+    9,
+    5
+  ],
+  "patio": [
+    21,
+    36.666666666666664,
+    12,
+    10
+  ],
+  "roof": {
+    "type": "Flat",
+    "rise": 0,
+    "wall": 9,
+    "fascia": 0.9,
+    "overhang": 1.5
+  },
+  "rooms": {
+    "Living": [
+      0,
+      0,
+      20,
+      15
+    ],
+    "Dining": [
+      20,
+      0,
+      13,
+      15
+    ],
+    "Bed 1": [
+      0,
+      15,
+      13,
+      11
+    ],
+    "Bed 2": [
+      0,
+      26,
+      13,
+      10.666666666666664
+    ],
+    "Hall": [
+      13,
+      15,
+      4,
+      21.666666666666664
+    ],
+    "Bath": [
+      17,
+      15,
+      6,
+      9
+    ],
+    "WC": [
+      17,
+      24,
+      6,
+      5
+    ],
+    "Laundry": [
+      17,
+      29,
+      6,
+      7.666666666666664
+    ],
+    "Kitchen": [
+      23,
+      15,
+      10,
+      21.666666666666664
+    ]
+  },
+  "access": [
+    [
+      "Porch",
+      "Living"
+    ],
+    [
+      "Living",
+      "Dining"
+    ],
+    [
+      "Living",
+      "Hall"
+    ],
+    [
+      "Dining",
+      "Kitchen"
+    ],
+    [
+      "Hall",
+      "Bed 1"
+    ],
+    [
+      "Hall",
+      "Bed 2"
+    ],
+    [
+      "Hall",
+      "Bath"
+    ],
+    [
+      "Hall",
+      "WC"
+    ],
+    [
+      "Hall",
+      "Laundry"
+    ],
+    [
+      "Kitchen",
+      "Patio"
+    ]
+  ],
+  "doors": [
+    [
+      "x",
+      0,
+      15,
+      3,
+      0,
+      7
+    ],
+    [
+      "y",
+      20,
+      0,
+      15,
+      0,
+      9
+    ],
+    [
+      "x",
+      15,
+      13,
+      4,
+      0,
+      9
+    ],
+    [
+      "x",
+      15,
+      25,
+      5,
+      0,
+      9
+    ],
+    [
+      "y",
+      13,
+      16,
+      3,
+      0,
+      7
+    ],
+    [
+      "y",
+      13,
+      27,
+      3,
+      0,
+      7
+    ],
+    [
+      "y",
+      17,
+      16,
+      2.75,
+      0,
+      7
+    ],
+    [
+      "y",
+      17,
+      24.5,
+      2.5,
+      0,
+      7
+    ],
+    [
+      "y",
+      17,
+      30,
+      2.75,
+      0,
+      7
+    ],
+    [
+      "x",
+      36.666666666666664,
+      24,
+      6,
+      0,
+      7
+    ]
+  ],
+  "windows": [
+    [
+      "x",
+      0,
+      4,
+      8,
+      2.5,
+      4.5
+    ],
+    [
+      "x",
+      0,
+      22,
+      7,
+      2.5,
+      4.5
+    ],
+    [
+      "y",
+      0,
+      18,
+      5,
+      3,
+      4
+    ],
+    [
+      "x",
+      36.666666666666664,
+      4,
+      5,
+      3,
+      4
+    ],
+    [
+      "y",
+      33,
+      23,
+      5,
+      3.5,
+      3.5
+    ],
+    [
+      "x",
+      36.666666666666664,
+      18,
+      4,
+      4,
+      3
+    ]
+  ],
+  "fixtures": {
+    "Hearth": [
+      0,
+      6,
+      1.8,
+      5
+    ],
+    "Tub": [
+      20.5,
+      18.5,
+      2.5,
+      5
+    ],
+    "Basin": [
+      20.5,
+      15.5,
+      2,
+      2
+    ],
+    "Toilet": [
+      17.5,
+      21,
+      2,
+      2
+    ],
+    "WC pan": [
+      20.5,
+      26.5,
+      2,
+      2
+    ],
+    "Sink": [
+      20.5,
+      24.2,
+      2,
+      1.5
+    ],
+    "Washer": [
+      20,
+      33,
+      2.5,
+      2.5
+    ],
+    "Counter": [
+      31,
+      18,
+      2,
+      16
+    ],
+    "Kitchen sink": [
+      31.25,
+      24,
+      1.5,
+      3
+    ],
+    "Range": [
+      31,
+      29,
+      2,
+      3
+    ]
+  }
+}

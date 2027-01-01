@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Houseform · Which system drawings matter?</title>
+<style>
+body{margin:auto;max-width:820px;padding:5vw 20px;background:#f0f4f5;color:#073b4c;font:16px/1.55 system-ui}
+article{padding:24px;margin:14px 0;background:white;border-radius:16px;border-left:6px solid #06d6a0}
+article:last-of-type{border-color:#ffc145}h1,h2{line-height:1.2}h2{margin-top:0;font-size:20px}a{color:#006557}b,summary{font-weight:650}summary{cursor:pointer}small{color:#43636b}
+</style></head><body>
+<small>HOUSEFORM &nbsp; / &nbsp; SINGLE-FAMILY EXAMPLE &nbsp; / &nbsp; UNINCORPORATED MONTEREY COUNTY</small>
+<h1>Which system drawings matter?</h1>
+<p>The <a href="https://www.countyofmonterey.gov/government/departments-a-h/housing-community-development/permit-center/forms-applications/minimum-plan-check-submittal-checklist-13240">County intake checklist</a> lists plumbing and mechanical isometrics for single-family dwellings. The <a href="https://www.countyofmonterey.gov/government/departments-a-h/housing-community-development/permit-center/forms-applications/preparing-building-plans">general guide</a> also lists trade plans, subject to project scope. Confirm jurisdiction, classification and deliverables before issuing drawings.</p>
+<article><h2>Water supply + Drainage → Plumbing isometric</h2>
+<b>Listed for single-family intake · P01</b>
+<p>Place an inlet under + Device. Click the inlet, click the plan for bends, then click the sink. For hot water, connect a heater. For waste, connect the sink to a drain tee and the tee to a sewer point. Switch to Vent for vent links. Use Isometric to see the combined network.</p>
+<details><summary>What the Maryland example shows</summary><p>Compare <a href="https://api.drum.lib.umd.edu/server/api/core/bitstreams/bfbd89ce-d52a-4db7-b45a-fdf590a9ba9c/content#page=52">P-100 domestic supply</a> with <a href="https://api.drum.lib.umd.edu/server/api/core/bitstreams/bfbd89ce-d52a-4db7-b45a-fdf590a9ba9c/content#page=62">P-700 system diagram</a>. Placement and connectivity answer different questions.</p></details></article>
+<article><h2>Airflow → Air isometric</h2>
+<b>Listed for single-family intake · M01</b>
+<p>Connect an air handler and a diffuser. Switch to Return air to connect a return grille to the handler. Exhaust links a fan or hood to an outside point. Check heights in the isometric. Confirm equipment and actual system type before modeling ducts.</p>
+<details><summary>What the Maryland example shows</summary><p>See the <a href="https://api.drum.lib.umd.edu/server/api/core/bitstreams/bfbd89ce-d52a-4db7-b45a-fdf590a9ba9c/content#page=69">M-100 distribution plan</a> and <a href="https://api.drum.lib.umd.edu/server/api/core/bitstreams/bfbd89ce-d52a-4db7-b45a-fdf590a9ba9c/content#page=70">M-200 elevation</a>. The county checklist determines the requested projection for this example.</p></details></article>
+<article><h2>Lighting &amp; power → Single line</h2>
+<b>Confirm electrical scope · E01</b>
+<p>Connect a panel to a light or appliance. Use Switch link to record which light a switch controls. Single line summarizes the connections without the physical bends. The county’s <a href="https://www.countyofmonterey.gov/government/departments-a-h/housing-community-development/permit-center/forms-applications/photovoltaic-submittal-checklist-13299">solar checklist</a> explicitly requests a PV single-line. The editor preview lacks the equipment ratings, protection and interconnection details for that submission.</p>
+<details><summary>Where the one-line appears in Maryland</summary><p>See <a href="https://api.drum.lib.umd.edu/server/api/core/bitstreams/bfbd89ce-d52a-4db7-b45a-fdf590a9ba9c/content#page=73">lighting and power, pp. 73–74</a>, <a href="https://api.drum.lib.umd.edu/server/api/core/bitstreams/bfbd89ce-d52a-4db7-b45a-fdf590a9ba9c/content#page=80">panel schedules, p. 80</a> and <a href="https://api.drum.lib.umd.edu/server/api/core/bitstreams/bfbd89ce-d52a-4db7-b45a-fdf590a9ba9c/content#page=81">E-602 PV one-line, p. 81</a>.</p></details></article>
+<p><b>Editing tips</b> · Click a finished line or connection row to edit bend coordinates and heights in millimetres. Undo removes a bend while drawing. Add a tee or junction for a branch. Crossing lines stay separate. Save stores completed routes locally. Agent B exports the sketches as JSON.</p>
+<small>Draft center points only. Zero is a display default for unknown heights. Product ports, sizing, slopes, collisions, loads and safety still need professional review. The Maryland example illustrates drawing types and does not establish Monterey County rules.</small>
+</body></html>

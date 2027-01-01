@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>House Safari · Five ways into one home</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f5;color:#073b4c;font:15px/1.5 'Instrument Sans',system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:18px 3% 36px}
+header,.row,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{margin-bottom:16px}header strong{font-size:23px;letter-spacing:-1px;margin-right:auto}a{color:#075f79}button,input,select{font:inherit;color:inherit;background:white;border:0;border-radius:10px;padding:9px 12px;max-width:100%}button,select,summary{cursor:pointer}button{font-weight:600;font-size:14px}button:hover,button[aria-pressed=true]{background:#06d6a0;color:#073b4c}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #118ab2;outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,30%);gap:16px;align-items:start}
+dialog,article,details{min-width:0;background:white;border-radius:20px;padding:18px}
+dialog{width:min(540px,94%);border:0;color:inherit;max-height:92dvh}
+dialog::backdrop{background:#04232e99}
+#find{background:#073b4c;color:white}
+#finder h2{margin:0 auto 0 0}
+#finder .row{margin-bottom:10px}
+#search,#family{width:100%;background:#f0f4f5;margin:4px 0}#list{height:min(46dvh,395px);overflow:auto}
+#list button{display:block;width:100%;text-align:left;font-weight:500;margin:1px 0;padding:7px 9px}#list small{display:block;margin:16px 8px 4px}
+small,code{font:600 12px/1.45 'JetBrains Mono',monospace}small{text-transform:uppercase;letter-spacing:.06em;color:#28705e}
+h1,h2,p{margin:0 0 10px}h1{font-size:clamp(29px,3vw,43px);line-height:1.08;letter-spacing:-.05em;margin-top:8px}h2{font-size:19px;letter-spacing:-.03em}
+#badge{background:#fff0c9;border-radius:8px;padding:5px 9px}#tabs button,nav button,#missions button{background:#eef3f4}#tabs button[aria-pressed=true],nav button:hover,#missions button[aria-pressed=true]{background:#073b4c;color:white}
+#tabs{gap:5px;margin:16px 0 10px}#tabs button{font-size:13px;padding:7px 9px}
+#drawing{border-radius:15px;background-color:#e6f5f1;background-image:radial-gradient(#b1d4d0 1px,transparent 1px);background-size:14px 14px;overflow:hidden}
+svg{width:100%;height:auto;display:block}svg [data-key]{cursor:pointer}svg rect[data-key]:hover{fill:#06d6a040}svg [data-key]:hover circle{fill:#ffc145}svg text{font:600 11px system-ui;stroke:none;fill:#073b4c}
+#caption{background:#073b4c;color:white;padding:14px 16px;min-height:76px}#caption small{display:block;color:#06d6a0}
+#properties{border-radius:12px;padding:12px;background:#f0f4f5;margin:15px 0}#properties small{display:block}#edges a{display:flex;flex-direction:column;border-radius:12px;padding:8px 12px;background:#f0f4f5;text-decoration:none;margin:6px 0;font-weight:650;color:#073b4c}#edges a:hover{background:#a9f4df}#edges span{font-size:12px;font-weight:500}#edges a b:after{content:' ↗';float:right}
+#quest{border-radius:16px;background:#ffdf96;padding:15px;margin-bottom:14px}#quest button{font-size:13px;padding:7px 10px}#quest p{font-size:14px}#quests{margin-top:6px}#hunt{font-weight:700}
+#trail{margin:0 0 14px;display:flex;gap:8px;flex-wrap:wrap;font-size:13px}#trail a{font-weight:600}details{margin-top:14px;background:#fff1eb;padding:14px}summary{font-weight:650}details p{margin-top:10px}
+footer{margin-top:20px;font-size:13px}#also{margin-top:10px}#also button{font-size:12px;padding:5px 7px;background:#eef3f4}#also button:hover{background:#06d6a0}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s infinite}
+@keyframes pulse{from{transform:scale(.55);opacity:1}to{transform:scale(1.55);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+
+@media(max-width:700px){.grid{display:flex;flex-direction:column;gap:12px}.grid>*{width:100%}article{padding:14px}header strong{width:100%}#edges{display:grid;grid-template-columns:1fr 1fr;gap:6px}#edges a{margin:0}#tabs button{font-size:12px}#caption{font-size:14px}}
+
+#trail{background:white;padding:0;border-radius:14px;align-items:center}#trail b{color:#14624f}
+#location{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;margin:8px 0}
+#location a{font-weight:600}#location small{margin-right:4px}
+#type{letter-spacing:0;text-transform:none;font:600 14px system-ui}
+#family{font-weight:650}#list button{padding-left:16px}#list small{font-size:11px}
+#tools{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:13px;margin:8px 0}
+#tools button{background:#eaf2f3;font-size:12px}#tools button[aria-pressed=true]{background:#ffdf96}
+#pick{background:#fff2d5;border-radius:12px;padding:10px;margin:7px 0}#pick:empty{display:none}
+#pick button{margin:3px}#alternatives{padding:10px 0;background:white;margin:0;font-size:13px}
+#art .hit .target{opacity:0}#art.show .target,#art .hit:hover .target,#art .hit:focus .target{opacity:1}
+#art .hit:focus .target circle,#art .hit:hover .target circle{fill:#ffc145;stroke-width:3}
+.hit{cursor:pointer}.pin{pointer-events:none}
+#art .hit:focus{outline:none}#map{display:flex;flex-wrap:wrap;gap:5px}
+#map button{background:#eaf4f1;padding:6px 9px;font-size:13px}#map button[aria-pressed=true]{background:#073b4c;color:white}
+@media(max-width:700px){#list small{display:block;margin-top:5px}#list button{padding:6px}#family{font-size:13px}#trail{gap:6px}}
+
+#roomDemo{background:#eef6f4;padding:14px;border-radius:14px;margin:14px 0}
+#roomDemo h2{margin:0}#roomDemo button{font-size:13px}
+#demoPlan{display:grid;grid-template-columns:1fr 1fr;background:#fff9df;border:3px solid #073b4c;margin:12px 0}
+#demoPlan span{padding:28px 0;text-align:center;font-weight:650;position:relative}
+#demoLeft::after{content:"";position:absolute;right:0;top:0;height:var(--height);border-right:3px solid #073b4c}
+#demoPlan.preview #demoLeft::after{border-right:3px dashed #ae4b18}
+#demoPlan.preview #demoLeft{background:#ffdf96}
+#demoEdit{padding:12px;background:#ffedc6;border-radius:10px;margin:10px 0}
+#demoEdit select{margin:6px 0}#demoEdit button:disabled{opacity:.5;cursor:default}
+
+[hidden]{display:none!important}
+#primary{display:grid;grid-template-columns:repeat(5,1fr);padding:6px;gap:4px;background:#073b4c;border-radius:18px;margin-bottom:16px}
+#primary a{text-align:center;color:#fff;text-decoration:none;font-size:16px;font-weight:650;padding:13px 3px;border-radius:13px}
+#primary a:hover{background:#17586a}#primary a[aria-current]{background:#06d6a0;color:#073b4c}
+#primary span{margin-right:7px}
+#directory>p{max-width:76ch}#directory h2{margin:20px 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:14px}
+.tile{padding:15px;display:block;text-decoration:none;background:white;color:inherit;border-radius:16px}
+.tile:hover,.pills a:hover{box-shadow:inset 0 0 0 2px #06ad85}
+.tile b{display:block;font-size:17px;margin:6px 0}.tile span{font-size:13px}
+.preview{background:#ddf2ec;border-radius:11px;overflow:hidden}
+.swatch{height:65px;border-radius:10px;display:block}
+#nearby{margin-bottom:14px}#nearby section+section{margin-top:16px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pills a{background:#e8f3f2;padding:7px 10px;border-radius:10px;font-weight:600;font-size:13px;text-decoration:none;color:inherit}
+.pills a[aria-current]{background:#ffdf96}
+#nearby small a{text-decoration:none;color:inherit}
+#nearby .swatch{display:inline-block;vertical-align:middle;height:16px;width:16px;margin-right:6px;border-radius:4px}
+#coverage{background:white}#coverage p{max-width:78ch}
+#coverage summary{padding:5px 0}
+#coverage .pills a{font-weight:500}
+#coverage .pills a.extra{background:#ffedcc}
+#fit{margin-top:10px;padding:10px 14px;border-radius:12px;background:#fff2cf}
+#fit:empty{display:none}
+#type{color:#14604d}#type a{color:inherit}
+#quick{margin:0 0 14px}
+#practice{background:white;margin:12px 0}
+#quest{margin-top:12px}
+#score{font-size:13px}
+@media(max-width:700px){
+ #primary a{font-size:12px}#primary span{display:block;margin:0}
+ #primary{padding:4px;gap:0}#primary a{padding:8px 0}
+ header{gap:5px}header strong{width:auto}#score{margin-left:auto}
+ header button{font-size:12px;padding:8px}
+ .tiles{grid-template-columns:1fr 1fr;gap:8px}.tile{padding:10px}.tile b{font-size:15px}
+ #nearby{margin-bottom:10px}#nearby section+section{margin-top:10px}
+}
+</style>
+<main>
+<header><strong>🏡 House Safari</strong><span id="score"></span><button id="find" aria-haspopup="dialog">🔎 Find anything</button><button id="random">🎲 Surprise me</button><button id="reset">🚰 Follow the sink</button></header>
+<nav id="primary" aria-label="Explore the house"></nav>
+<dialog id="finder"<dialog id="finder" aria-labelledby="finder-title">
+<div class="row"><h2 id="finder-title">Explore the vocabulary</h2><button id="close">Close ×</button></div>
+<input type="search" id="search" placeholder="Search for a sink, wall, circuit…" aria-label="Search the vocabulary" autofocus>
+<div id="trail"><div id="map"></div></div>
+<div id="list"></div>
+</dialog>
+<section id="directory" hidden></section>
+<div class="grid" id="detail">
+<div>
+<article id="focus">
+<div class="row"><small id="type"></small><code id="badge"></code></div>
+<h1 id="name"></h1><p id="intro"></p>
+<div id="location"></div>
+<div id="fit"></div><div class="pills" id="quick"></div><nav id="tabs" aria-label="Drawing representations"></nav>
+<div id="tools"><span id="instruction">+ Select · ⋯ Choose an item</span><button id="spots" aria-pressed="true">Hide spots</button></div>
+<div id="pick" aria-live="polite"></div>
+<div id="drawing"><div id="art" class="show"></div><div id="caption" aria-live="polite"></div></div>
+<details id="alternatives"><summary>All items on this drawing</summary><div id="also" class="row"></div></details>
+<div id="properties"></div><details id="practice" hidden><summary>Try adding a room or closing a wall</summary><section id="roomDemo">
+<small>Try it · separate practice sketch</small>
+<h2>One open floor</h2>
+<div id="demoPlan"><span id="demoLeft">Unnamed</span><span>Kitchen</span></div>
+<div class="row" id="demoActions">
+<button id="labelRoom">Add room</button>
+<button id="shortWall">Add partial wall</button>
+<button id="closeWall">Close wall</button>
+</div>
+<form hidden id="demoEdit">
+<p id="roomPrompt"></p>
+<label>Left room <select required id="roomUse"><option value="">Choose a use…</option><option>Living</option><option>Dining</option><option>Office</option><option>Kitchen</option><option>Bath</option><option>Sleep</option><option>Laundry</option><option>Storage</option><option>Entry</option></select></label>
+<div class="row"><button id="applyRoom">Confirm</button><button type="button" id="cancelRoom">Cancel</button></div>
+</form>
+<div class="row"><p id="roomState" aria-live="polite"></p><button id="undoRoom">Undo</button></div>
+</section>
+</details>
+<details id="more"><summary>What changes if I move this?</summary><p id="change"></p><a href="house-model.html#edit">Try moving the sink →</a></details>
+</article>
+<details><summary>How to read this house</summary><p>Use the five tabs to enter the same house from different directions. Find anything also searches by discipline. The location trail shows where an example sits. Labeled links describe other relationships, such as what supplies it. Drawing tabs show how that one example appears on paper. Orange marks the selection. Choose a plus to explore nearby items.</p><p>The sketches are simplified teaching examples. A route shows intent only. Optional equipment, plants and safety devices illustrate vocabulary. Positions, sizes and clearances are unverified.</p><a href="../entities.md">House data model</a> · <a href="../requirements/index.html">County checks</a></details>
+</div>
+<div id="related">
+<article id="nearby"></article>
+<article><h2 id="edgesTitle">Follow a link</h2><div id="edges"></div></article><div id="quest"><small>Connection hunt</small><h2 id="hunt"></h2><p id="hint"></p><div class="row" id="quests"></div></div>
+
+</div>
+</div>
+<details id="coverage"><summary>Do all 105 original terms fit?</summary>
+<p>Each term gets one place to start exploring. Orange tags mark supporting information. For example, a dimension belongs to a view and a circuit connects items. Neither is another physical object to buy.</p>
+<div id="summary"></div><div id="mapping"></div>
+<p>The bathroom and four additional material examples are new. They stay outside these counts. Material choices are illustrative and incomplete.</p></details>
+<footer>Teaching sketches · hypothetical home · not to scale · no approved construction decisions. Progress lasts for this visit. <a href="../entities.md">Read the vocabulary</a></footer>
+</main>
+<script src="entity-catalog.js"></script>
+<script>
+const $=id=>document.getElementById(id)
+const ink='#073b4c',mint='#06d6a0',gold='#ffc145',coral='#f78c6b',sky='#80d5ed',cream='#fff9df',white='#fff',wood='#f6cca4'
+const R=(x,y,w,h,c=white,r=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+const L=(d,c=ink,w=2,fill='none')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${fill}"/>`
+const O=(x,y,r,c=white)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const T=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle">${t}</text>`
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const leaf=(x,y)=>L(`M${x} ${y}q-27 -3 -19 -20q18 0 19 20q-5 -25 17 -26q7 19 -17 26`,ink,2,mint)
+const shell=R(47,54,386,136,cream)+L('M350 54V140M350 170V190M147 190H201','#073b4c',5)+L('M147 190H201','#fff9df',7)+L('M147 190V140A50 50 0 0 1 197 190')+R(80,50,67,8,sky)
+const basin=R(225,65,49,31,sky,7)+O(249,81,4)+L('M248 63v11h6')
+const house=R(123,87,192,60,cream)+R(125,90,187,18,wood)+L('M137 102h160M232 147v20')
+const land=R(44,28,390,194,'#d1edc0')+R(397,29,30,192,'#c4d4ce')+L('M75 51H378V199H75Z')+R(319,145,51,77,'#ddd8cd')+L('M202 30Q285 41 304 57T394 63M210 31Q290 57 303 72T395 81','#649b72',1)+L('M112 151L163 191m-16 0h16v-14','#118ab2',3)
+const pages={
+ h:['Cutaway','Illustrated house',()=>L('M33 166L108 101H441L375 186H33Z',ink,2,wood)+R(105,37,335,69,cream)+L('M33 96L105 37V106L33 166Z',ink,2,'#a2d9d3')+R(111,45,64,44,sky)+L('M143 45V89M111 67H175')+R(199,79,115,48,wood)+L('M199 80L218 65H333L314 80Z',ink,2,cream)+L('M200 98H313M238 80V127M275 80V127')+R(240,68,40,9,sky)+L('M261 71v-14h10v7')+L('M354 52L328 83V149L354 118Z',ink,2,'#9fdad1')+R(59,115,110,41,mint,8)+R(65,111,88,21,white,8)+R(45,140,125,24,'#42bfa7',8)+L('M34 169H374L440 106V124L374 201H34Z',ink,2,'#80c2bd')+R(389,183,55,30,coral)+leaf(415,184)+T(231,226,'A peek inside the studio')],
+ f:['Floor plan','A · Plan',()=>shell+R(153,59,179,43,wood)+R(165,65,42,31,white)+O(176,80,7)+O(195,80,7)+basin+R(56,110,68,66,mint,6)+R(60,115,60,18,white,5)+R(366,65,53,46,sky)+O(389,146,13)+L('M323 38V204M47 208V226M433 208V226M47 217H179M303 217H433')+O(323,33,12)+T(323,37,'A')+T(239,221,'40 ft · exterior')+T(244,134,'Kitchen')+T(389,123,'Bath')+T(94,92,'Living')+T(200,23,'North ↑')],
+ i:['Elevation','A · Kitchen',()=>R(49,37,381,154,cream)+R(134,56,182,58,'#c6eae9')+repeat(7,n=>L('M'+(141+27*n)+' 56v58','#7db8bd',1))+R(120,115,241,9,wood)+R(124,125,233,63,white)+L('M200 124V188M290 124V188M245 153V188M209 125Q212 155 225 155H267Q279 155 282 125Z',ink,2,sky)+L('M236 115V84Q236 74 248 74H255V88',ink,4)+R(346,49,53,15)+L('M349 54h46M349 59h46')+R(69,94,23,20,gold)+L('M125 200V219M356 200V219M125 211H356M324 110l22 -28h51')+T(244,232,'Counter span')+T(374,76,'Mount')],
+ x:['Section','A · Section cut',()=>R(101,50,24,143,wood)+R(341,48,20,147,wood)+R(91,189,281,17,gold)+R(111,76,13,59,sky)+L('M91 44L367 36V52L91 61Z',ink,2,coral)+L('M149 32L253 28','#118ab2',8)+R(157,62,86,16,sky)+R(342,69,19,20,sky)+R(98,206,42,19)+R(324,206,42,19)+L('M37 226H449M361 191H382V202H403V214H427V226M126 139V188')+T(233,145,'Inside')],
+ b:['Structure','S · Frame study',()=>R(99,55,268,116,cream)+R(106,62,86,89,mint)+L('M106 62L192 151M106 151L192 62')+R(277,84,74,66,white)+L('M278 149V84H350V149',coral,7)+R(87,49,292,12,wood)+R(94,60,12,125,wood)+R(359,60,12,125,wood)+R(91,156,281,18,wood)+repeat(10,i=>R(110+i*26,157,9,16))+repeat(2,i=>R(84+264*i,185,35,23)+R(70+264*i,207,64,12,gold))+L('M239 12V42l-7 -8m7 8 7 -8M389 75V184l-7 -9m7 9 7 -9',ink,3)+O(365,180,4)+L('M348 144l12 11h-12Z',ink,2,gold)],
+ p:['Water supply','P · Hot and cold',()=>R(43,53,65,71,coral,13)+T(75,81,'Heater')+R(223,41,116,59,white,10)+R(235,50,92,36,sky,9)+L('M108 97H246V82','#d34b36',5)+L('M37 146H312V82M74 146V123','#118ab2',5)+O(246,97,6,coral)+O(312,97,6,sky)+L('M135 138L158 154V138L135 154Z',ink,2,gold)+T(174,83,'Hot')+T(211,167,'Cold')+T(74,169,'Inlet')+T(279,30,'Kitchen sink')+T(239,215,'Service connections · route open')],
+ w:['Drainage','P · Waste and vent',()=>R(122,47,202,9,wood)+L('M158 56Q165 90 185 90H287Q307 90 312 56Z',ink,2,sky)+L('M241 88V137Q241 160 260 160Q278 160 278 133H344V191H420M344 133V32',ink,9)+L('M241 88V137Q241 160 260 160Q278 160 278 133H344V191H420M344 133V32',gold,5)+T(198,115,'Outlet')+T(260,181,'Trap')+T(371,39,'Vent')+T(382,213,'To waste →')+L('M125 58V196H315V60','#986a42',1)],
+ j:['Isometric','P · Spatial relationships',()=>R(57,68,48,84,coral,14)+L('M105 115L156 90L244 132V83','#db5232',5)+L('M62 200L183 140L283 181V90','#118ab2',5)+L('M260 90V144L367 195V42M367 195L429 165',ink,6)+L('M206 70L258 44L321 74L269 101Z',ink,2,sky)+O(261,75,4)+O(138,162,5,gold)+T(77,55,'Heater')+T(362,28,'Vent')+T(242,223,'Route concept · no verified levels')],
+ e:['Lighting','E · Device plan',()=>shell+R(60,103,31,47,sky)+L('M90 126H111V78H251M111 126V142H344','#118ab2',3)+O(255,78,14,gold)+L('M245 68l20 20M245 88l20 -20')+'<path d="M207 178Q296 145 255 92" stroke-dasharray="5 5" fill="none"/>'+O(207,179,10)+T(207,183,'S')+O(350,142,10)+L('M347 137v10M353 137v10')+T(240,223,'Dashed = controls · solid = supply')],
+ v:['Single line','E · Power connections',()=>L('M60 110H328M343 110H395M179 112V166H395M112 110V196H122M112 110V42H81')+R(38,32,53,21,sky)+R(43,96,35,30,cream)+T(61,115,'IN')+R(155,73,45,74,mint)+T(178,113,'Panel')+R(221,100,29,20,gold)+R(221,156,29,20,gold)+L('M323 110l19 -13')+O(396,110,14,gold)+L('M386 100l20 20M406 100l-20 20')+O(395,166,12)+L('M392 160v12M398 160v12')+R(109,184,42,25,coral)+T(125,226,'Storage')+T(238,83,'Breaker')+T(394,80,'Light')+T(395,198,'Outlet')+T(63,24,'PV')+T(248,36,'Conceptual links only')],
+ m:['Airflow','M · Air distribution',()=>shell+R(119,62,215,120,'#d4f5ed')+R(51,102,49,44,mint)+L('M20 125H51M100 111H246V130','#118ab2',8)+R(231,98,32,19,sky)+L('M234 104h26M234 110h26M246 128l-6 -6m6 6 6 -6M75 146v59h42M75 102V39')+R(55,23,39,17,white)+R(92,155,30,13,sky)+R(198,165,20,18,gold)+T(208,178,'T')+O(389,97,17)+L('M390 79V24M382 33l8 -9 8 9M377 97h24M389 85v24')+T(175,145,'Served rooms')+T(92,222,'Drain')],
+ a:['Life safety','F · Escape study',()=>shell+L('M350 54V189',coral,6)+O(122,86,16)+T(122,90,'SD')+O(267,88,16)+T(267,92,'CO')+O(387,88,14,sky)+T(387,92,'SP')+L('M305 124L230 143H174V218l-10 -10M174 218l10 -10','#068460',5)+T(231,222,'Exit')+T(114,35,'Window')],
+ s:['Site plan','C · Placement',()=>land+house+L('M219 148h28v16h-28zM219 155h28M43 124h80')+O(85,124,7,sky)+L('M195 78h93',mint,7)+T(209,131,'Home')+T(244,241,'Road')+T(19,46,'N ↑')],
+ g:['Planting','L · Garden',()=>land+R(91,64,91,42,wood)+R(204,65,105,40,wood)+leaf(141,90)+leaf(240,94)+leaf(279,95)+L('M49 115H260V95M150 115V105','#118ab2',4)+house+R(287,171,122,40,white)+O(302,191,7,mint)+T(355,195,'Edible plants')],
+ d:['Sheet layout','G · Drawing conventions',()=>R(27,20,425,210)+R(315,20,137,210,cream)+R(48,47,224,77,'#c9f8ed')+L('M197 47V124M49 95H145V47M212 105l24 -15h18M316 57h136M316 103h136M316 160h136')+O(207,107,12,gold)+T(207,111,'2')+T(246,84,'Note')+T(379,42,'A-01  Kitchen')+T(381,83,'01  Plan   02  Detail')+O(350,129,7,sky)+T(391,134,'Basin')+T(381,191,'Rev A')+R(48,154,126,44,wood)+L('M90 154v44M132 154v44')+O(247,169,32)+L('M233 144v41h42M239 141v38h38')+T(106,216,'Elevation')],
+ t:['Schedule','Q · Example record',n=>R(26,33,428,178)+R(26,33,428,36,ink)+'<text x="45" y="56" style="fill:white">ITEM REGISTER · 01</text><text x="374" y="56" style="fill:white">Rev A</text>'+R(27,104,426,44,'#b3f6de')+L('M174 69V148M336 69V148')+T(97,91,'Reference')+T(255,91,'Item')+T(393,91,'Status')+T(99,130,identity(n))+T(255,130,n.name)+T(392,130,'Example')+T(238,179,n.key==='sink'?'Qty 1 · 800 × 500 mm · model open':'Selection and specifications open')]
+}
+const identity=n=>['sink','object','fixture'].includes(n.key)?'Sink-01':n.role?'Reference':n.key[0].toUpperCase()+n.key.slice(1)+'-01'
+const quests=[
+ ['🚰','Follow the hot water','sink','heater','Which item provides hot water to the sink?'],
+ ['💡','Lights out!','light','breaker','Which device protects the light’s circuit?'],
+ ['🥬','Feed the garden','plant','utility','Trace a plant through its planter and watering line to the site utility.'],
+ ['🛠','Follow the load','roof','footing','Follow the roof supports down to a footing.']
+]
+let current,quest=-1,category="",visited=new Set(),step=0
+const node=k=>catalog.get(k)
+function edges(k){
+ return links.filter(l=>l.from===k||l.to===k).map(l=>l.from===k?[l.verb,l.to]:[l.reverse,l.from])
+}
+function browse(value){
+ category=value
+ $('search').value=''
+ renderList()
+ $('list').scrollTop=0
+}
+function renderList(){
+ const q=$('search').value.trim().toLowerCase()
+ const scope=q?'':category
+ $('map').innerHTML=['',...Object.keys(vocabulary)].map(c=>'<button data-category="'+c+'" aria-pressed="'+(scope===c)+'">'+(c||'All terms')+'</button>').join('')
+ const terms=[]
+ for(const [c,groups] of Object.entries(vocabulary)){
+  if(scope&&c!==scope)continue
+  for(const [kind,keys] of Object.entries(groups)){
+   const matches=keys.split(' ').map(node).filter(n=>[n.name,n.key,n.group,c,kind,n.properties,n.description,...n.views.map(v=>pages[v.sheet][0])].join(' ').toLowerCase().includes(q))
+   if(!matches.length)continue
+   terms.push('<small>'+(scope?'':c+' · ')+kind+'</small>')
+   for(const n of matches)terms.push('<button data-key="'+n.key+'" aria-pressed="'+(current===n)+'">'+(visited.has(n.key)?'✓ ':'')+n.name+'</button>')
+  }
+ }
+ $('list').innerHTML=terms.join('')||'<p>No matching terms.</p>'
+}
+$('map').onclick=e=>{if(e.target.dataset.category!==undefined)browse(e.target.dataset.category)}
+function locationLine(n){
+ if(n.category==='Views')return '<small>Drawing tool</small> Used to describe the design. It adds no physical item.'
+ let id=identity(n)==='Sink-01'?'sink':n.key
+ const path=[]
+ while(locationParent[id]){
+   id=locationParent[id]
+   path.unshift('<a href="#'+id+'">'+places[id]+'</a>')
+ }
+ if(!path.length)return ''
+ return '<small>Where</small>'+[...path,places[n.key]||identity(n)].join(' › ')
+}
+let clusters=[]
+// Shared callouts are grouped in drawing coordinates so a tap never silently picks a duplicate.
+// Give the main drawings full object hit areas in addition to the callout points.
+const areas={
+ f:{wall:[48,47,383,12],counter:[153,59,179,43],window:[78,44,71,20],sofa:[56,110,68,66],hob:[165,65,42,31],sink:[225,65,49,31],door:[145,139,53,55],shower:[366,65,53,46],wc:[374,131,30,30],partition:[342,54,16,87],dimension:[47,206,386,22]},
+ h:{wall:[105,37,334,61],floor:[40,151,335,37],window:[111,45,64,44],sofa:[45,111,125,53],sink:[237,56,48,24],partition:[328,68,26,62],planter:[387,159,59,55]},
+ i:{counter:[120,112,241,13],cabinet:[124,125,233,63],sink:[210,99,70,55],register:[346,49,53,15],thermostat:[68,94,23,20]},
+ p:{heater:[43,53,65,71],hot:[108,89,137,16],cold:[38,139,275,14],sink:[223,41,116,59]},
+ w:{sink:[158,55,154,36],trap:[229,122,61,45],vent:[335,30,18,95],waste:[343,181,77,18]},
+ j:{heater:[57,68,48,84],sink:[222,58,82,32]}
+}
+function targets(sheet){
+ clusters=[]
+ if(sheet==='t')return ''
+ const points=[]
+ for(const n of catalog.values()){
+   const v=n.views.find(a=>a.sheet===sheet)
+   if(v)points.push({...v,key:n.key})
+ }
+ for(const p of points){
+   const group=clusters.find(g=>Math.hypot(g.x-p.x,g.y-p.y)<26)
+   if(group)group.keys.push(p.key)
+   else clusters.push({x:p.x,y:p.y,keys:[p.key]})
+ }
+ const shapes=Object.entries(areas[sheet]||{}).map(([id,[x,y,w,h]])=>
+  `<rect data-key="${id}" data-page="${sheet}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" stroke="none"><title>${node(id).name}</title></rect>`).join('')
+ return shapes+clusters.map(({x,y,keys},i)=>{
+   if(keys.length===1&&keys[0]===current.key&&!viewMode)return ''
+   const label=keys.map(k=>node(k).name).join(' / ')
+   const selected=!viewMode&&keys.includes(current.key)
+   return `<g class="hit" role="button" tabindex="0" aria-label="${label}" data-spot="${i}" data-page="${sheet}" transform="translate(${x} ${y})"><title>${label}</title><circle r="14" fill="transparent" stroke="none"/><g class="target">${O(0,0,8,selected?coral:white)}${T(0,4,keys.length>1?'⋯':'+')}</g></g>`
+ }).join('')
+}
+function chooseSpot(b){
+ const group=clusters[+b.dataset.spot]
+ if(group.keys.length===1){jump(group.keys[0],b.dataset.page);return}
+ $('pick').innerHTML='<b>Which one?</b> '+group.keys.map(k=>'<button data-key="'+k+'" data-page="'+b.dataset.page+'">'+node(k).name+'</button>').join('')
+ $('pick').querySelector('button').focus({preventScroll:true})
+}
+$('art').onkeydown=e=>{
+ if(e.target.hasAttribute('data-spot')&&['Enter',' '].includes(e.key)){e.preventDefault();chooseSpot(e.target)}
+}
+$('spots').onclick=()=>{
+ const show=$('art').classList.toggle('show')
+ $('spots').setAttribute('aria-pressed',show)
+ $('spots').textContent=show?'Hide spots':'Show spots'
+}
+function prepareDrawing(v){
+ $('pick').replaceChildren()
+ $('alternatives').hidden=$('tools').hidden=v.sheet==='t'
+ $('tools').style.display=v.sheet==='t'?'none':'flex'
+}
+function draw(i){
+ const v=current.views[i], [title,label,picture]=pages[v.sheet]
+ const [x,y]=[v.x,v.y]
+ prepareDrawing(v)
+ const markers=targets(v.sheet)
+ const pin=(viewMode&&!v.focus)||v.sheet==='t'?'':`<g transform="translate(${x} ${y})"><circle class="pulse" r="14" fill="none" stroke="#ee5936" stroke-width="2"/>${O(0,0,8,coral)}${O(0,0,3,white)}</g>`
+ $('art').innerHTML=`<svg viewBox="0 0 480 255" role="group" aria-label="${current.name} · ${v.cue}" stroke="${ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${picture(current)}<g class="pin">${pin}</g>${markers}</svg>`
+ $('caption').innerHTML=viewMode?'<small>'+label+'</small>'+(v.focus?current.name+' · '+v.cue:v.sheet==='t'?'Example row for the kitchen sink. Open another scheduled item to inspect its row.':'Choose a marked feature to inspect it in this view.'):'<small>'+label+' · '+identity(current)+'</small>'+v.cue
+ $('tabs').hidden=viewMode
+ $('tabs').innerHTML=current.views.map((a,j)=>'<button data-view="'+j+'" aria-pressed="'+(i===j)+'">'+pages[a.sheet][0]+'</button>').join('')
+ $('also').innerHTML=v.sheet==='t'?'':[...catalog.values()].filter(n=>(viewMode||n!==current)&&n.views.some(a=>a.sheet===v.sheet)).map(n=>'<button data-key="'+n.key+'" data-page="'+v.sheet+'">'+n.name+'</button>').join('')
+}
+function hint(){
+ const k=current.key
+ if(quest===-1){
+  $('hunt').textContent='Pick a tiny mission'
+  $('hint').textContent='Follow the relationship links to find a hidden destination.'
+ }else{
+  const [icon,title,start,goal,clue]=quests[quest]
+  $('hunt').textContent=icon+' '+title
+  $('hint').textContent=goal===k?'🎉 Found it in '+step+' links! Choose another hunt.':clue+' · '+step+' links'
+ }
+ $('quests').innerHTML=quests.map(([icon,title],i)=>'<button data-quest="'+i+'" aria-label="'+title+'" title="'+title+'" aria-pressed="'+(i===quest)+'">'+icon+'</button>').join('')
+}
+// This two-bay sketch demonstrates the room interaction, independent of the example drawings.
+const roomHistory=[{wall:0,use:''}]
+let roomAction=''
+function roomPreview(action=''){
+ roomAction=action
+ const {wall,use}=roomHistory.at(-1)
+ const closing=action==='close'
+ const full=wall===100
+ $('roomDemo').querySelector('h2').textContent=full?'Two enclosed rooms':'One open floor'
+ $('demoPlan').classList.toggle('preview',closing)
+ $('demoPlan').style.setProperty('--height',(closing?100:wall)+'%')
+ $('demoLeft').textContent=use||'Unnamed'
+ $('labelRoom').textContent=use?'Rename room':'Add room'
+ $('shortWall').textContent=wall?'Remove wall':'Add partial wall'
+ $('closeWall').hidden=full
+ $('demoActions').hidden=!!action
+ $('demoActions').style.display=action?'none':'flex'
+ $('demoEdit').hidden=!action
+ $('roomPrompt').textContent=closing?'⚠ This wall will create a separate room. What room is it? Confirm the left room. The right stays Kitchen.':'Name the left side. You can do this without adding a wall.'
+ $('roomUse').value=use
+ $('applyRoom').textContent=closing?'Confirm rooms and wall':'Save room'
+ $('applyRoom').disabled=!use
+ $('roomState').textContent=action?'Preview only':full?'Both rooms named.':use?'Two labels share one floor area.':'A room name is optional here.'
+ $('undoRoom').hidden=!!action||roomHistory.length===1
+ if(action)$('roomUse').focus({preventScroll:true})
+}
+$('shortWall').onclick=()=>{
+ const prev=roomHistory.at(-1)
+ roomHistory.push({...prev,wall:prev.wall?0:55})
+ roomPreview()
+}
+$('closeWall').onclick=()=>roomPreview('close')
+$('labelRoom').onclick=()=>roomPreview('label')
+$('roomUse').onchange=()=>{
+ $('applyRoom').disabled=!$('roomUse').value
+ $('demoLeft').textContent=$('roomUse').value||'Unnamed'
+}
+$('demoEdit').onsubmit=e=>{
+ e.preventDefault()
+ if(!$('roomUse').value)return
+ roomHistory.push({wall:roomAction==='close'?100:roomHistory.at(-1).wall,use:$('roomUse').value})
+ roomPreview()
+}
+$('cancelRoom').onclick=()=>roomPreview()
+$('undoRoom').onclick=()=>{roomHistory.pop();roomPreview()}
+const all=[...catalog.values()]
+const concepts=Object.keys(vocabulary)
+const icons=['🏡','🚪','📐','🛠️','🪵']
+const colors={material:'#afc1cb',timber:'#e3ac78',glass:'#81d4e6',copper:'#cd7849',tile:'#b9ce9b'}
+const rooms=Object.keys(roomViews)
+const materials=Object.keys(colors)
+const items=all.filter(n=>n.category==='Items'&&!n.role).map(n=>n.key)
+const keysOf=(category,original=false)=>all.filter(n=>n.category===category&&(!original||originalKeys.has(n.key))).map(n=>n.key)
+const unique=a=>[...new Set(a)]
+const inRoom=r=>items.filter(k=>locationParent[k]===r)
+const roomOf=k=>rooms.includes(locationParent[k])?[locationParent[k]]:[]
+const shown=id=>all.filter(n=>n.views.some(v=>v.sheet===id)).map(n=>n.key)
+const roomsOn=id=>rooms.filter(r=>roomViews[r].includes(id))
+function materialsFor(keys){
+ return unique(keys.flatMap(k=>edges(k).map(([,t])=>t).filter(t=>materials.includes(t))))
+}
+const swatch=k=>colors[k]?'<span class="swatch" style="background:'+colors[k]+'"></span>':''
+const link=(k,s='',css='')=>'<a class="'+css+'" href="#'+k+(s?'/'+s:'')+'">'+swatch(k)+node(k).name+'</a>'
+const viewLink=(id,focus='')=>'<a href="#views/'+id+(focus?'/'+focus:'')+'">'+pages[id][0]+'</a>'
+const pills=html=>'<div class="pills">'+html+'</div>'
+function block(label,html){
+ return html?'<section><small><a href="#'+label.toLowerCase()+'">'+label+' ↗</a></small>'+pills(html)+'</section>':''
+}
+function preview(id,room){
+ const marks=room?{room:[151,58,195,123],living:[51,60,95,125],bath:[353,58,76,127]}[room]:null
+ return '<div class="preview"><svg aria-hidden="true" viewBox="0 0 480 255" stroke="'+ink+'" stroke-width="2" stroke-linejoin="round">'+pages[id][2](node('sink'))+(marks?'<rect x="'+marks[0]+'" y="'+marks[1]+'" width="'+marks[2]+'" height="'+marks[3]+'" rx="8" stroke="#07866a" stroke-width="6" fill="#06d6a030" stroke-dasharray="9 5"/>':'')+'</svg></div>'
+}
+function tile(href,art,name,meta){
+ return '<a class="tile" href="#'+href+'">'+art+'<b>'+name+' ↗</b><span>'+meta+'</span></a>'
+}
+let viewMode=false
+function navigation(category){
+ $('primary').innerHTML=concepts.map((c,i)=>'<a href="#'+c.toLowerCase()+'" '+(category===c?'aria-current="page"':'')+'><span>'+icons[i]+'</span>'+c+'</a>').join('')
+ $('score').textContent=visited.size+' discovered'
+}
+function directory(category){
+ const groups=vocabulary[category]
+ let intro='',cards=[],extra=''
+ if(category==='Rooms'){
+  intro='Kitchen and Living share an open floor. The bathroom has a partition. Pick a room to find its items, drawings and example materials.'
+  cards=rooms.map(k=>tile(k,preview('f',k),node(k).name,inRoom(k).length+' items · '+roomViews[k].length+' related views'))
+ }else if(category==='Views'){
+  intro='Choose a drawing to see which rooms and items it shows. The same room can appear on several drawings. Site and structural drawings can stand on their own.'
+  cards=Object.keys(pages).map(id=>tile('views/'+id,preview(id),pages[id][0],roomsOn(id).map(r=>places[r]).join(' · ')||pages[id][1]))
+ }else if(category==='Materials'){
+  intro='Follow a sample material back to the items that use it. Two items can share a specification without sharing a location or quantity.'
+  cards=materials.map(k=>tile(k,swatch(k),node(k).name,edges(k).map(([,t])=>node(t).name).join(' · ')))
+ }else{
+  intro='Choose an item to see its location, drawings, connections and any material selected so far. Some parts serve the entire house.'
+  extra=Object.entries(groups).filter(([name])=>!supportingRoles[name]).map(([name,keys])=>'<h2>'+name+'</h2>'+pills(keys.split(' ').map(k=>link(k)).join(''))).join('')
+ }
+ const secondary=keysOf(category).filter(k=>node(k).role||category==='Views')
+ $('directory').innerHTML='<small>Cypress 40 · Sample house</small><h1>'+category+'</h1><p>'+intro+'</p>'+(cards.length?'<div class="tiles">'+cards.join('')+'</div>':'')+extra+(secondary.length?'<details><summary>Related vocabulary · '+secondary.length+'</summary>'+pills(secondary.map(k=>link(k)).join(''))+'</details>':'')
+}
+function context(n,id,focus){
+ const k=n.key,home=k==='building'&&!viewMode
+ let r=[],it=[],mat=[],views=[]
+ if(viewMode){
+  r=roomsOn(id)
+  it=shown(id).filter(t=>items.includes(t))
+  mat=materialsFor(it)
+ }else if(home){
+  r=rooms
+  it=['sink','window','light','planter']
+  views=['f','x','s','g']
+  mat=materials
+ }else if(rooms.includes(k)){
+  r=[]
+  it=inRoom(k)
+  views=roomViews[k]
+  mat=materialsFor(it)
+ }else if(materials.includes(k)){
+  it=edges(k).map(([,t])=>t)
+  r=unique(it.flatMap(roomOf))
+  views=unique(it.flatMap(t=>node(t).views.map(v=>v.sheet)))
+ }else{
+  const target=identity(n)==='Sink-01'?'sink':k
+  r=roomOf(target)
+  views=n.views.map(v=>v.sheet)
+  mat=materialsFor([target])
+  it=edges(target).map(([,t])=>t).filter(t=>items.includes(t))
+ }
+ const renderKeys=keys=>keys.map(t=>link(t,viewMode&&shown(id).includes(t)?id:'')).join('')
+ const roomLinks=block('Rooms',renderKeys(r))
+ const itemLinks=block('Items',renderKeys(it))
+ const materialLinks=block('Materials',renderKeys(mat))
+ const viewLinks=block('Views',views.map(v=>viewLink(v,rooms.includes(k)||shown(v).includes(k)?k:'')).join(''))
+ $('nearby').innerHTML='<h2>'+(home?'Explore this home':viewMode?'On this view':rooms.includes(k)?'In this room':materials.includes(k)?'Where it’s used':'Connected to this')+'</h2>'+
+ (rooms.includes(k)?itemLinks+viewLinks+materialLinks:materials.includes(k)?itemLinks+roomLinks+viewLinks:roomLinks+viewLinks+itemLinks+materialLinks)+
+ (home?'<a href="#items">Browse all items →</a>':'')+
+ (items.includes(k)&&!mat.length?'<p>No material assigned in this example.</p>':'')
+ $('quick').innerHTML=home?'':viewMode&&focus?'<a href="#'+focus+'">← Back to '+node(focus).name+'</a>':rooms.includes(k)?renderKeys(it):materials.includes(k)?renderKeys(it):renderKeys([...r,...mat])
+}
+function visit(k,page,mode='browse',focus=''){
+ if(k==='zone')k='living'
+ if(!k||k==='house')k='building'
+ if(mode==='link')step++
+ if(mode==='browse')quest=-1
+ viewMode=k==='views'&&Object.hasOwn(pages,page)
+ const section=concepts.find(c=>c.toLowerCase()===k)
+ const index=!!section&&!viewMode
+ $('directory').hidden=!index
+ $('detail').hidden=index
+ if(index){navigation(section);directory(section);return}
+ if(viewMode){
+  if(!catalog.has(focus))focus=''
+  const selected=focus&&node(focus).views.find(v=>v.sheet===page)
+  const ref=selected?focus:page==='t'?'sink':shown(page)[0]
+  const representation=selected?{...selected,focus:true}:{sheet:page,cue:pages[page][0]}
+  current={...node(ref),views:[representation]}
+ }else{
+  if(!catalog.has(k))k='building'
+  current=node(k)
+  visited.add(k)
+ }
+ const n=current,home=k==='building'
+ const category=viewMode?'Views':n.category
+ navigation(category)
+ $('practice').hidden=!['room','living'].includes(k)
+ if(!$('practice').hidden)roomPreview()
+ $('location').innerHTML=viewMode||home?'':locationLine(n)
+ $('name').textContent=viewMode?pages[page][0]:n.name
+ $('type').innerHTML='<a href="#'+category.toLowerCase()+'">'+category+'</a> › '+(viewMode?pages[page][1]:n.kind)
+ $('badge').textContent=viewMode?'Drawing':identity(n)
+ $('intro').textContent=home?'One 40-foot home. Explore its three rooms, switch between drawings or follow a material back to the items that use it.':viewMode?(roomsOn(page).length?'This view covers '+roomsOn(page).map(r=>places[r]).join(', ')+'.':'This drawing is organized independently of room boundaries.'):n.description
+ $('fit').textContent=!viewMode&&n.role?n.role+' · This term supports '+category.toLowerCase()+'. It does not add another physical object.':''
+ $('properties').hidden=viewMode
+ $('properties').innerHTML='<small>'+(k==='sink'?'Sink-01 · Plumbing fixture':'Properties to track')+'</small>'+n.properties
+ if(k==='object'||k==='fixture')$('properties').innerHTML+='<p>Here you are looking at the same Sink-01 through a different role. Count one physical basin.</p>'
+ $('more').hidden=k!=='sink'
+ $('change').textContent='The ports follow Sink-01. Its count stays at one. Recheck pipes, cutout and clearances. A powered accessory would be its own linked device.'
+ $('edges').parentElement.hidden=viewMode
+ if(!viewMode){
+  const pairs=edges(k)
+  $('edgesTitle').textContent='Relationships · '+pairs.length
+  $('edges').innerHTML=pairs.map(([verb,t])=>'<a href="#'+t+'" data-link="'+t+'"><span>'+n.name+' · '+verb+'</span><b>'+node(t).name+'</b></a>').join('')
+ }
+ context(n,page,focus)
+ draw(Math.max(0,n.views.findIndex(v=>v.sheet===page)))
+ hint()
+}
+function jump(k,page,mode){
+ if($('finder').open)$('finder').close()
+ const hash='#'+k+(page?'/'+page:'')
+ if(location.hash!==hash)history.pushState(null,'',hash)
+ visit(k,page,mode)
+ if($('primary').getBoundingClientRect().top<0)$('primary').scrollIntoView()
+}
+$('find').onclick=()=>{browse('');$('finder').showModal()}
+$('close').onclick=()=>$('finder').close()
+$('search').oninput=()=>{renderList();$('list').scrollTop=0}
+document.addEventListener('click',event=>{
+ const b=event.target.closest('[data-spot],[data-key],[data-view],[data-link],[data-quest]')
+ if(!b)return
+ const d=b.dataset
+ if(d.spot!==undefined)chooseSpot(b)
+ if(d.key)jump(d.key,d.page)
+ if(d.view!==undefined){
+  const i=+d.view
+  history.replaceState(null,'','#'+current.key+'/'+current.views[i].sheet)
+  draw(i);$('tabs').children[i].focus({preventScroll:true})
+ }
+ if(d.link){event.preventDefault();jump(d.link,null,'link')}
+ if(d.quest!==undefined){quest=+d.quest;step=0;jump(quests[quest][2],null,'hunt')}
+})
+$('random').onclick=()=>{
+ const pool=[...catalog.keys()].filter(k=>!visited.has(k))
+ jump(pool.length?pool[Math.floor(Math.random()*pool.length)]:'sink')
+}
+$('reset').onclick=()=>jump('sink')
+function route(){
+ const [k,page,focus]=location.hash.slice(1).split('/')
+ visit(k,page,'browse',focus)
+ if($('primary').getBoundingClientRect().top<0)$('primary').scrollIntoView()
+}
+$('summary').innerHTML=pills(concepts.map(c=>'<a href="#'+c.toLowerCase()+'">'+c+' · '+keysOf(c,true).length+'</a>').join(''))
+$('mapping').innerHTML=concepts.map(c=>'<details><summary>'+c+' · '+keysOf(c,true).length+'</summary>'+Object.entries(vocabulary[c]).map(([name,keys])=>{
+ const terms=keys.split(' ').filter(k=>originalKeys.has(k))
+ return terms.length?'<small>'+name+'</small>'+pills(terms.map(k=>link(k,'',node(k).role?'extra':'')).join('')):''
+}).join('')+'</details>').join('')
+window.onhashchange=route
+route()
+</script></html>

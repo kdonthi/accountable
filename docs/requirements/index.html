@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monterey County · Construction package requirements</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#073b4c;background:#f0f4f5;font:16px/1.52 'Instrument Sans',system-ui,sans-serif}
+main{width:min(1180px,94%);margin:auto;padding:22px 0 60px}nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{font-size:14px;margin-bottom:28px}nav b{margin-right:auto}a{color:#076581;text-underline-offset:3px}
+header{background:#073b4c;color:white;padding:clamp(20px,4vw,44px);border-radius:24px}
+small,code{font:600 12px/1.5 'JetBrains Mono',monospace;letter-spacing:.05em}small{text-transform:uppercase;color:#156748}header small{color:#06d6a0}
+h1,h2,p{margin:0 0 10px}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.045em;line-height:1.06;margin:12px 0 18px}h2{font-size:22px;letter-spacing:-.02em}
+p{max-width:80ch}header p{color:#d8e8ec}.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:14px}.flow span{border-radius:10px;background:#155165;padding:9px 13px}.flow span:first-child{background:#06d6a0;color:#073b4c;font-weight:650}
+button,input,select{border:0;font:inherit;color:inherit;background:white;padding:11px;border-radius:10px;max-width:100%}button,select,summary{cursor:pointer}button:hover,summary:hover{color:#00674e}button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #073b4c}button{font-size:14px;font-weight:600}.counts{display:grid;gap:10px;grid-template-columns:repeat(5,1fr);margin:16px 0}.counts button{text-align:left;padding:14px}.counts b{display:block;font-size:28px}
+.required{background:#a9f4df}.conditional{background:#ffdf99}.confirm{background:#ffd0bf}.inactive{background:#dde6e9}
+details{background:white;margin:8px 0;padding:16px;border-radius:14px}summary{font-weight:650}details[open]>summary{margin-bottom:14px}
+#questions,.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:14px}
+select,#questions label,.inputs div{background:#f0f4f5;padding:14px;border-radius:10px}#questions select{background:white;padding:8px}
+#scope{font-size:14px;color:#425e66}#bar{margin:24px 0 12px}input{flex:1;min-width:185px}#section{background:white}#save{margin-left:auto;background:#073b4c;color:white}
+.item summary{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.item summary::after{content:'+';font-size:19px}.item[open] summary::after{content:'−'}.item summary span{flex:1;min-width:140px}
+.item summary em{font:600 13px system-ui;border-radius:7px;padding:5px 9px}.inputs div:nth-child(2){background:#dff8f0}.inputs p{margin:5px 0 0}.why,.links,footer{font-size:14px;color:#3d5a62}.links{margin-top:12px}.links a{margin-right:12px}section{margin-top:25px}#method{margin-top:24px}footer{margin-top:28px}
+@media(max-width:670px){.counts{grid-template-columns:repeat(2,1fr)}.counts button{padding:9px}.counts b{font-size:22px;display:inline;margin-right:10px}.item summary{gap:6px}.item summary em{font-size:11px}.item summary span{min-width:115px}nav b{width:100%}#save{margin:0}.flow{gap:4px}.flow span{padding:5px}.inputs{grid-template-columns:1fr}}
+</style>
+<main>
+<nav><b>Home Design Engine / Monterey County</b><a href="../../agents/design/AGENTS.md">Agent A</a><a href="../../agents/evaluation/AGENTS.md">Agent C</a><a href="#sources">Sources</a></nav>
+<header><small>Unincorporated county · 2025 code cycle</small>
+<h1>What goes in the package?</h1>
+<p>Start with one new, permanent 40-foot home. The first-level housing plan holds every design decision or points to its exact source. Open a requirement to see what belongs in that plan and how to check the result.</p>
+<div class="flow"><span>A · Editable plan</span> → User selects revision → <span>B · Drawings</span> → <span>C · Independent review</span></div></header>
+<details id="method"><summary>How Agent C evaluates a package</summary>
+<p>First, freeze the applicable checklist using documented facts. Then inventory the delivered PDF, including blank or missing pages. Evaluate each section even if it has no sheets. Accept equivalent evidence across combined sheets and linked documents.</p>
+<p>Next, compare shared items across sections. For example, follow a mechanical unit from its plan tag to the equipment schedule and panel circuit. Trace all three back to the same housing plan revision.</p>
+<p>Report the requirement ID, actual evidence, discrepancy and who can fix it. A missing page alone cannot identify whether the design or export failed. Keep independent review separate from comparison with a benchmark. <a href="../research/construction-report-cards.html">See sample reviews</a>.</p>
+</details>
+<details id="scenario"><summary>Project questions · <span id="answered"></span></summary>
+<p>Try a scenario. A parcel and building classification have yet to be confirmed. If the project is multifamily, commercial or in an incorporated city, obtain a different checklist.</p>
+<div id="questions"></div><button id="reset">↺ Clear answers</button></details>
+<p id="scope" aria-live="polite"></p>
+<div class="counts" id="counts"></div>
+<p class="why">Select a count to filter. Required means expected for this scenario. Conditional needs more facts. Confirm scope needs a reviewer’s decision. Trigger absent only rules out the stated condition. Counts describe requirements, not pages or passes.</p>
+<div class="row" id="bar"><input id="search" type="search" aria-label="Find a requirement" placeholder="Search sink, landscape, framing…"><select id="section" aria-label="Section"><option value="">All sections</option></select><button id="expand">Expand shown</button><button id="save">Export scenario ↓</button></div>
+<div class="why" id="shown" aria-live="polite"></div>
+<div id="results"></div>
+<noscript>Enable JavaScript to browse the local requirements library.</noscript>
+<section id="sources"><h2>Source register</h2><p>The county publishes the submission criteria. The suggested housing plan inputs and Agent C tests are our interpretations. Check the latest agency directions, parcel conditions, fire authority, energy and program requirements before filing.</p>
+<div class="row" id="refs"></div></section>
+<footer>Planning aid for the stated scope. This page does not measure compliance, issue permits or evaluate a PDF automatically. Answers stay in this tab until you export them. <a href="monterey.js">Library source</a></footer>
+</main>
+<script src="monterey.js"></script>
+<script>
+const {items,resolve,reason,sources,questions,labels}=Monterey
+const get=id=>document.getElementById(id)
+const source=k=>'<a target="_blank" rel="noopener" href="'+sources[k][1]+'">'+sources[k][0]+' ↗</a>'
+get('refs').innerHTML=Object.keys(sources).map(source).join('')
+const sections=[...new Set(items.map(r=>r.section))]
+for(const s of sections)get('section').add(new Option(s,s))
+let facts={},active='all',expanded=false
+const opened=new Set(['G02'])
+for(const [id,text] of Object.entries(questions)){
+ const label=document.createElement('label')
+ label.textContent=text
+ const select=document.createElement('select')
+ select.id=id
+ for(const name of ['Unknown','Yes','No'])select.add(new Option(name,name))
+ select.onchange=()=>{
+   if(select.value==='Unknown')delete facts[id]
+   else facts[id]=select.value==='Yes'
+   active='all'
+   render()
+ }
+ label.append(select)
+ get('questions').append(label)
+}
+function list(){return items.map(r=>({...r,status:resolve(r.trigger,facts),condition:reason(r.trigger)}))}
+function card(r){
+ return '<details class="item" id="'+r.id+'" '+(expanded||opened.has(r.id)?'open':'')+'><summary><code>'+r.id+'</code><span>'+r.title+'</span><em class="'+r.status+'">'+labels[r.status]+'</em></summary><p class="why">'+r.condition+'</p><div class="inputs">'+
+ [['Package evidence',r.evidence],['First-level housing plan',r.inputs],['Agent C checks',r.check]].map(([k,v])=>'<div><small>'+k+'</small><p>'+v+'</p></div>').join('')+'</div><div class="links">'+r.sources.map(source).join('')+'</div></details>'
+}
+function render(){
+ const rows=list()
+ const n=Object.keys(facts).length
+ get('answered').textContent=n+' of '+Object.keys(questions).length+' answered'
+ get('scope').textContent=(facts.single===false?'Outside the intended dwelling classification. Re-scope before using these results. ':facts.single===true?'Single-family or accessory classification assumed. ':'Classification open. ')+(n?'Scenario answers are assumptions until verified.':'No parcel assumptions applied.')
+ const query=get('search').value.trim().toLowerCase()
+ const matches=rows.filter(r=>(!get('section').value||get('section').value===r.section)&&[r.id,r.section,r.title,r.inputs,r.evidence,r.check,r.condition].join(' ').toLowerCase().includes(query))
+ get('counts').innerHTML=Object.entries({all:'All checks',...labels}).map(([k,v])=>'<button data-id="'+k+'" class="'+k+'" aria-pressed="'+(active===k)+'"><b>'+matches.filter(r=>k==='all'||r.status===k).length+'</b>'+v+'</button>').join('')
+ const visible=matches.filter(r=>active==='all'||active===r.status)
+ get('shown').textContent=visible.length+' of '+rows.length+' checks shown · Export includes all checks'
+ get('results').innerHTML=sections.map(s=>{
+   const group=visible.filter(r=>r.section===s)
+   return group.length?'<section><h2>'+s+'</h2>'+group.map(card).join('')+'</section>':''
+ }).join('')||'<p>No matches. Clear search or change a filter.</p>'
+ for(const d of document.querySelectorAll('.item'))d.ontoggle=()=>{if(!expanded&&d.isConnected)d.open?opened.add(d.id):opened.delete(d.id)}
+ get('expand').textContent=expanded?'Collapse shown':'Expand shown'
+}
+get('counts').onclick=e=>{const b=e.target.closest('button');if(b){active=b.dataset.id;render();get('counts').querySelector('[aria-pressed=true]').focus()}}
+get('reset').onclick=()=>{facts={};document.querySelectorAll('#questions select').forEach(s=>s.selectedIndex=0);active='all';render()}
+get('search').oninput=get('section').onchange=render
+get('expand').onclick=()=>{expanded=!expanded;opened.clear();render()}
+get('save').onclick=()=>{
+ const data={version:Monterey.version,scope:Monterey.scope,classificationOutsideScope:facts.single===false,notice:'Scenario only. Verify facts and current authority before review.',questions,facts,sources,checks:list()}
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+ a.download='monterey-requirements.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+render()
+</script></html>

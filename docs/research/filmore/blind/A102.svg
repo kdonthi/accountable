@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="Arial,sans-serif">
+<rect x="0" y="0" width="1200" height="900" fill="#fffefa" stroke="none" stroke-width="1"/>
+<path d="M800 40L800 860" stroke="#19343b" stroke-width="1"/>
+<text transform="translate(842 84) rotate(0)" font-size="38" fill="#137972" font-weight="700" text-anchor="start">A102</text>
+<text transform="translate(842 132) rotate(0)" font-size="28" fill="#19343b" font-weight="700" text-anchor="start">Street elevation</text>
+<text transform="translate(842 165) rotate(0)" font-size="15" fill="#617579" font-weight="500" text-anchor="start">Case B    /    ft and ft²    /    schematic</text>
+<path d="M842 212L1155 212" stroke="#617579" stroke-width="1"/>
+<text transform="translate(842 239) rotate(0)" font-size="13" fill="#af512e" font-weight="700" text-anchor="start">STREET FACE</text>
+<text transform="translate(842 266) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">Central entry between two windows.</text>
+<text transform="translate(842 288) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">Widths, heights and trim are</text>
+<text transform="translate(842 310) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">estimates.</text>
+<path d="M842 352L1155 352" stroke="#617579" stroke-width="1"/>
+<text transform="translate(842 379) rotate(0)" font-size="13" fill="#af512e" font-weight="700" text-anchor="start">ROOF ASSUMPTION</text>
+<text transform="translate(842 406) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">Tar and gravel covering suggests a</text>
+<text transform="translate(842 428) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">low slope. Drawn flat with no visible</text>
+<text transform="translate(842 450) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">rise. Drainage is unknown.</text>
+<path d="M842 492L1155 492" stroke="#617579" stroke-width="1"/>
+<text transform="translate(842 519) rotate(0)" font-size="13" fill="#af512e" font-weight="700" text-anchor="start">PORCH</text>
+<text transform="translate(842 546) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">Assumed open platform. Grade and</text>
+<text transform="translate(842 568) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">foundation heights are unknown.</text>
+<path d="M842 610L1155 610" stroke="#617579" stroke-width="1"/>
+<text transform="translate(842 637) rotate(0)" font-size="13" fill="#af512e" font-weight="700" text-anchor="start">UNVERIFIED</text>
+<text transform="translate(842 664) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">Survey, orientation, structure and</text>
+<text transform="translate(842 686) rotate(0)" font-size="15" fill="#19343b" font-weight="500" text-anchor="start">services remain unknown.</text>
+<text transform="translate(842 835) rotate(0)" font-size="15" fill="#19343b" font-weight="700" text-anchor="start">RESEARCH ONLY   /   DO NOT SCALE</text>
+<rect x="89" y="389" width="627" height="171" fill="#f5eddd" stroke="#19343b" stroke-width="2"/>
+<path d="M98.5 560L98.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M108.0 560L108.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M117.5 560L117.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M127.0 560L127.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M136.5 560L136.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M146.0 560L146.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M155.5 560L155.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M165.0 560L165.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M174.5 560L174.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M184.0 560L184.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M193.5 560L193.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M203.0 560L203.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M212.5 560L212.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M222.0 560L222.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M231.5 560L231.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M241.0 560L241.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M250.5 560L250.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M260.0 560L260.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M269.5 560L269.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M279.0 560L279.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M288.5 560L288.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M298.0 560L298.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M307.5 560L307.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M317.0 560L317.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M326.5 560L326.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M336.0 560L336.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M345.5 560L345.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M355.0 560L355.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M364.5 560L364.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M374.0 560L374.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M383.5 560L383.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M393.0 560L393.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M402.5 560L402.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M412.0 560L412.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M421.5 560L421.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M431.0 560L431.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M440.5 560L440.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M450.0 560L450.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M459.5 560L459.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M469.0 560L469.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M478.5 560L478.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M488.0 560L488.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M497.5 560L497.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M507.0 560L507.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M516.5 560L516.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M526.0 560L526.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M535.5 560L535.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M545.0 560L545.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M554.5 560L554.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M564.0 560L564.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M573.5 560L573.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M583.0 560L583.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M592.5 560L592.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M602.0 560L602.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M611.5 560L611.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M621.0 560L621.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M630.5 560L630.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M640.0 560L640.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M649.5 560L649.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M659.0 560L659.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M668.5 560L668.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M678.0 560L678.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M687.5 560L687.5 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M697.0 560L697.0 389" stroke="#ded8c9" stroke-width="1"/>
+<path d="M706.5 560L706.5 389" stroke="#ded8c9" stroke-width="1"/>
+<rect x="60.5" y="371.9" width="684.0" height="17.1" fill="#19343b" stroke="#19343b" stroke-width="1"/>
+<rect x="165" y="427.0" width="152" height="85.5" fill="#e0efea" stroke="#19343b" stroke-width="3"/>
+<path d="M203.0 512.5L203.0 427.0" stroke="#137972" stroke-width="2"/>
+<path d="M279.0 512.5L279.0 427.0" stroke="#137972" stroke-width="2"/>
+<path d="M161.2 512.5L320.79999999999995 512.5" stroke="#19343b" stroke-width="5"/>
+<rect x="507" y="427.0" width="133" height="85.5" fill="#e0efea" stroke="#19343b" stroke-width="3"/>
+<path d="M540.25 512.5L540.25 427.0" stroke="#137972" stroke-width="2"/>
+<path d="M606.75 512.5L606.75 427.0" stroke="#137972" stroke-width="2"/>
+<path d="M503.2 512.5L643.8 512.5" stroke="#19343b" stroke-width="5"/>
+<rect x="374" y="427" width="57" height="133" fill="#af512e" stroke="#19343b" stroke-width="3"/>
+<rect x="381.6" y="436.5" width="41.800000000000004" height="47.5" fill="#e0efea" stroke="#19343b" stroke-width="1"/>
+<path d="M421.5 503L421.5 493.5" stroke="#fffefa" stroke-width="3"/>
+<path d="M51 560L754 560" stroke="#19343b" stroke-width="2"/>
+<rect x="317" y="560.0" width="171" height="8.55" fill="#617579" stroke="#19343b" stroke-width="1"/>
+<path d="M89 636L716 636" stroke="#617579" stroke-width="1"/>
+<path d="M84 641L94 631" stroke="#617579" stroke-width="1"/>
+<path d="M711 641L721 631" stroke="#617579" stroke-width="1"/>
+<text transform="translate(402.5 627.0) rotate(0)" font-size="14" fill="#617579" font-weight="500" text-anchor="middle">33′</text>
+<path d="M51 560L51 389" stroke="#617579" stroke-width="1"/>
+<path d="M46 565L56 555" stroke="#617579" stroke-width="1"/>
+<path d="M46 394L56 384" stroke="#617579" stroke-width="1"/>
+<text transform="translate(42.0 474.5) rotate(-90)" font-size="14" fill="#617579" font-weight="500" text-anchor="middle">9′</text>
+</svg>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From layout to building documents</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f5;color:#073b4c;font:16px/1.4 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:24px}h1{font-size:clamp(22px,3vw,32px);letter-spacing:-.04em;margin:4px 0}
+small{font: bold 12px monospace;letter-spacing:.1em}p{margin:4px 0 16px}nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+button{font:inherit;font-size:14px;border:1px solid #b6ccd0;color:inherit;padding:8px 14px;border-radius:20px;background:white;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#073b4c}button:focus-visible{outline:3px solid #118ab2;outline-offset:2px}
+.pair,.outputs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}article,section{border-radius:12px;padding:14px;background:white;text-align:center}
+strong{display:block;font-size:17px}span{display:block;font-size:14px;margin-top:4px}section{margin:auto;max-width:680px;background:#073b4c;color:white}
+section strong{color:#65e8c9;font-size:20px}.arrow{text-align:center;font-size:22px;line-height:30px}
+#result{background:var(--tone);color:#073b4c}#result strong{color:inherit;font-size:18px}
+.outputs{grid-template-columns:repeat(4,1fr);gap:8px}footer{margin-top:16px;font-size:13px}
+@media(max-width:650px){main{padding:12px}.outputs{grid-template-columns:repeat(2,1fr)}article{padding:9px}.pair{gap:6px}strong{font-size:15px}}
+</style>
+<main>
+<small>HOME DESIGN ENGINE / MVP WALKTHROUGH</small>
+<h1>How one edit changes the documents</h1>
+<p>Choose an example. Each starts from the same saved home, version 1.</p>
+<nav aria-label="Example edits">
+<button aria-pressed="true">Move a window</button><button>Overlap a door</button><button>Change the roof</button><button>Remove site data</button>
+</nav>
+<div class="pair">
+<div><article><strong>Home design file</strong><span>Layout from DSL or canvas · materials catalog · optional site</span></article>
+<div class="arrow">↓</div><article><strong>Home Design Engine</strong><span id="edit"></span></article></div>
+<div><article><strong>Design limits + county code</strong><span>Physical constraints · applicable regulations</span></article>
+<div class="arrow">↓</div><article><strong>Active policy</strong><span id="policy"></span></article></div>
+</div>
+<div class="pair" aria-hidden="true"><div class="arrow">↘</div><div class="arrow">↙</div></div>
+<section><strong>Rule Engine</strong><span id="test"></span></section>
+<div class="arrow">↓</div>
+<div aria-live="polite">
+<section id="result"><strong id="decision"></strong><span id="reason"></span></section>
+<div class="arrow">↓</div>
+<div class="outputs">
+<article><strong>2D plan + 3D view</strong><span id="view"></span></article>
+<article><strong>Validation report</strong><span id="report"></span></article>
+<article><strong>Materials list</strong><span id="bom"></span></article>
+<article><strong>Draft instructions</strong><span id="tasks"></span></article>
+</div></div>
+<footer>Illustrative data only. The active policy uses hardcoded checks. Uploaded regulations produce drafts for separate preview. No approvals or orders are issued.</footer>
+</main>
+<script>
+const cases = [
+['#a5f1dc','Move W1 from 2,400 to 2,700 mm along the wall.','MC03 and MC04 · Openings must fit without overlapping.','Does W1 still fit on the wall and clear the door?','Accept · show version 2','The opening fits. Its identity and dimensions stay the same.','W1 at 2,700 mm','No opening conflict','Same window count','Update W1 location'],
+['#ffb69e','Drag W1 across door D2 on the same wall.','MC04 · Two cutouts cannot occupy the same area.','Do the proposed window and door rectangles intersect?','Reject · keep version 1','The editor highlights W1 and D2. The invalid edit never enters the documents.','W1 at 2,400 mm','Previous report retained','Unchanged','Unchanged'],
+['#ffdc8b','Select a documented Class B roof assembly.','MC08 · Assume this example site requires Class A.','Does the documented assembly meet the example site requirement?','Accept with warning · show version 2','The home can be drawn. The selected roof falls short of the assumed requirement.','Show roof B in schedule','Flag B against A','List B with warning','Flag substitution for review'],
+['#ffdc8b','Keep the home and remove the linked site.','MC07 and MC08 · Compare the home with site requirements.','Can the foundation and fire requirements be checked?','Accept with missing information · show version 2','Site facts are absent. The editor can still check fixtures and openings.','Same home geometry','Two site checks unresolved','Site quantities unknown','Request site records']
+];
+const fields=['edit','policy','test','decision','reason','view','report','bom','tasks'];
+const buttons=[...document.querySelectorAll('button')];
+function show(i){
+ document.getElementById('result').style.setProperty('--tone',cases[i][0]);
+ fields.forEach((key,j)=>document.getElementById(key).textContent=cases[i][j+1]);
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+show(0);
+</script>
+</html>

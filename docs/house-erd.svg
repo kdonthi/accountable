@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 855" width="1200" height="855" role="img" aria-labelledby="title desc">
+<title id="title">House data model · entity relationships</title>
+<desc id="desc">A House revision owns Rooms, Views, Items and Materials. Rooms nest and items are leaves. Each has at most one parent room. Views may filter rooms or items. Each item may have one host, several material selections and outgoing connections to other items.</desc>
+<style>
+text{font-family:system-ui,sans-serif;font-size:16px;fill:#073b4c}
+.head{font-weight:750;font-size:23px}.mono,.tag{font:15px ui-monospace,monospace}.tag{font-size:13px;font-weight:bold}.muted{fill:#406371;font-size:14px}
+.white{fill:#fff}.line{stroke:#236071;stroke-width:2;fill:none;stroke-linejoin:round}.filter{stroke-dasharray:6 5}
+.label{font-size:14px;font-weight:600;text-anchor:middle}.n{font:bold 14px monospace}
+.box:hover .back{stroke:#118ab2;stroke-width:3px}
+</style>
+<rect width="1200" height="855" rx="22" fill="#e8f1f2"/>
+<path d="M0 22Q0 0 22 0H1178Q1200 0 1200 22V109H0Z" fill="#073b4c"/>
+<text x="32" y="39" class="head white">House</text>
+<text x="132" y="38" class="mono" style="fill:#66efcc">ID + Revision</text>
+<text x="32" y="78" class="white mono">Units · Origin · Levels · Catalog · Resources?</text>
+<text x="1168" y="38" text-anchor="end" class="white">One saved revision owns 0…many of each</text>
+<text x="1168" y="78" text-anchor="end" class="white mono">Rooms[] · Views[] · Items[] · Materials[]</text>
+
+<g class="box" transform="translate(30 149)"><rect class="back" width="281" height="210" rx="14" fill="white"/><path fill="#92efd5" d="M0 14Q0 0 14 0H267Q281 0 281 14V51H0Z"/>
+<text x="16" y="34" class="head" text-anchor="start">Room</text>
+<text x="266" y="32" class="tag" text-anchor="end">SPACE</text>
+<text x="16" y="80" class="mono" text-anchor="start">ID</text>
+<text x="266" y="80" class="muted" text-anchor="end">RoomID</text>
+<text x="16" y="108" class="mono" text-anchor="start">Use · Label?</text>
+<text x="266" y="108" class="muted" text-anchor="end">text</text>
+<text x="16" y="136" class="mono" text-anchor="start">ParentRoom?</text>
+<text x="266" y="136" class="muted" text-anchor="end">RoomID</text>
+<text x="16" y="164" class="mono" text-anchor="start">Level</text>
+<text x="266" y="164" class="muted" text-anchor="end">level key</text>
+<text x="16" y="192" class="mono" text-anchor="start">At</text>
+<text x="266" y="192" class="muted" text-anchor="end">XY label</text>
+</g>
+<g class="box" transform="translate(30 456)"><rect class="back" width="281" height="378" rx="14" fill="white"/><path fill="#ffda88" d="M0 14Q0 0 14 0H267Q281 0 281 14V51H0Z"/>
+<text x="16" y="34" class="head" text-anchor="start">View</text>
+<text x="266" y="32" class="tag" text-anchor="end">DRAWING</text>
+<text x="16" y="80" class="mono" text-anchor="start">ID</text>
+<text x="266" y="80" class="muted" text-anchor="end">ViewID</text>
+<text x="16" y="108" class="mono" text-anchor="start">Kind</text>
+<text x="266" y="108" class="muted" text-anchor="end">projection</text>
+<text x="16" y="136" class="mono" text-anchor="start">Level?</text>
+<text x="266" y="136" class="muted" text-anchor="end">level key</text>
+<text x="16" y="164" class="mono" text-anchor="start">Rooms?</text>
+<text x="266" y="164" class="muted" text-anchor="end">RoomID[]</text>
+<text x="16" y="192" class="mono" text-anchor="start">Items?</text>
+<text x="266" y="192" class="muted" text-anchor="end">ItemID[]</text>
+<text x="16" y="220" class="mono" text-anchor="start">ItemType?</text>
+<text x="266" y="220" class="muted" text-anchor="end">type filter</text>
+<text x="16" y="248" class="mono" text-anchor="start">System?</text>
+<text x="266" y="248" class="muted" text-anchor="end">service filter</text>
+<text x="16" y="276" class="mono" text-anchor="start">LookToward?</text>
+<text x="266" y="276" class="muted" text-anchor="end">direction</text>
+<text x="16" y="304" class="mono" text-anchor="start">Cut?</text>
+<text x="266" y="304" class="muted" text-anchor="end">cut line</text>
+<text x="16" y="332" class="mono" text-anchor="start">Crop?</text>
+<text x="266" y="332" class="muted" text-anchor="end">view bounds</text>
+<text x="16" y="360" class="mono" text-anchor="start">Scale?</text>
+<text x="266" y="360" class="muted" text-anchor="end">ratio</text>
+</g>
+<g class="box" transform="translate(450 226)"><rect class="back" width="304" height="378" rx="14" fill="white"/><path fill="#06d6a0" d="M0 14Q0 0 14 0H290Q304 0 304 14V51H0Z"/>
+<text x="16" y="34" class="head" text-anchor="start">Item</text>
+<text x="289" y="32" class="tag" text-anchor="end">INSTANCE</text>
+<text x="16" y="80" class="mono" text-anchor="start">ID</text>
+<text x="289" y="80" class="muted" text-anchor="end">ItemID</text>
+<text x="16" y="108" class="mono" text-anchor="start">Type</text>
+<text x="289" y="108" class="muted" text-anchor="end">catalog key</text>
+<text x="16" y="136" class="mono" text-anchor="start">Level</text>
+<text x="289" y="136" class="muted" text-anchor="end">level key</text>
+<text x="16" y="164" class="mono" text-anchor="start">At?</text>
+<text x="289" y="164" class="muted" text-anchor="end">XY position</text>
+<text x="16" y="192" class="mono" text-anchor="start">HeightAbove?</text>
+<text x="289" y="192" class="muted" text-anchor="end">elevation</text>
+<text x="16" y="220" class="mono" text-anchor="start">RotationDeg</text>
+<text x="289" y="220" class="muted" text-anchor="end">angle</text>
+<text x="16" y="248" class="mono" text-anchor="start">Path?</text>
+<text x="289" y="248" class="muted" text-anchor="end">XYZ points</text>
+<text x="16" y="276" class="mono" text-anchor="start">ParentRoom?</text>
+<text x="289" y="276" class="muted" text-anchor="end">RoomID</text>
+<text x="16" y="304" class="mono" text-anchor="start">Host?</text>
+<text x="289" y="304" class="muted" text-anchor="end">ItemID</text>
+<text x="16" y="332" class="mono" text-anchor="start">Materials?</text>
+<text x="289" y="332" class="muted" text-anchor="end">role → MaterialID</text>
+<text x="16" y="360" class="mono" text-anchor="start">Connections?</text>
+<text x="289" y="360" class="muted" text-anchor="end">Connection[]</text>
+</g>
+<g class="box" transform="translate(893 149)"><rect class="back" width="277" height="182" rx="14" fill="white"/><path fill="#f9b69c" d="M0 14Q0 0 14 0H263Q277 0 277 14V51H0Z"/>
+<text x="16" y="34" class="head" text-anchor="start">Material</text>
+<text x="262" y="32" class="tag" text-anchor="end">SPEC</text>
+<text x="16" y="80" class="mono" text-anchor="start">ID</text>
+<text x="262" y="80" class="muted" text-anchor="end">MaterialID</text>
+<text x="16" y="108" class="mono" text-anchor="start">Name</text>
+<text x="262" y="108" class="muted" text-anchor="end">name</text>
+<text x="16" y="136" class="mono" text-anchor="start">Grade?</text>
+<text x="262" y="136" class="muted" text-anchor="end">grade</text>
+<text x="16" y="164" class="mono" text-anchor="start">SpecRef?</text>
+<text x="262" y="164" class="muted" text-anchor="end">pinned source</text>
+</g>
+<g class="box" transform="translate(893 500)"><rect class="back" width="277" height="238" rx="14" fill="white"/><path fill="#b6e3f1" d="M0 14Q0 0 14 0H263Q277 0 277 14V51H0Z"/>
+<text x="16" y="34" class="head" text-anchor="start">Connection</text>
+<text x="262" y="32" class="tag" text-anchor="end">NESTED</text>
+<text x="16" y="80" class="mono" text-anchor="start">Relation</text>
+<text x="262" y="80" class="muted" text-anchor="end">verb</text>
+<text x="16" y="108" class="mono" text-anchor="start">System</text>
+<text x="262" y="108" class="muted" text-anchor="end">service</text>
+<text x="16" y="136" class="mono" text-anchor="start">FromPort?</text>
+<text x="262" y="136" class="muted" text-anchor="end">source port</text>
+<text x="16" y="164" class="mono" text-anchor="start">To</text>
+<text x="262" y="164" class="muted" text-anchor="end">ItemID</text>
+<text x="16" y="192" class="mono" text-anchor="start">ToPort?</text>
+<text x="262" y="192" class="muted" text-anchor="end">target port</text>
+<text x="16" y="220" class="mono" text-anchor="start">Route?</text>
+<text x="262" y="220" class="muted" text-anchor="end">ItemID[]</text>
+</g>
+<path d="M311 295H450" class="line "/>
+<text x="317" y="315" class="n" text-anchor="start">0..1</text>
+<text x="444" y="315" class="n" text-anchor="end">0..*</text>
+<text x="380" y="285" class="label" text-anchor="start">owns leaves</text>
+<path d="M311 542H450" class="line filter"/>
+<text x="317" y="562" class="n" text-anchor="start">0..*</text>
+<text x="444" y="562" class="n" text-anchor="end">0..*</text>
+<text x="380" y="532" class="label" text-anchor="start">selects items</text>
+<path d="M754 295H893" class="line "/>
+<text x="760" y="315" class="n" text-anchor="start">0..*</text>
+<text x="887" y="315" class="n" text-anchor="end">0..*</text>
+<text x="823" y="285" class="label" text-anchor="start">uses by role</text>
+<path d="M754 547H893" class="line "/>
+<text x="760" y="567" class="n" text-anchor="start">1</text>
+<text x="887" y="567" class="n" text-anchor="end">0..*</text>
+<text x="823" y="537" class="label" text-anchor="start">owns links</text>
+<path d="M165 359V456" class="line filter"/>
+<text x="173" y="376" class="n" text-anchor="start">0..*</text>
+<text x="173" y="449" class="n" text-anchor="start">0..*</text>
+<text x="97" y="413" class="label" text-anchor="start">filters rooms</text>
+<path d="M528 226V171H679V226" class="line "/>
+<text x="535" y="216" class="n" text-anchor="start">0..1</text>
+<text x="671" y="216" class="n" text-anchor="end">0..*</text>
+<text x="604" y="159" class="label" text-anchor="start">host → children</text>
+<path d="M545 604V659H893" class="line "/>
+<text x="555" y="626" class="n" text-anchor="start">1</text>
+<text x="884" y="678" class="n" text-anchor="end">0..*</text>
+<text x="719" y="649" class="label" text-anchor="start">targets one item</text>
+<path d="M488 604V725H893" class="line "/>
+<text x="445" y="626" class="n" text-anchor="start">0..*</text>
+<text x="884" y="744" class="n" text-anchor="end">0..*</text>
+<text x="692" y="715" class="label" text-anchor="start">routes through ordered segments</text>
+<path d="M362 787h39" class="line "/>
+<text x="411" y="792" class="muted" text-anchor="start">Stored link</text>
+<path d="M532 787h39" class="line filter"/>
+<text x="581" y="792" class="muted" text-anchor="start">Optional view filter</text>
+<text x="764" y="792" class="muted" text-anchor="start">?  Optional or unknown</text>
+<text x="362" y="824" class="mono" text-anchor="start">0..1  At most one       0..*  Zero or more       1  Exactly one</text>
+</svg>

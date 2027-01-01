@@ -1,0 +1,32 @@
+{
+  "id": "Case B",
+  "units": "ft and ft²",
+  "expected": {
+    "bedrooms": 2,
+    "stories": 1,
+    "area": 1210,
+    "lot": 4792,
+    "garage": "Detached",
+    "fireplace": "Living",
+    "patio": "Kitchen",
+    "baths": 1.5,
+    "width": 33,
+    "depth": 36.666666666666664,
+    "front": 17,
+    "garageSide": "Right",
+    "bedroomSide": "Left",
+    "entry": "Center",
+    "shape": "Rectangle",
+    "garageZone": "Rear",
+    "kitchenZone": "Rear",
+    "livingZone": "Front",
+    "roof": "Flat"
+  },
+  "assumptions": [
+    "Exact published areas used as targets for two rectangular outlines. All spans, offsets, placements and heights are estimates.",
+    "Assume 48 ft frontage, a 17 ft front yard and right driveway to a rear single garage.",
+    "Two bedrooms share the left side. Front living and dining lead to a rear kitchen with a patio.",
+    "Listing count selected over public record. Assume full and half baths plus laundry off a central hall.",
+    "Assume flat roof from covering and beam description. All openings, fixtures, porch and roof geometry are speculative."
+  ]
+}

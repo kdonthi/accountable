@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cypress 40 • Concept drawings</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f5;color:#073b4c;font:15px/1.5 "Instrument Sans",Arial,sans-serif}main{max-width:1390px;margin:auto;padding:28px 4%}header,nav,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+strong{font-size:18px;letter-spacing:-.5px}small,.tag{font:600 11px/1.6 "JetBrains Mono",monospace;letter-spacing:1.2px;text-transform:uppercase}button{font:600 14px inherit;font-family:inherit;font-weight:600;cursor:pointer;background:transparent;color:inherit;border:0;border-radius:9px;padding:11px 15px}button:hover{background:#dcebe9}.print{background:#06d6a0;padding:13px 19px}.logo{vertical-align:middle;margin-right:9px}h1{font-size:clamp(36px,4vw,58px);letter-spacing:-.055em;line-height:1.1;margin:28px 0 7px}p{color:#506971;margin:3px 0 14px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:18px;margin:22px 0 18px}article,aside,section{background:white;border-radius:19px;padding:24px;min-width:0}article{display:flex;flex-direction:column;justify-content:space-between}nav{justify-content:flex-start;gap:2px;background:#f0f4f5;border-radius:12px;padding:4px;width:fit-content}button[aria-pressed=true]{background:#073b4c;color:white}figure{margin:0}figure svg{width:100%;display:block}.line{font-size:14px;padding:9px 0}.line span:last-child{text-align:right}h2{font-size:21px;margin:0 0 10px;letter-spacing:-.6px}.muted,aside p{color:#58717a;font-size:13px}.tag{background:#dff8ef;padding:6px 10px;border-radius:6px;color:#06664e}label{display:flex;align-items:center;gap:11px;padding:12px;background:#f0f4f5;border-radius:12px;margin:9px 0;cursor:pointer;font-weight:bold}input{width:18px;height:18px;accent-color:#08765e}label span{display:block;font-weight:400}#total{font-size:34px;font-weight:bold;letter-spacing:-1.4px}aside small{display:block;margin-top:21px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}summary{cursor:pointer;font-weight:bold;padding:9px 0}footer{margin:20px 0}a{color:#08685a}figure[hidden]{display:none}
+@media(max-width:940px){.grid,.pair{grid-template-columns:1fr}main{padding:18px}article{padding:14px}nav button{padding:9px}article .row{flex-wrap:wrap}.tag{font-size:10px}}
+@media print{@page{margin:12mm}body{background:white}main{padding:0}.grid,.pair{display:block}nav,button,.tag,article>.row{display:none}figure[hidden]{display:block}figure svg{height:32vh}figure,section,aside{break-inside:avoid}article,section,aside{padding:10px}figure:last-child{break-before:page}figure:before{content:attr(aria-label);font-weight:bold}label{display:inline-flex}h1{margin-top:8px}}
+</style>
+<main>
+<header><strong><svg class="logo" width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#06d6a0"/><path d="M7 26V12l21-4v18H7m6-1V15m5 10V14m5 11V13" fill="none" stroke="#073b4c" stroke-width="2.5"/></svg>Home Design Engine</strong><button class="print" onclick="window.print()">Print / Save PDF</button></header>
+<h1>Cypress 40</h1>
+<p>Single-resident studio &nbsp; / &nbsp; Unincorporated Monterey County, CA &nbsp; / &nbsp; No parcel selected</p>
+<div class="grid">
+<article>
+<div class="row"><nav aria-label="Drawing"><button>Exterior</button><button>Floor plan</button><button>Elevation</button><button>Openings</button></nav><span class="tag">Concept only</span></div>
+<figure aria-label="A01 · Exterior axonometric"></figure><figure aria-label="A02 · Floor plan"></figure><figure aria-label="A03 · Entry elevation"></figure><figure aria-label="A04 · Proposed openings"></figure>
+<div class="row"><small id="caption"></small><span class="muted">Diagrammatic · Do not scale</span></div>
+</article>
+<aside><h2>Design brief</h2>
+<p>One high cube with an open living area, a galley kitchen and a private bathroom.</p>
+<div class="line">Shell<span>40′ × 8′ × 9′ 6″</span></div>
+<div class="line">Gross footprint<b>320 ft²</b></div>
+<small>Design options</small>
+<label><input type="checkbox" id="glass" checked><div>Wide living window<span class="muted">8 ft instead of 4 ft &nbsp; +$1,200</span></div></label>
+<label><input type="checkbox" id="deck" checked><div>Cedar deck<span class="muted">16 × 6 ft &nbsp; +$4,800</span></div></label>
+<small>Sample build subtotal</small><div id="total" aria-live="polite"></div>
+<span class="muted">Illustrative USD allowances. Site work and professional fees excluded.</span></aside></div>
+<div class="pair"><section><h2>Materials & allowances</h2><div id="schedule"></div><p class="muted">Example figures for comparing options only. Excludes land, foundation, delivery, crane, utility connections, permits, design, engineering, tax and contingency.</p></section>
+<section><h2>Open review items</h2>
+<details open><summary>01 &nbsp; Structure and openings</summary><p id="review"></p></details>
+<details><summary>02 &nbsp; Site and access</summary><p>Verify zoning, setbacks, ground conditions, drainage, foundation, anchorage and crane access on the selected parcel. Resolve entry levels and accessible circulation.</p></details>
+<details><summary>03 &nbsp; Comfort and services</summary><p>Coordinate roof drainage, insulation, condensation control, ventilation and utility routes. Check finished clearances, daylight and emergency escape with the design team.</p></details>
+<details><summary>04 &nbsp; Documents still needed</summary><p>Obtain a site plan, roof and foundation drawings, building sections, structural calculations, connection details and coordinated plumbing, electrical and mechanical plans before permit review.</p></details>
+</section></div>
+<section style="margin-top:18px"><h2>Opening schedule · entry wall</h2>
+<p>All dimensions in inches. Offsets run from the left end in the entry elevation. Sills are measured from the assumed floor datum. These are proposed openings, not fabrication dimensions or clear escape widths.</p>
+<table style="width:100%;text-align:center;line-height:2;border-collapse:collapse;font-size:14px"><thead><tr><th>ID</th><th>Offset</th><th>Width</th><th>Height</th><th>Sill</th></tr></thead><tbody id="openings"></tbody></table></section>
+<section style="margin-top:18px"><h2>From floor plan to engineering review</h2>
+<p>Try switching off the wide window. W02 shrinks from 96 to 48 inches around the same center. Its left edge moves 24 inches. The plan, elevation, opening diagram, schedule and budget follow the edit. Any prior structural review of that wall would need to be revisited.</p>
+<div class="line"><b>Shown here</b><span>One plan, one elevation, exterior view and opening register</span></div>
+<div class="line"><b>Design team</b><span>Verify shell dimensions, add all elevations, sections, assembly details, roof and service plans</span></div>
+<div class="line"><b>Site team</b><span>Supply surveyed location, site constraints, ground data and utilities</span></div>
+<div class="line"><b>Engineer</b><span>Establish loads, analyze the modified shell and design reinforcement, supports, anchorage and foundation</span></div>
+<p class="muted">Compare the <a href="https://permitcontainerhomes.com/shop/u-shaped-container-home-plans/">31-sheet commercial example</a>. Its structural templates are for engineer completion. This study contains no structural design.</p></section>
+<footer class="muted">Original study for design review only. No code compliance or engineering approval implied. &nbsp; <a href="https://permitcontainerhomes.com/shop/container-home-building-guide/">Example of a commercial plan preview</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), views=[...document.querySelectorAll('figure')], tabs=[...document.querySelectorAll('nav button')]
+function show(i){views.forEach((v,j)=>{v.hidden=i!==j;tabs[j].setAttribute('aria-pressed',i===j)});$('#caption').textContent=views[i].ariaLabel}
+tabs.forEach((b,i)=>b.onclick=()=>show(i))
+const rect=(x,y,w,h,c,s='none',r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${s}"/>`
+const path=(d,c='none',s='none',w=1)=>`<path d="${d}" fill="${c}" stroke="${s}" stroke-width="${w}"/>`
+const txt=(x,y,t,size=18)=>`<text x="${x}" y="${y}" font-family="Arial" font-size="${size}" text-anchor="middle" fill="#073b4c">${t}</text>`
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const group=(tr,body)=>`<g transform="${tr}">${body}</g>`
+const ink='#203134',wood=['#c18a5b','#d49e6e','#be8656','#cf9561','#d6a876'],line='#476164'
+const svg=(body,h=540)=>`<svg viewBox="0 0 1120 ${h}" role="img" aria-label="Concept drawing"><defs>
+<linearGradient id="gl"><stop stop-color="#739497"/><stop offset="1" stop-color="#c3d6cf"/></linearGradient>
+<filter id="blur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="11"/></filter></defs>${body}</svg>`
+function plant(x,y,k){
+return group(`translate(${x} ${y}) scale(${k})`,`<ellipse cx="5" cy="0" rx="36" ry="8" fill="#183925" opacity=".15"/>`+rep(37,i=>{
+let a=Math.sin(41*i)*33,h=15+Math.cos(i*7)*12+24-Math.abs(a)*.65
+return path(`M0 0 Q${a*.7} -${h} ${a} -${h} Q${a*.6} -${h*.8} ${i%9-5} 0`,['#46634e','#7e925c','#9eab77','#5d7953'][i%4])}))
+}
+function render(){
+let wide=$('#glass').checked,deck=$('#deck').checked,w=wide?160:80
+const openings=[[65,44,110,96],[320-w/2,35,w,120],[450,50,60,140],[565,55,86,72],[710,41,54,35]]
+let face=rect(0,0,800,190,ink)+rep(67,i=>rect(i*12,6,7,177,'#435052')+rect(i*12,6,1,177,'#697373')+rect(i*12+7,6,2,177,'#303e40'))+rect(0,0,800,7,ink)+rect(0,181,800,9,ink)
+face+=rep(17,i=>rect(418+i*7,7,6.6,174,wood[i%5]))+rect(520,66,7,18,ink)+rect(521,70,5,9,'#ffebba')
+openings.forEach(([x,y,b,h],i)=>{
+face+=rect(x-4,y-4,b+8,h+4,'#182629')+rect(x,y,b,h,ink)+rect(x+5,y+5,b-10,h-11,'url(#gl)')+path(`M${x+6} ${y+6}h${b*.48}l-${b*.31} ${h-13}h-${b*.17}Z`,'#ffffff32')
+if(i===2)face+=rect(x+48,y+64,3,23,ink)
+else face+=rect(x+b/2-2,y,4,h,ink)+rect(x-5,y+h,b+10,4,'#121f20')
+})
+face+=rect(410,30,135,6,ink)+path('M410 36h135l-15 16H410Z','#0003')
+let exterior=`<g filter="url(#blur)">${path('M68 373L875 214 1080 304 230 472Z','#bac4ba')}</g>`
+exterior+=group('matrix(1 -.2 .65 .4 210 447)',rect(-47,-226,895,deck?377:290,'#eef0e6')+rep(76,i=>rect(i*12-50,-210+i%7*33,4,3,'#d2d6c8')))
+exterior+=group('matrix(1 -.2 0 1 210 243)',rect(7,185,786,19,ink)+face)
+exterior+=group('matrix(1 -.2 .65 .4 210 243)',rect(0,-160,800,160,'#849091')+rep(66,i=>rect(6+i*12,-156,5,152,'#647273')+rect(6+i*12,-156,1,152,'#a4aeac'))+rect(0,-160,800,4,ink))
+exterior+=group('matrix(.65 .4 0 1 106 179)',rect(0,0,160,200,'#172426')+rep(13,i=>rect(5+i*12,7,6,174,'#2d393a'))+rect(0,184,160,6,'#354144'))
+
+exterior+=path('M620 191l135 -27 18 11 -135 27Z','#637072')+path('M620 191l18 11v6l-18 -11ZM638 202l135 -27v6l-135 27Z',ink)
+if(deck)exterior+=group('matrix(1 -.2 .65 .4 210 433)',rect(250,0,320,120,'#855635')+rep(15,i=>rect(250,i*8,320,7.4,wood[i%5])))+path('M460 383l78 48 320 -64v13l-320 64 -78 -48Z','#865837')+path('M460 383l78 48v13l-78 -48Z','#64452e')
+exterior+=plant(111,394,1.2)+plant(153,430,1.7)+plant(206,456,.9)+plant(265,458,1.4)+plant(304,449,.8)+plant(948,319,1.3)+plant(1000,311,.85)+plant(1040,297,1.1)
+views[0].innerHTML=svg(exterior,500)
+const ids=['W01','W02','D01','W03','W04']
+const dim=path('M0 -18v-28m800 28v-28M0 -33h800 M-18 0h-28m13 0v160m-13 0h28','none',line)+txt(400,-45,'40′')+txt(-57,86,'8′')
+const box=(x,y,b,h,c='#fff')=>rect(x,y,b,h,c,line,4)
+let plan=rect(0,0,800,160,ink)+rect(8,8,784,144,'#f9f6ee')+rect(665,8,7,70,ink)+rect(665,138,7,14,ink)
+plan+=box(10,10,130,76,'#c7ded4')+box(15,16,24,62)+box(234,9,130,54,'#d6dcd3')+box(244,14,54,37)+box(300,14,54,37)
+plan+=box(425,8,235,40,'#eccda9')+box(470,12,39,32)+box(551,12,44,31)+txt(573,33,'◯ ◯',13)+box(614,9,43,38)+box(730,8,61,61,'#c6e0e1')+path('M731 9l59 59m0 -59l-59 59','none',line)+box(680,10,36,45)+box(749,115,42,34)
+plan+=txt(89,113,'Sleep')+txt(300,102,'Living')+txt(553,87,'Galley')+txt(731,97,'Bath')
+if(deck)plan+=rep(12,i=>rect(250,160+i*10,320,9,'#edd4b9'))+txt(410,232,'Deck  ·  16′ × 6′')
+openings.forEach(([x,y,b,h],i)=>{
+plan+=rect(x,151,b,10,i===1?'#06d6a0':'white')+txt(x+b/2,185,ids[i],15)
+if(i===2)plan+=path('M450 155v-60a60 60 0 0 1 60 60','none',line)
+else plan+=rect(x,155,b,2,line)
+})
+views[1].innerHTML=svg(group('translate(120 137) scale(1.1)',dim+plan))
+let labels=openings.map(([x,y,b],i)=>txt(x+b/2,220,ids[i])).join('')
+views[2].innerHTML=svg(group('translate(120 155) scale(1.1)',face+labels+txt(400,-22,'40′ overall')+txt(-44,98,'9′ 6″')+(deck?rect(250,190,320,10,wood[1]):''))).replaceAll('id="gl"','id="elevGlass"').replaceAll('#gl)', '#elevGlass)').replaceAll('blur','elevBlur')
+let cuts=rect(0,0,800,190,'#f0f4f5',ink)+rep(39,i=>rect(20+i*20,1,1,188,'#d8e1e2'))
+openings.forEach(([x,y,b,h],i)=>cuts+=rect(x,y,b,h,i===1?'#adf4dd':'white',ink)+txt(x+b/2,y+h/2+6,ids[i],15))
+const start=320-w/2
+cuts+=path(`M0 0v-42M${start} 32v-74m${w} 74v-74M0 -28H${start+w}`,'none',ink)+txt(start/2,-40,start/20+'′ from left end')+txt(320,-40,w/20+'′')+txt(320,220,'W02  ·  6′ high  /  1′ 9″ sill')+txt(400,275,'Opening intent only. Steel cuts and reinforcement remain unresolved.')
+views[3].innerHTML=svg(group('translate(120 127) scale(1.1)',cuts))
+const money=n=>'$'+n.toLocaleString('en-US')
+const costs=[['High cube shell × 1',5500],['Fabrication allowance',9000],['Lining and finishes',11500],['Galley and bath',10800],['Electrical, plumbing and HVAC',12500],['4 windows and 1 entry door',4800+(wide?1200:0)],['Cedar decking · '+(deck?96:0)+' ft²',deck?4800:0]]
+$('#total').textContent=money(costs.reduce((n,p)=>n+p[1],0))
+$('#schedule').innerHTML=costs.map(([n,p])=>`<div class="line"><span>${n}</span><b>${money(p)}</b></div>`).join('')
+$('#review').textContent='W02 spans '+w/20+' ft. Have the engineer evaluate the modified wall, remaining steel, loads and connections. '+(deck?'Include the deck supports and interface.':'Resolve the entry landing separately.')
+$('#openings').innerHTML=openings.map(([x,y,b,h],i)=>`<tr ${i===1?'style="background:#dff8ef"':''}><td>${ids[i]}</td><td>${x*.6}</td><td>${b*.6}</td><td>${h*.6}</td><td>${Math.round((190-y-h)*.6*10)/10}</td></tr>`).join('')
+}
+document.querySelectorAll('input').forEach(el=>el.onchange=render)
+window.onbeforeprint=()=>document.querySelectorAll('details').forEach(d=>{d.dataset.prev=d.open;d.open=true})
+window.onafterprint=()=>document.querySelectorAll('details').forEach(d=>d.open=d.dataset.prev==='true')
+render();show(0)
+</script></html>
