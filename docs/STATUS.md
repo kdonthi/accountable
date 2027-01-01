@@ -1,12 +1,24 @@
 # Home Design Engine
 
+[Workbench](mockups/workbench.html) is the only editor mockup. Open it locally to [edit the plan](mockups/workbench.png), overlay services in Systems or preview a window change in Compare.
+
+The [Workbench implementation plan](plan.md) groups tasks and verification steps into four nested phase checklists. Class editing still needs verification in the founder’s workflow. Application development has not started.
+
+[Workbench](mockups/workbench.html) supports **Classes → New material** and [New class](mockups/custom-class.png). Apply changes, then place a generic fixture from **Add item → Custom classes**. Playwright verified creation, placement, undo, reload and catalog export. Custom geometry is a box and materials carry names only.
+
+[Workbench](mockups/workbench.html) now includes a [fixture class editor](mockups/fixture-classes.png). Open **Classes** or **Edit class** in Properties. Changes stay with the design. Download its catalog from Export alongside the DSL.
+
+[Workbench](spec.md#workbench-layout) is the selected MVP layout. The spec defines [selection in Properties](spec.md#selecting-objects-and-connections) and [per-item material choices](spec.md#parts-in-properties). The [fixture catalog](dsl-spec.md#catalog-classes) defines dimensions and material roles for 15 generic types. In Workbench, select a rug and change its surface between woven wool and cotton in Properties or the DSL. Choose Catalog default to reset.
+
+[Workbench connection inspection](mockups/workbench-connections.png) opens the selected item, endpoint, route or bend in the right panel. Follow linked endpoints and routes, or choose **Start route** in a service plan to draw a connection. Inspection leaves the saved design unchanged.
+
+The [editor spec](spec.md#views-filters-and-connections) separates saved connections from system views and visibility filters. [Package coverage tests](spec.md#package-coverage-tests) now cover assemblies, trade coordination, site evidence and stale calculations. These tests await an editor export.
+
+The [initial editor specification](spec.md) covers visual design, proposal approval, routing, commit history and the implementation roadmap. The separate [housing document reviewer](../agents/completeness/AGENTS.md) checks saved inputs before drawings exist. Drawing work awaits a successful audit and founder review of the same revision. These are requirements, not implemented features.
+
 [Product intent](intent.md) now calls for a complete construction package from a user-designed floor plan in the MVP. The founder must be able to use it without architectural training. Independent regeneration, professional review and builder understanding remain unverified. Full-package generation is still planned.
 
-[Compare three working editor layouts](mockups/editors.html) on one live design. Canvas uses a compact selection bar, Studio pairs a floor plan and cutaway, and Drafting keeps the drawing index and measurements visible.
-
-[Compare three navigation designs](mockups/navigation.html) using the same house. Rooms hide objects, Objects focuses on one room, and Tasks filters by service connection. All three open the existing editor.
-
-[Housing document](mockups/document.html) includes all 16 House Safari views plus the exterior preview and mechanical isometric. Draw plumbing, electrical and airflow routes, edit bend coordinates and heights, and export connections. The [sheet guide](service-views.html) separates draft views from submission requirements. The editor adds nested rooms, drag-and-drop ownership, shared selection, item schedule and JSON handoff. [Agent B’s plan](../agents/generation/AGENTS.md) defines [input and output types](../agents/generation/contract.ts). PDF and SVG generation are planned.
+[Housing document](mockups/workbench.html) includes all 16 House Safari views plus the exterior preview and mechanical isometric. Draw plumbing, electrical and airflow routes, edit bend coordinates and heights, and export connections. The [sheet guide](service-views.html) separates draft views from submission requirements. The editor adds nested rooms, drag-and-drop ownership, shared selection, item schedule and JSON handoff. [Agent B’s plan](../agents/generation/AGENTS.md) defines [input and output types](../agents/generation/contract.ts). PDF and SVG generation are planned.
 
 [Agent A’s construction package check](../agents/design/AGENTS.md#construction-package-check) now applies to design discussions and implementation. Trace each proposal to an output, the saved inputs and an independent check.
 
@@ -30,23 +42,15 @@
 
 [805 Filmore study](research/filmore/analysis.html) connects a listing, two frozen predictions and existing-condition excerpts from Monterey's 2025 architectural review. The [editable study](research/filmore/index.html) preserves Run A. Run B used a fresh agent and an anonymous brief. The runs matched 4 and 6 of 10 scored spatial checks on one house. The [home-diagrams skill](../.agents/skills/home-diagrams/SKILL.md) includes a generalized renderer for the rectangular flat-roof template. These studies are separate from the container editor.
 
-[City diagram](mockups/city.html) maps 16 proposed permit sheets to user inputs, inherited data, calculations and professional review. Six editable views share a sample home. The data dictionary describes the broader model. JSON export includes only the mockup data. No permit sheets are generated.
-
 [Minimum building model](research/minimum-building-model.md) maps 13 drawing families to template data, user decisions and professional review. Research only. The editor is unchanged.
 
-[Cypress 40 concept package](mockups/package.html) links a sample window and deck choice to drawings, an opening schedule and illustrative costs. Print includes all four views. This standalone study leaves structural design and site review open.
-
-[Properties comparison](mockups/properties.html) shows two standalone faucet configuration panels. Both use Delta reference dimensions and support initial setup and later edits. Changes stay in the page until refresh. The main editor is unchanged.
-
-[Room and object editing](spec.md#room-and-object-catalog) is in MVP scope. All three mockups show labeled Undo and Redo buttons in the header. The mockups’ Add menu offers nine room uses and 18 object types. Room labels can share a space. [Parts in Properties](spec.md#parts-in-properties) covers included parts, add-ons and review prompts for each catalog object. Room labels suggest objects. Added parts appear in the sample DSL and materials list. All catalog add-ons have illustrative 3D geometry. Close-up isolates an assembly for inspection. Dimensions and mounting positions are examples only. The prototype uses existing walls and limited text editing.
+[Room and object editing](spec.md#room-and-object-catalog) is in MVP scope. Workbench shows labeled Undo and Redo buttons in the header. The Add menu offers nine room uses and 18 object types. Room labels can share a space. [Parts in Properties](spec.md#parts-in-properties) limits initial customization to dimensions, position and material. Workbench explores future add-ons. Room labels suggest objects. Added parts appear in the sample DSL and materials list. All catalog add-ons have illustrative 3D geometry. Close-up isolates an assembly for inspection. Dimensions and mounting positions are examples only. The prototype uses existing walls and limited text editing.
 
 The [public document study](document-scoring/public-pairs.md) scores ten original GitHub pairs pinned to exact commits. The [scorecard](document-scoring/scorecard.html) now includes separate simplicity and congruence ratings for the originals.
 
 The [document scoring study](document-scoring/README.md) compares ten reconstructed intent, plan and spec sets across unrelated projects. The [interactive scorecard](document-scoring/scorecard.html) supports manual review. The rubric has not been validated against delivery outcomes.
 
 The MVP now has three starting layouts. Drift, Grove and Hollow support dragging individual furniture and fixtures, selection with sample materials, and DXF export in millimetres. Use Export → Compare to inspect the original template and its local ezdxf rendering. Door swing clearance and structural adequacy require separate review.
-
-Three local HTML mockups compare [visual editing](mockups/studio.html), [DSL editing](mockups/code.html) and [plan with 3D review](mockups/review.html). Open any file in a desktop browser with the shared CSS and JavaScript alongside it. The mockups use sample layouts, limited DSL editing, browser storage and hardcoded geometry checks. Roof and foundation findings stay unresolved. No backend or policy runtime is connected.
 
 The separate [repository map intent](repository-map/intent.md) and [open-source comparison](repository-map/research.md) are ready for review. The [CodeBoarding reconstruction](repository-map/codeboarding/intent.md) now includes a [build specification and acceptance tests](repository-map/codeboarding/spec.md). No candidate has been run or selected.
 
@@ -64,7 +68,7 @@ The [intent](intent.md) now includes generating draft constraints from housing r
 
 Both steps remain in scope. Step 1 covers editing, 3D, checks, regulation extraction with a separate preview, and exports. Step 2 adds materials and construction guidance. Implementation has not started.
 
-[Technical design](spec.md#5-technical-design) traces a window move and a regulation preview. The local parser is proposed. AI extraction remains undecided.
+[Technical design](spec.md#5-technical-design) assigns editor responsibilities across the browser, local service and storage.
 
 ## References
 

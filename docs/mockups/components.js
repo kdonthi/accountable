@@ -266,3 +266,91 @@ function drawAttachment(part, root, home, box, taper, disc) {
       break
   }
 }
+
+// Embedded so the demo works from file://. See dsl-spec.md#catalog-classes.
+const defaultCatalogSource = `
+catalog Demo@1
+material WovenWool "Woven wool"
+material Cotton "Cotton"
+material OakFrame "Oak frame"
+material Bedding "Cotton bedding"
+material OakVeneer "Oak veneer"
+material Birch "Birch plywood"
+material Linen "Sage linen"
+material Timber "Timber frame"
+material Oak "White oak"
+material Stainless "Stainless steel"
+material Quartz "Quartz worktop"
+material CeramicGlass "Ceramic glass"
+material Steel "Steel"
+material BrushedSteel "Brushed steel"
+material Clay "Clay pot"
+material China "Vitreous china"
+material Glass "Tempered glass"
+material Tile "Ceramic tile"
+material Porcelain "Porcelain"
+class Rug width=2000mm depth=1300mm height=10mm material.surface=WovenWool,Cotton
+class Bed width=1900mm depth=700mm height=450mm material.frame=OakFrame material.bedding=Bedding
+class Nightstand width=360mm depth=310mm height=450mm material.finish=OakVeneer
+class Wardrobe width=480mm depth=900mm height=1500mm material.body=Birch
+class Sofa width=1800mm depth=750mm height=430mm material.upholstery=Linen material.frame=Timber
+class Table width=860mm depth=600mm height=740mm material.body=Oak
+class Stool width=360mm depth=360mm height=450mm material.body=Oak
+class Plant width=460mm depth=460mm height=520mm material.pot=Clay
+class Sink width=600mm depth=500mm height=900mm material.basin=Stainless material.worktop=Quartz
+class Hob width=620mm depth=610mm height=900mm material.surface=CeramicGlass material.body=Steel
+class Fridge width=450mm depth=610mm height=1350mm material.finish=BrushedSteel
+class Cabinet width=600mm depth=600mm height=900mm material.body=Birch material.worktop=Quartz
+class Toilet width=440mm depth=700mm height=480mm material.body=China
+class Shower width=900mm depth=900mm height=80mm material.screen=Glass material.finish=Tile
+class Vanity width=600mm depth=600mm height=830mm material.basin=Porcelain material.finish=OakVeneer
+`.trim()
+
+function readFixtureCatalog(source){
+ const materials=new Map(),classes=new Map()
+ const lines=source.trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
+ const version=lines.shift()?.match(/^catalog\s+([A-Za-z]\w*@[1-9]\d*)$/)?.[1]
+ if(!version)throw Error('Expected a versioned catalog')
+ for(const line of lines){
+  const match=line.match(/^(class|material)\s+([A-Za-z]\w*)\s+(.+)$/)
+  if(!match)throw Error('Invalid catalog line: '+line)
+  const [,kind,id,fields]=match
+  if(classes.has(id)||materials.has(id))throw Error('Duplicate catalog ID: '+id)
+  if(kind==='material'){
+   const name=JSON.parse(fields)
+   if(typeof name!=='string'||!name.trim())throw Error('Missing material name: '+id)
+   materials.set(id,name)
+   continue
+  }
+  const roles=new Map(),dimensions={}
+  for(const field of fields.split(/\s+/)){
+   const length=field.match(/^(width|depth|height)=([1-9]\d*)mm$/)
+   if(length&&!Object.hasOwn(dimensions,length[1])&&Number.isSafeInteger(+length[2])){
+    dimensions[length[1]]=Number(length[2])/10 // Workspace coordinates are centimetres.
+    continue
+   }
+   const role=field.match(/^material\.([A-Za-z]\w*)=([A-Za-z]\w*(?:,[A-Za-z]\w*)*)$/)
+   if(!role||roles.has(role[1]))throw Error('Invalid or repeated field: '+field)
+   const choices=role[2].split(',')
+   if(new Set(choices).size!==choices.length)throw Error('Repeated material: '+field)
+   roles.set(role[1],choices)
+  }
+  if(Object.keys(dimensions).length!==3||!roles.size)throw Error('Incomplete class: '+id)
+  classes.set(id,{...dimensions,roles})
+ }
+ for(const type of classes.values())for(const choices of type.roles.values()){
+  for(const key of choices)if(!materials.has(key))throw Error('Unknown material: '+key)
+ }
+ return {version,classes,materials}
+}
+
+// Store plain text in each edited design so JSON saves and undo retain the exact revision.
+let lastSource, lastCatalog
+function catalogFor(h){
+ const source=h.catalogSource??defaultCatalogSource
+ if(source!==lastSource){
+  lastCatalog=readFixtureCatalog(source)
+  lastSource=source
+ }
+ return lastCatalog
+}

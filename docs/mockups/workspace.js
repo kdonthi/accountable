@@ -23,10 +23,6 @@ const descriptions=['Queen bed · Galley & breakfast bar','West bath · Dining n
 const bathWest=h=>h.template==='Grove'&&h.layoutVersion===2
 const finishes={
  Faucet:['Brushed steel'],window:['Aluminum frame','Double glazing'],door:['Painted steel','Steel hardware'],wall:['Gypsum board','Steel studs'],
- Bed:['Oak frame','Cotton bedding'],Nightstand:['Oak veneer'],Wardrobe:['Birch plywood'],Sofa:['Sage linen','Timber frame'],
- Rug:['Woven wool'],Table:['White oak'],Stool:['White oak'],Sink:['Stainless steel','Quartz worktop'],
- Hob:['Ceramic glass','Steel'],Fridge:['Brushed steel'],Cabinet:['Birch plywood','Quartz worktop'],
- Plant:['Clay pot'],Toilet:['Vitreous china'],Shower:['Tempered glass','Ceramic tile'],Vanity:['Porcelain','Oak veneer']
 }
 for(const [k,entry] of Object.entries(partCatalog))finishes[k]=[entry[1]]
 const titleOf=o=>o.use||partCatalog[o.kind]?.[0]||({wall:'Partition',window:'Window',door:'Door',Hob:'Cooktop',Fridge:'Refrigerator',Table:'Table',Sink:'Kitchen sink'}[o.kind]||o.kind)
@@ -40,11 +36,24 @@ const groups={
  'Furniture':['Bed','Nightstand','Wardrobe','Sofa','Table','Stool','Rug','Plant'],
  'Openings':['door','window']
 }
-const sizes={
- Sink:[60,50,90],Hob:[62,61,90],Fridge:[45,61,135],Cabinet:[60,60,90],
- Vanity:[60,45,83],Toilet:[44,70,48],Shower:[90,90,8],
- Bed:[190,70,45],Nightstand:[36,31,45],Wardrobe:[48,90,150],Sofa:[180,75,43],
- Table:[86,60,74],Stool:[36,36,45],Rug:[200,130,1],Plant:[46,46,52]
+function materialNames(item){
+ const type=catalogFor(home).classes.get(item.kind)
+ if(!type)return finishes[item.kind]||[]
+ return [...type.roles].map(([role,choices])=>{
+  const id=item.materials?.[role]??choices[0]
+  if(!choices.includes(id))throw Error('Invalid material for '+item.id+' · '+role)
+  return catalogFor(home).materials.get(id)
+ })
+}
+function materialFields(item){
+ return Object.entries(item.materials||{}).map(([role,id])=>' material.'+role+'='+id).join('')
+}
+function materialControls(item){
+ const type=catalogFor(home).classes.get(item.kind)
+ if(!type)return ''
+ return [...type.roles].filter(([,choices])=>choices.length>1).map(([role,choices])=>
+  '<label>Material · '+role+'<select data-material="'+role+'"><option value="">Catalog default · '+escapeHTML(catalogFor(home).materials.get(choices[0]))+'</option>'+
+  choices.map(id=>'<option value="'+id+'" '+(item.materials?.[role]===id?'selected':'')+'>'+escapeHTML(catalogFor(home).materials.get(id))+'</option>').join('')+'</select></label>').join('')
 }
 function roomDefaults(i){
  const positions=[
@@ -77,12 +86,14 @@ function catalog(){
   const key=iconPaths[k]?k:['Sink','Vanity'].includes(k)?'fixture':'box'
   return btn(k==='window'||k==='door'?k:'put-'+k,key,name,'catalog-tile')
  }
+ const standard=new Set(Object.values(groups).flat())
+ const custom=[...catalogFor(home).classes.keys()].filter(id=>!standard.has(id))
  const spaces=home.items.filter(t=>t.use)
  const options=spaces.map(t=>'<option value="'+t.id+'" '+(sel===t.id?'selected':'')+'>'+t.use+' · '+t.id+'</option>').join('')
  show('Add to plan','<div class="room-add">'+row('<h3>Add a room</h3>',gap,'<small>Use existing walls</small>')+
  '<div class="room-choices"><label>Room use<select id="roomType">'+roomTypes.map(n=>'<option>'+n+'</option>').join('')+'</select></label><label>Place in<select id="roomHost"><option value="">Open space</option>'+options+'</select></label>'+btn('addRoom','plus','Add room','primary')+'</div>'+
  '<small>Choose Bath to share its space with a kitchen. Drag the new label to change its location.</small></div>'+
- Object.entries(groups).map(([name,types])=>'<div><h3>'+name+'</h3><div class="catalog-grid">'+types.map(tile).join('')+'</div></div>').join('')+
+ (custom.length?[['Custom classes',custom],...Object.entries(groups)]:Object.entries(groups)).map(([name,types])=>'<div><h3>'+name+'</h3><div class="catalog-grid">'+types.map(tile).join('')+'</div></div>').join('')+
  '<small>Items start in available space. Drag them or enter exact offsets in Properties.</small>')
 }
 function addRoom(){
@@ -113,7 +124,7 @@ function addPart(kind,room){
   if(!hosts.length)return show('Add a faucet','<p>Add a sink or vanity with an available faucet position first.</p>'+btn('put-Sink','fixture','Add sink','primary'))
   return show('Choose a faucet location',hosts.map(o=>btn('mount-'+o.id,'fixture',titleOf(o)+' · '+o.id+' · '+fmt(o.x)+' from west','soft')).join(''))
  }
- const h=clone(home),[w,d,height]=sizes[kind]
+ const h=clone(home),{width:w,depth:d,height}=catalogFor(home).classes.get(kind)
  const o=furnishing(nextId(kind),kind,0,0,w,d,height)
  const candidates=[]
  const solids=h.items.filter(t=>t.depth&&t.kind!=='Rug')
@@ -248,11 +259,12 @@ function piece(o){
  case 'Cabinet':return r('#f6f4eb')
  case 'Fridge':return r('#dbe3e3')+path('M8 49h22',line,2)
  case 'Vanity':return r('white')+rect(8,9,w-16,d-19,'#e3f2f4',line,1.5,8)+circle(w/2,d/2,4)
- default:return ''
+ case 'Sink':case 'Toilet':case 'Shower':return ''
+ default:return r('#c4e9df')
  }
 }
 
-function plan(h=home,mini=false,selection=sel){
+function plan(h=home,mini=false,selection=sel,interactive=!mini){
  const p=part(h),west=bathWest(h),bathX=west?0:p,bathW=west?p:1180-p
  let b=rect(0,0,1180,220,'#faf8f2',ink,12)+rect(bathX,0,bathW,220,'#e7f2f3','none')
  for(let i=1;i<11;i++)b+=path('M'+(west?p:0)+' '+20*i+'H'+(west?1180:p),'#eae6dd',1)
@@ -268,7 +280,7 @@ function plan(h=home,mini=false,selection=sel){
  for(const o of [...h.items].sort((a,b)=>Number(b.kind==="Rug")-Number(a.kind==="Rug")||Number(!!a.wall)-Number(!!b.wall))){
  if(o.use||o.host)continue
  let active=!mini&&o.id===(drag?.action==='move'?drag.id:rootItem(obj(selection,h),h)?.id),bad=!mini&&conflict.includes(o.id),c=bad?'#e76438':active?sea:'#c5e9f0',s='',w=o.width
- const pick=mini?'':'data-id="'+o.id+'" data-axis="'+(o.depth?'both':o.wall==='P1'?'y':'x')+'"'
+ const pick=!interactive?'':'data-id="'+o.id+'" data-axis="'+(o.depth?'both':o.wall==='P1'?'y':'x')+'"'
  if(o.kind==='wall'){b+=g(p,0,rect(-13,0,26,220,'transparent','none')+rect(-4,0,8,220,bad?'#e76438':active?sea:ink,ink),pick);continue}
  if(o.wall){
  let x=o.x,y=o.wall==='South'?220:0
@@ -416,7 +428,7 @@ function model(home){
  return '<svg viewBox="'+view+'" style="filter:drop-shadow(0 9px 6px #073b4c21)" aria-label="Roofless cutaway">'+floor+faces.sort((a,b)=>a[0]-b[0]).map(f=>f[1]).join('')+'</svg>'
 }
 function dsl(h=home){
- return ['home version=1 template='+h.template+'@1 catalog=Demo@1','shell H1 part=HighCube40 lining=InteriorA','','# Interior','wall P1 from=('+part(h)*10+'mm,0mm) to=('+part(h)*10+'mm,2200mm)',...h.items.filter(o=>o.use).map(o=>'room '+o.id+' use='+o.use.toLowerCase()+' at=('+round(o.x*10)+'mm,'+round(o.y*10)+'mm)'),'','# Openings',...h.items.filter(o=>o.wall).map(o=>o.kind+' '+o.id+' wall='+o.wall+' offset='+round(o.x*10)+'mm width='+round(o.width*10)+'mm height='+round(o.height*10)+'mm'+(o.kind==='window'?' sill='+round(o.sill*10)+'mm':' hinge=start swing=left')),'','# Fixtures',...h.items.filter(o=>o.depth).map(o=>'fixture '+o.id+' part='+o.kind+' at=('+round(o.x*10)+'mm,'+round(o.y*10)+'mm) size=('+o.width*10+'mm,'+o.depth*10+'mm)'),...h.items.filter(o=>o.host).map(o=>'fitting '+o.id+' part='+o.kind+' host='+o.host),'roof R1 assembly=RoofA'].join('\n')
+ return ['home version=1 template='+h.template+'@1 catalog='+catalogFor(h).version,'shell H1 part=HighCube40 lining=InteriorA','','# Interior','wall P1 from=('+part(h)*10+'mm,0mm) to=('+part(h)*10+'mm,2200mm)',...h.items.filter(o=>o.use).map(o=>'room '+o.id+' use='+o.use.toLowerCase()+' at=('+round(o.x*10)+'mm,'+round(o.y*10)+'mm)'),'','# Openings',...h.items.filter(o=>o.wall).map(o=>o.kind+' '+o.id+' wall='+o.wall+' offset='+round(o.x*10)+'mm width='+round(o.width*10)+'mm height='+round(o.height*10)+'mm'+(o.kind==='window'?' sill='+round(o.sill*10)+'mm':' hinge=start swing=left')),'','# Fixtures',...h.items.filter(o=>o.depth).map(o=>'fixture '+o.id+' part='+o.kind+' at=('+round(o.x*10)+'mm,'+round(o.y*10)+'mm) size=('+o.width*10+'mm,'+o.depth*10+'mm)'+materialFields(o)),...h.items.filter(o=>o.host).map(o=>'fitting '+o.id+' part='+o.kind+' host='+o.host),'roof R1 assembly=RoofA'].join('\n')
 }
 function check(h){
  if(variant==='outline'&&h.runs?.length){
@@ -459,6 +471,18 @@ function parse(src){
  if(s===orig)continue
  if(!s||!orig)throw Error(msg)
  let o=obj(orig.split(' ')[1],h)
+ if(o&&catalogFor(home).classes.has(o.kind)){
+  const roles=catalogFor(home).classes.get(o.kind).roles
+  const overrides=new Map()
+  s=s.replace(/ material\.([A-Za-z]\w*)=([A-Za-z]\w*)(?= |$)/g,(_,role,id)=>{
+   if(overrides.has(role)||!roles.get(role)?.includes(id))throw Error('Line '+(i+1)+' · Invalid or repeated material for '+role)
+   overrides.set(role,id)
+   return ''
+  })
+  orig=orig.replace(materialFields(o),'')
+  if(overrides.size)o.materials=Object.fromEntries(overrides)
+  else delete o.materials
+ }
  if(!o||orig.replace(/[0-9.]+mm/g,'#')!==s.replace(/[0-9.]+mm/g,'#'))throw Error(msg)
  let n=[...s.matchAll(/([0-9.]+)mm/g)].map(m=>Number(m[1])/10)
  if(n.some(x=>!Number.isFinite(x)||x!==round(x))||n.length!==orig.match(/[0-9.]+mm/g)?.length)throw Error(msg)
@@ -553,21 +577,21 @@ function removeItem(){
 }
 function showMaterials(){
  const all=home.items.filter(o=>!o.use)
- const kinds=[...new Set(all.map(o=>o.kind))]
- const list=kinds.map(k=>{
-  const parts=all.filter(o=>o.kind===k)
+ const groups=Map.groupBy(all,o=>JSON.stringify([o.kind,o.width,o.depth,o.height,materialNames(o)]))
+ const list=[...groups.values()].map(parts=>{
+  const k=parts[0].kind
   const refs=parts.filter(t=>t.host).map(t=>t.id+' → '+t.host)
-  return '<div>'+row(titleOf({kind:k}),gap,'<small>'+(finishes[k]||[]).join(', ')+'</small>','× '+parts.length)+(refs.length?'<small>'+refs.join(' · ')+'</small>':'')+'</div>'
+  return '<div>'+row(titleOf({kind:k}),gap,'<small>'+materialNames(parts[0]).map(escapeHTML).join(', ')+'</small>','× '+parts.length)+(refs.length?'<small>'+refs.join(' · ')+'</small>':'')+'</div>'
  }).join('')
  show('Draft materials',list+'<small>Included parts stay within each assembly. Added parts count separately. Sample quantities exclude reinforcement, finishes and services.</small>')
 }
 
 function materialCard(o){
  if(o.use)return '<div class="note"><b>Room use · '+o.use+'</b><p>Drag the label into another space to share it. Walls stay in place.</p></div>'
- const materials=finishes[o.kind]||[]
+ const materials=materialNames(o)
  const sizes=o.host?(o.kind==='Faucet'?[21]:[]):o.depth?[o.width,o.depth,o.height]:o.wall?[o.width,o.height]:[220,8]
  const measurement=sizes.length?'<b>'+sizes.filter(Boolean).map(fmt).join(' × ')+'</b><small>'+(o.host?'Height':o.depth?'Width × depth'+(o.height?' × height':''):o.wall?'Width × height':'Length × thickness')+'</small>':''
- return '<div class="finish">'+measurement+'<div class="kicker">Sample materials</div>'+materials.map(m=>'<div class="row"><i style="background:'+(/oak|wood|timber|birch/i.test(m)?'#dcb688':/glass|glaz/i.test(m)?'#c0e3f1':/steel|aluminum/i.test(m)?'#a0b4bf':/sage/i.test(m)?'#afd0bd':'#fdf8ef')+'"></i>'+m+'</div>').join('')+(materials.length?'':'<small>No material assigned</small>')+'</div>'
+ return '<div class="finish">'+measurement+'<div class="kicker">Materials</div>'+materials.map(m=>'<div class="row"><i style="background:'+(/oak|wood|timber|birch/i.test(m)?'#dcb688':/glass|glaz/i.test(m)?'#c0e3f1':/steel|aluminum/i.test(m)?'#a0b4bf':/sage/i.test(m)?'#afd0bd':'#fdf8ef')+'"></i>'+escapeHTML(m)+'</div>').join('')+(materials.length?'':'<small>No material assigned</small>')+'</div>'
 }
 function inspector(){
  let o=obj(),factor=units==='mm'?10:1/2.54
@@ -580,7 +604,7 @@ function inspector(){
   '<p>'+partCatalog[o.kind][2]+'</p>'+partPanel(o)+remove+'<small>Moves with '+o.host+'. Sample part only. Confirm fit before ordering.</small></div>'
  return head+partPanel(o)+'<div class="section"><div class="kicker">Placement</div>'+
  (o.wall?row(icon('walls'),o.wall==='P1'?'Bathroom partition':o.wall+' wall',gap,'<span class="tag">'+o.id+'</span>'):'')+
- field(o.wall?'Offset from '+(o.wall==='P1'?'south':'west'):o.depth||o.use?'West offset':'Distance from west','x')+(o.depth||o.use?field('South offset','y'):'')+'</div>'+
+ field(o.wall?'Offset from '+(o.wall==='P1'?'south':'west'):o.depth||o.use?'West offset':'Distance from west','x')+(o.depth||o.use?field('South offset','y'):'')+materialControls(o)+'</div>'+
  (o.wall?'<div class="section"><div class="kicker">Opening size</div><div class="grid">'+field('Width','width')+field('Height','height')+'</div>'+(o.sill!==undefined&&o.kind==='window'?field('Sill above floor','sill'):'')+'</div>':'')+
  btn('apply','check','Apply changes','primary wide')+
  (o.id!=='P1'&&o.id!=='D2'?remove:'')+
@@ -600,7 +624,7 @@ function side(){
  (coding?row('<span class="kicker">'+home.template+'.home</span>',gap,btn('collapse','close','','','Hide panel'))+'<div class="source"><pre aria-hidden="true"></pre><textarea aria-label="Home design DSL" spellcheck="false"></textarea></div><div id="parse" aria-live="polite"></div>'+row(btn('revert','','Discard','soft'),gap,btn('run','check','Apply draft','primary')):pane==='review'?findings():inspector())+'</aside>'
 }
 function highlight(){
- let t=$('textarea'),pre=$('pre')
+ let t=$('main textarea'),pre=$('pre')
  pre.innerHTML=t.value.split('\n').map(s=>{
  let v=escapeHTML(s).replace(/^([a-z]+)/,'<b>$1</b>').replace(/([0-9.]+mm)/g,'<em>$1</em>')
  return s.startsWith('#')?'<span>'+v+'</span>':s.split(' ')[1]===sel?'<mark>'+v+'</mark>':v
@@ -620,8 +644,8 @@ function render(){
  $('[data-act=redo]').disabled=!future.length
  $('.name').onchange=e=>{let h=clone(home);h.name=e.target.value.trim()||home.name;commit(h)}
  if($('#pick'))$('#pick').onchange=e=>{sel=e.target.value;render()}
- if($('textarea')){
- let t=$('textarea')
+ if($('main textarea')){
+ let t=$('main textarea')
  t.value=draft??dsl();highlight()
  t.oninput=()=>{draft=t.value===dsl()?null:t.value;highlight()}
  t.onscroll=()=>$('pre').scrollTop=t.scrollTop
@@ -672,7 +696,7 @@ function act(a){
  if(a.startsWith('keep')){if(save())act(a.slice(4));return}
  modal.close()
  if(variant==='outline'&&documentAction(a))return
- if(a==='options')return show('Workspace',row(btn('library','library','Library','soft'),btn('site','site','Site','soft'),btn('regs','list','Regulations','soft'))+row(btn('duplicate','copy','Duplicate','soft'),btn('materials','box','Materials','soft'),btn('steps','list','Steps','soft'))+'<h3>Compare mockups</h3>'+row(...['studio','code','review'].map((v,i)=>'<a class="'+(variant===v?'on':'soft')+'" href="'+v+'.html">'+['Visual','DSL','Review'][i]+'</a>'))+'<small>Local prototype · Sample dimensions and hardcoded checks. Save before switching. Open the saved copy from Library.</small>')
+ if(a==='options')return show('Workspace',row(btn('library','library','Library','soft'),btn('site','site','Site','soft'),btn('regs','list','Regulations','soft'))+row(btn('duplicate','copy','Duplicate','soft'),btn('materials','box','Materials','soft'),btn('steps','list','Steps','soft'))+btn('handoff','download','Agent B','soft')+'<small>Local prototype · Sample dimensions and hardcoded checks.</small>')
  if(a==='save')return save()
  if(a==='duplicate'){home={...clone(home),id:crypto.randomUUID(),name:home.name+' copy'};past=[];future=[];dirty=true;save();return}
  if(a==='undo'&&past.length){future.push(home);home=past.pop();dirty=true}
@@ -705,13 +729,24 @@ function act(a){
  if(a==='remove')return removeItem()
  if(a==='apply'){
  let h=clone(home)
+ const choices=document.querySelectorAll('[data-material]')
+ if(choices.length){
+  const item=obj(sel,h)
+  const values={...item.materials}
+  for(const el of choices){
+   if(el.value)values[el.dataset.material]=el.value
+   else delete values[el.dataset.material]
+  }
+  if(Object.keys(values).length)item.materials=values
+  else delete item.materials
+ }
  for(let el of document.querySelectorAll('[data-key]')){
  if(!el.value||!Number.isFinite(el.valueAsNumber))return notify('Enter a number for each dimension.',true)
  if(el.value!==el.defaultValue)obj(sel,h)[el.dataset.key]=round(el.valueAsNumber*(units==='mm'?.1:2.54))
  }
  return commit(h)
  }
- if(a==='run'){try{return commit(parse($('textarea').value))}catch(e){notify(e.message,true);return}}
+ if(a==='run'){try{return commit(parse($('main textarea').value))}catch(e){notify(e.message,true);return}}
  if(a==='revert')draft=null
  if(a==='site')return show('Site details','<small>Optional · Monterey County. A site record alone cannot resolve the engineering checks.</small>'+['Lot boundaries','Home placement','Zoning','Housing classification'].map((k,i)=>'<label>'+k+'<input class="input" data-site="'+['lot','placement','zoning','use'][i]+'" value="'+escapeHTML(home.site[['lot','placement','zoning','use'][i]]||'')+'"></label>').join('')+row(btn('clear','','Clear','soft'),gap,btn('setsite','check','Apply','primary')))
  if(a==='clear'||a==='setsite'){let h=clone(home);h.site={};if(a==='setsite')modal.querySelectorAll('[data-site]').forEach(t=>h.site[t.dataset.site]=t.value);return commit(h)}
@@ -722,8 +757,16 @@ function act(a){
  const i=Math.max(0,names.indexOf(home.template))
  return show('Starting layout · '+names[i],'<small>Original template above and its DXF rendered by ezdxf below. For your edits, export the current drawing.</small><div class="compare">'+plan(seed(i),true)+'</div><img style="width:100%" src="'+names[i]+'.svg" alt="CAD rendering of '+names[i]+'">'+row(btn('cad','download','Export current DXF','primary'),gap,btn('library','library','Layouts','soft')))
  }
- if(a==='export')return show('Export design','<p>Draft · Unverified dimensions and two unresolved findings.</p>'+row(btn('cad','walls','CAD drawing (.dxf)','soft'),btn('file','code','Sample DSL','soft'),btn('print','download','Print plan & review','primary'))+btn('compare','walls','Compare original plan with CAD rendering','soft')+'<small>DXF exports the floor plan in millimetres with simplified footprints. Use browser print to save a PDF.</small>')
+ if(a==='export')return show('Export design','<p>Draft · Unverified dimensions and two unresolved findings.</p>'+row(btn('cad','walls','CAD drawing (.dxf)','soft'),btn('file','code','Sample DSL','soft'),btn('catalogFile','download','Catalog','soft'),btn('print','download','Print plan & review','primary'))+btn('compare','walls','Compare original plan with CAD rendering','soft')+'<small>DXF exports the floor plan in millimetres with simplified footprints. Use browser print to save a PDF.</small>')
  if(a==='print'){pane='review';mode='plan';zoom=1;dx=dy=0;render();document.querySelectorAll('details').forEach(t=>t.open=true);window.print();return}
+ if(a==='catalogFile'){
+  const link=document.createElement('a')
+  link.download=catalogFor(home).version+'.catalog'
+  link.href=URL.createObjectURL(new Blob([home.catalogSource??defaultCatalogSource],{type:'text/plain'}))
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),500)
+  return
+ }
  if(a==='file'||a==='cad'){let link=document.createElement('a');link.download=home.template+(a==='cad'?'.dxf':'.home');link.href=URL.createObjectURL(new Blob([a==='cad'?cadDrawing(home):dsl()]));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),500);return}
  render()
 }
@@ -769,7 +812,7 @@ document.addEventListener('pointerup',()=>{
  let d=drag;drag=null;guide.textContent=''
  if(d.h){sel=d.id;pane='edit';if(check(d.h))render();return commit(d.h,d.id)}
  if(d.id&&draft!==null)return notify('Apply or discard the DSL draft before selecting in the plan.',true)
- if(!d.moved&&d.id&&!hand&&draft===null){sel=d.id;if(twin||pane!=='code')pane='edit';render()}
+ if(!d.moved&&d.id&&!hand&&draft===null){sel=d.id;if(twin||pane!=='code'||document.body.dataset.concept==='workbench')pane='edit';render()}
 })
 document.addEventListener('pointercancel',()=>{drag=null;guide.textContent='';conflict=[];draw()})
 window.addEventListener('resize',()=>draw())

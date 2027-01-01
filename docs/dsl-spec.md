@@ -92,7 +92,7 @@ object      = kind, space, id, fields ;
 kind        = "wall" | "room" | "window" | "door" | "fixture" | "fitting"
             | "roof" | "supports" | "site" ;
 fields      = space, field, { space, field } ;
-field       = id, "=", value ;
+field       = [ "material." ], id, "=", value ;
 value       = id | string | integer | versionRef | length | point ;
 point       = "(", length, ",", length, ")" ;
 versionRef  = id, "@", integer ;
@@ -113,13 +113,52 @@ Brackets indicate optional fields. A part or assembly is a key in the pinned cat
 | room | use, at, [label] | Use ID, interior point and optional display string. The point identifies the enclosed region. |
 | window | wall, offset, width, height, sill, [part] | Host ID and four lengths. Product evidence comes from the catalog. |
 | door | wall, offset, width, height, hinge, swing, [part] | Hinge at start or end of the cutout. Swing to the left or right of the directed wall. Sill is zero. |
-| fixture | part, at, size, [wall] | Lower-left footprint point, width and depth pair, optional host ID. Furniture, appliances and fixtures share this representation. |
+| fixture | part, at, size, [wall], [material.ROLE] | Lower-left footprint point, width and depth pair, optional host ID. Furniture, appliances and fixtures share this representation. |
 | fitting | part, host | Each added part references a compatible parent ID, which may itself be a fitting. Reject missing hosts, cycles and duplicate parts in the same catalog position. A parent can host distinct additions. |
 | roof | assembly, [evidence] | One roof assembly key and optional evidence version reference |
 | supports | schedule | Optional module support and anchor schedule version reference |
 | site | record | Optional placement and site record version reference |
 
 When a door or window omits its part, the template must provide an unambiguous default for that kind. Reject unavailable choices. Count by resolved part and dimensions. Catalog selection alone never proves engineering suitability.
+
+### Catalog classes
+
+A versioned catalog defines reusable fixture classes. A home selects a class with `part` and gives each placed Item its own ID. Keep class definitions in the catalog so two houses using the same catalog version resolve the same defaults.
+
+Example catalog fragment from [Workbench](mockups/components.js). The first material in each role is the default.
+
+```text
+catalog Demo@1
+material WovenWool "Woven wool"
+material Cotton "Cotton"
+class Rug width=2000mm depth=1300mm height=10mm material.surface=WovenWool,Cotton
+```
+
+Corresponding lines in a home using `catalog=Demo@1`.
+
+```text
+fixture Rug1 part=Rug at=(3570mm,580mm) size=(2250mm,1520mm)
+fixture Rug2 part=Rug at=(6800mm,100mm) size=(2000mm,1300mm) material.surface=Cotton
+```
+
+Both are rugs. The first inherits woven wool and has a custom footprint. The second uses cotton. The names are display labels. Fiber percentages and performance claims require separate specification evidence.
+
+```ebnf
+catalogFile = "catalog", space, versionRef, newline, entry, { newline, entry }, [ newline ] ;
+entry       = "material", space, id, space, string
+            | "class", space, id, space, property, { space, property } ;
+property    = ( "width" | "depth" | "height" ), "=", integer, "mm"
+            | "material.", id, "=", id, { ",", id } ;
+```
+
+- Use one declaration per line, positive catalog versions, unique case-sensitive IDs and nonempty material labels. Resolve references after reading the catalog. Catalog content is data only.
+- Require width, depth and height exactly once as positive whole millimetres and at least one material role. Each role names an ordered list of distinct material IDs. Reject unknown fields, duplicate roles and missing references.
+- On placement, initialize the footprint from width and depth. The saved `size` is authoritative for that instance. Class height supplies the default vertical dimension, including thickness for a rug. Preserve explicit instance dimensions where provided by the design.
+- A fixture can set one `material.ROLE=ID` per declared role. Validate the choice against that role. An omitted role inherits its default. An explicit choice stays explicit even if it matches the default. Reset removes that field. Never mutate the class through an instance edit.
+- Resolve materials by role for Properties, schedules, takeoffs and export. Group quantities by class, dimensions and resolved materials. Reopening must use the pinned catalog. A change to a class or its defaults requires a new catalog version.
+- Reject invalid edits without replacing the last valid design. Test two rugs through save, reopen and reset. Check that the second rug’s override does not affect the first. Reject unknown roles, disallowed material IDs and duplicate overrides.
+
+This grammar covers generic fixtures, including furniture and appliances. Shell assemblies, openings and hosted fittings retain their existing catalog references.
 
 ### Geometry and linked records
 

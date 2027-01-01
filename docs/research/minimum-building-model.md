@@ -4,7 +4,7 @@ For the current proposal, see the [five-concept house data model](../entities.md
 
 **The user can draw nothing if they accept a complete template.** Save which version they chose and what they changed. The referenced template and catalog are part of the source of truth. A screenshot or room outline loses the heights, materials and connections.
 
-Scope is one permanent, single-level high-cube home in unincorporated Monterey County. No parcel selected. This is a proposed data model for coordinated drafts. The [existing mockups](../STATUS.md) only demonstrate parts of it.
+Scope is one permanent, single-level high-cube home in unincorporated Monterey County. No parcel selected. This is a proposed data model for coordinated drafts. [Workbench](../mockups/workbench.html) only demonstrates parts of it.
 
 ## What to ask
 
@@ -54,7 +54,7 @@ Each row describes a drawing family, not a required sheet count. “Input” inc
 
 ## Test the minimum with one edit
 
-Use the [Cypress 40 example](../mockups/package.html). W02 starts 144 inches from the left end and spans 96 inches. Shrink it to 48 inches about its center.
+Use the Cypress 40 window example. W02 starts 144 inches from the left end and spans 96 inches. Shrink it to 48 inches about its center.
 
 - **Recompute** the offset to 168 inches. Update the plan, elevation, opening register and affected quantities. Window count stays four.
 - **Ask only when needed.** If the catalog lacks a matching product, leave product performance and clear opening unknown.

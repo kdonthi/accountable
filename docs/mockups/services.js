@@ -124,7 +124,7 @@ function servicePlan(ports,runs,system){
  const start=ports.find(t=>t.id===sketch.start)
  const eligible=o=>!start||validPair(system,start,o)||validPair(system,o,start)
  const color=networks[system][1]
- const base=plan(home,true)
+ const base=plan(home,true,sel,document.body.dataset.concept==='workbench')
  let art=runs.slice().sort((a,b)=>Number(a.system===system)-Number(b.system===system)).map(r=>servicePath(routePoints(r,home).map(xy),networks[r.system][1],r.id)).join('')
  if(start){
   const pts=[locationOf(start,home),...sketch.bends].map(xy)
@@ -141,9 +141,9 @@ function servicePlan(ports,runs,system){
 function serviceProjection(runs,ports){
  if(mode==='single-line'){
   const label=id=>portLabel(ports.find(o=>o.id===id))
-  const rows=runs.map((r,i)=>g(0,32+i*62,rect(6,-21,204,43,'#edf5f5',ink,1,7)+text(108,5,label(r.from),14)+
+  const rows=runs.map((r,i)=>g(0,32+i*62,g(0,0,rect(6,-21,204,43,'#edf5f5',ink,1,7)+text(108,5,label(r.from),14),'data-port="'+r.from+'"')+
    path('M210 0H415l-9 -6m9 6l-9 6',networks[r.system][1],3)+text(311,-8,r.id+' · '+networks[r.system][0],12)+
-   rect(416,-21,204,43,'#fff1cd',ink,1,7)+text(518,5,label(r.to),14),'data-run="'+r.id+'"')).join('')
+   g(0,0,rect(416,-21,204,43,'#fff1cd',ink,1,7)+text(518,5,label(r.to),14),'data-port="'+r.to+'"'),'data-run="'+r.id+'"')).join('')
   return studyGraphic('0 0 630 '+Math.max(160,runs.length*62+8),rows||text(315,75,'Draw connections in Lighting & power first.',17))
  }
  const project=([x,y,z])=>[(x+y)*.866,(x-y)*.5-z/10]
@@ -155,12 +155,12 @@ function serviceProjection(runs,ports){
   points.push(...pts)
   art+=servicePath(pts,networks[r.system][1],r.id)
   for(const [i,id] of [[0,r.from],[pts.length-1,r.to]]){
-   const [x,y]=pts[i];art+=circle(x,y,11,networks[r.system][1])+text(x,y-18,id,24)
+   const [x,y]=pts[i];art+=g(0,0,circle(x,y,11,networks[r.system][1])+text(x,y-18,id,24),'data-port="'+id+'"')
   }
  }
  for(const o of ports)if(!runs.some(r=>r.from===o.id||r.to===o.id)){
   const [x,y]=project([...locationOf(o,home),0])
-  art+=circle(x,y,11,'white',line)+text(x,y-18,o.id,22,line)
+  art+=g(0,0,circle(x,y,11,'white',line)+text(x,y-18,o.id,22,line),'data-port="'+o.id+'"')
  }
  const ys=points.map(p=>p[1])
  return studyGraphic('-90 '+(Math.min(...ys)-60)+' 1400 '+(Math.max(...ys)-Math.min(...ys)+120),art)

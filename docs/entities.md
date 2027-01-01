@@ -2,7 +2,7 @@
 
 **One house, five ways to explore it.** The saved first-level housing plan is the source of truth. It must contain or identify everything needed to regenerate the selected construction package. A view can change how something looks on paper without creating a second copy of it.
 
-The [housing document](mockups/document.html) exports a [single-level subset for Agent B](../agents/generation/AGENTS.md). [House Safari](research/entities.html#house) tests navigation with a small illustrative house. The editor and file format do not yet implement the full proposal.
+The [housing document](mockups/workbench.html) exports a [single-level subset for Agent B](../agents/generation/AGENTS.md). [House Safari](research/entities.html#house) tests navigation with a small illustrative house. The editor and file format do not yet implement the full proposal.
 
 [Entity relationship diagram](#entity-relationship-diagram) · [Go structs](#go-structs) · [Example JSON](#a-small-worked-example) · [Edit tests](#changes)
 
@@ -148,7 +148,7 @@ When a wall would close a room, preview the split and ask the user to choose or 
 
 **Rooms are folders. Items are leaves.** Each room or item stores one optional `parentRoom` ID. Omit it for direct house membership. Reject missing parents, self-parenting and loops. A physical host stays a separate link. A shared partition can stay at the house level and appear in multiple views.
 
-In the [editor](mockups/document.html), the example sink belongs to Kitchen and Kitchen belongs to Living. Following parents gives the Eraser-style inner-to-outer group path. Display it as **House → Living → Kitchen → Sink**. Drag a row onto a room or change **Parent room**. Moving a branch preserves all coordinates. Dragging a label in the drawing changes only its position. Removing a room promotes its direct children one level. Earlier saves without parents start at house level.
+In the [editor](mockups/workbench.html), the example sink belongs to Kitchen and Kitchen belongs to Living. Following parents gives the Eraser-style inner-to-outer group path. Display it as **House → Living → Kitchen → Sink**. Drag a row onto a room or change **Parent room**. Moving a branch preserves all coordinates. Dragging a label in the drawing changes only its position. Removing a room promotes its direct children one level. Earlier saves without parents start at house level.
 
 ## Items
 

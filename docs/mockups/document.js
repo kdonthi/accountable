@@ -62,7 +62,7 @@ function editOwnership(nav,rooms){
 // The tree and schedule are projections of the live workspace selection.
 function materialIndex(){
  const index=new Map()
- for(const item of home.items)for(const name of finishes[item.kind]||[]){
+ for(const item of home.items)for(const name of materialNames(item)){
   if(!index.has(name))index.set(name,[])
   index.get(name).push(item)
  }
@@ -121,7 +121,7 @@ function mountDocument(previous){
  else if(view[2])renderStudy($('.paper'),view)
  else if(mode==='schedule'){
   $('.paper').innerHTML='<div class="ledger"><div class="row"><h2>Item schedule</h2>'+gap+btn('add','plus','Add','primary')+'</div><p>Sample materials · Select a row to inspect it.</p>'+
-   items.map(o=>'<button data-act="focus-'+o.id+'" '+(o.id===sel?'aria-current="true"':'')+'><b>'+escapeHTML(o.id)+'</b><span>'+escapeHTML(titleOf(o))+'<br><small>'+escapeHTML(roomPath(o).reverse().map(r=>r.use).join(' / ')||'House')+'</small></span><small>'+escapeHTML((finishes[o.kind]||[]).join(', '))+'</small></button>').join('')+'</div>'
+   items.map(o=>'<button data-act="focus-'+o.id+'" '+(o.id===sel?'aria-current="true"':'')+'><b>'+escapeHTML(o.id)+'</b><span>'+escapeHTML(titleOf(o))+'<br><small>'+escapeHTML(roomPath(o).reverse().map(r=>r.use).join(' / ')||'House')+'</small></span><small>'+escapeHTML(materialNames(o).join(', '))+'</small></button>').join('')+'</div>'
   $('.ledger h2').replaceWith(viewPicker())
   $('.ledger [aria-current]')?.scrollIntoView({block:'nearest'})
  }else $('.paper .top .toolbar').replaceWith(viewPicker())
@@ -153,7 +153,7 @@ function documentAction(action){
   act('focus-'+id)
  }else if(action.startsWith('used-')){
   const [name,list]=materialIndex()[Number(action.slice(5))]
-  show(name,'<p>Sample material used by</p>'+list.map(o=>btn('locate-'+o.id,'box',titleOf(o)+' · '+o.id,'soft')).join(''))
+  show(escapeHTML(name),'<p>Sample material used by</p>'+list.map(o=>btn('locate-'+o.id,'box',titleOf(o)+' · '+o.id,'soft')).join(''))
  }else if(action==='handoff'){
   const issue=check(home)
   const invalid=serviceError(home)
@@ -189,12 +189,13 @@ function agentBInput(){
    item.heightAbove=mm(o.sill)
   }else item.at=[mm(o.x),mm(o.y)]
   for(const k of ['width','depth','height'])if(o[k]!=null)item[k]=mm(o[k])
-  item.materials=Object.fromEntries((finishes[o.kind]||[]).map((name,i)=>['sample'+(i+1),materials.find(m=>m.name===name).id]))
+  const roles=[...catalogFor(home).classes.get(o.kind)?.roles.keys()||[]]
+  item.materials=Object.fromEntries(materialNames(o).map((name,i)=>[roles[i]||'sample'+(i+1),materials.find(m=>m.name===name).id]))
   items.push(item)
  }
  serviceExport(home,items)
  return {schema:'agent-b/input/1',name:home.name,siteNotes:home.site,requirements:'monterey@'+Monterey.version,
   requested:['floor-plan','item-schedule'],basis:'unverified-example',
   house:{id:home.id,revision:Date.now(),units:'mm',origin:'SW interior, +X east, +Y north, +Z up',levels:{L1:0},
-   catalog:'Demo@1',rooms,items,materials,views:houseViews.map(([key])=>{const kind=key==='model'?'cutaway':key;return {id:kind,kind,level}})}}
+   catalog:catalogFor(home).version,rooms,items,materials,views:houseViews.map(([key])=>{const kind=key==='model'?'cutaway':key;return {id:kind,kind,level}})}}
 }
