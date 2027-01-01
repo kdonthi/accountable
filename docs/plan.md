@@ -6,7 +6,7 @@ Build a local editor that lets the founder design a home visually and hand an in
 
 ## Files that change
 
-The application paths below are proposed. The repository currently contains specifications and HTML mockups. Use `docs/intent.md` for the product goal, `docs/spec.md` for editor acceptance, and `docs/TECH_STACK.md` for tooling.
+Paths for later phases are proposed. Use `docs/intent.md` for the product goal, `docs/spec.md` for editor acceptance, and `docs/TECH_STACK.md` for tooling.
 
 | Files | Responsibility |
 | --- | --- |
@@ -20,18 +20,18 @@ The application paths below are proposed. The repository currently contains spec
 
 ## Order of work
 
-- [ ] **Phase 1 — Save and reopen one authoritative document**
-  - [ ] Set up the local application and test database.
-    - [ ] Connect the React Workbench to FastAPI and SQLite.
-    - [ ] Configure the dev, test and sample-data commands.
-  - [ ] Define the saved document using `docs/entities.md`.
-    - [ ] Give House, Room, Item, Material and View stable IDs. Separate room membership from physical hosting.
-    - [ ] Preserve units, datum, assumptions, overrides and exact resource versions.
-    - [ ] Extend `docs/dsl-spec.md` where needed to round-trip every required fact. Keep invalid drafts separate from the valid model.
-  - [ ] Implement the library and revision history.
-    - [ ] Support working edits, undo, redo and manual batch saves with decision summaries.
-    - [ ] Check the base revision before writing. Make copies independent and restore earlier states as new commits.
-  - [ ] **Verify Phase 1.** Restart, reopen an export using only pinned resources, compare revisions and restore a copy without changing the original history.
+- [x] **Phase 1 — Save and reopen one authoritative document**
+  - [x] Set up the local application and test database.
+    - [x] Connect the React Workbench to FastAPI and SQLite.
+    - [x] Configure the dev, test and sample-data commands.
+  - [x] Define the saved document using `docs/entities.md`.
+    - [x] Give House, Room, Item, Material and View stable IDs. Separate room membership from physical hosting.
+    - [x] Preserve units, datum, assumptions, overrides and exact resource versions.
+    - [x] Extend `docs/dsl-spec.md` where needed to round-trip every required fact. Keep invalid drafts separate from the valid model.
+  - [x] Implement the library and revision history.
+    - [x] Support working edits, undo, redo and manual batch saves with decision summaries.
+    - [x] Check the base revision before writing. Make copies independent and restore earlier states as new commits.
+  - [x] **Verify Phase 1.** Restart, reopen an export using only pinned resources, compare revisions and restore a copy without changing the original history.
 - [ ] **Phase 2 — Design a home in Workbench**
   - [ ] Match the Workbench layout before adding features.
     - [ ] Keep the header, central canvas, bottom tools, room shortcuts, zoom and status footer in place.
@@ -106,3 +106,10 @@ These are planned tests. Run them through `npm test` with a separate test databa
 7. Audit a copy missing a section, a drain route and a window attachment, with an unanswered trigger and an outdated calculation. Confirm the report identifies each affected output. Restore only the drain and verify unrelated findings remain open.
 
 **Founder review.** On the same revision as the independent audit, complete the visual workflow, inspect a proposed change and explain an outstanding assumption. Record acceptance or requested revisions. Automated tests cannot substitute for this decision.
+
+## Addendum — Nice to have
+
+- [ ] **Use the [Eraser DSL](eraser/dsl.md) to make house plans easier to edit by hand.**
+  - [ ] Adapt Eraser’s syntax so someone can find a window by name and change its width without rewriting the rest of the line. Keep existing `.home` files readable.
+  - [ ] Follow [Eraser’s editing approach](eraser/editing.md). Selecting a window highlights its text. Moving it on the plan updates only its position. Preserve comments, formatting, IDs and units.
+  - [ ] **Try it with two identical windows.** Change W1’s width by hand, move it visually, save and reopen. Verify the floor plan and window schedule agree on W1’s new width, its wall and offset stay correct, and W2 stays unchanged.

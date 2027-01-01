@@ -1,8 +1,20 @@
 # Home Design Engine
 
+## Phase 1 complete — local Workbench
+
+- Run `npm ci` and `uv sync` from the repository root. Start with `npm run dev` and open [Workbench](http://127.0.0.1:5180). FastAPI listens on port 8010.
+- Open Drift / 01 for a furnished example or create an empty shell from Library. Select a window, choose **Edit in DSL**, change its width, apply and save with a summary. Use History to compare or restore. Export the [revision bundle](dsl-spec.md#phase-1-revision-bundle) to reopen independently.
+- SQLite stores applied edits, undo and redo, pinned resources and commits in `houseform.db`. Set `HOUSEFORM_DB` to use another path. Unapplied drafts live in the browser tab. Stop the server before `npm run seed`, which moves the existing database to a timestamped backup and creates a fresh sample.
+- `npm run build` passed. `npm test` passed 14 backend, 2 frontend and 2 Playwright tests using isolated databases and installed Chrome. Covered restart, import without defaults, failed writes, stale tabs, comparison and restoring a copy without changing the original.
+- Compared with the mockup at 1440 × 900. The measured plan, room shortcuts and right panel follow Workbench. Properties links to the DSL for edits. History adds saved revision comparison. Visual editing, class management, 3D and service routing await later phases. Sample dimensions are assumptions. The saved window position and size support future opening schedules. Structural suitability remains unverified.
+
+The [optional plan addendum](plan.md#addendum--nice-to-have) proposes Eraser DSL syntax for hand edits. The current editor still uses the Phase 1 syntax.
+
+## Prototype and specification notes
+
 [Workbench](mockups/workbench.html) is the only editor mockup. Open it locally to [edit the plan](mockups/workbench.png), overlay services in Systems or preview a window change in Compare.
 
-The [implementation plan](plan.md) uses Workbench as the visual and interaction reference for every phase. Compare matching screenshots and user actions after UI changes. Class editing still needs verification in the founder’s workflow. Application development has not started.
+The [implementation plan](plan.md) uses Workbench as the visual and interaction reference for every phase. Compare matching screenshots and user actions after UI changes. Class editing still needs verification in the founder’s workflow.
 
 [Workbench](mockups/workbench.html) supports **Classes → New material** and [New class](mockups/custom-class.png). Apply changes, then place a generic fixture from **Add item → Custom classes**. Playwright verified creation, placement, undo, reload and catalog export. Custom geometry is a box and materials carry names only.
 

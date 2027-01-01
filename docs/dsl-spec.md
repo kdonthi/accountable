@@ -90,7 +90,7 @@ header      = "home", fields ;
 shell       = "shell", space, id, fields ;
 object      = kind, space, id, fields ;
 kind        = "wall" | "room" | "window" | "door" | "fixture" | "fitting"
-            | "roof" | "supports" | "site" ;
+            | "roof" | "supports" | "site" | "view" | "assumption" ;
 fields      = space, field, { space, field } ;
 field       = [ "material." ], id, "=", value ;
 value       = id | string | integer | versionRef | length | point ;
@@ -107,17 +107,21 @@ Brackets indicate optional fields. A part or assembly is a key in the pinned cat
 
 | Declaration | Fields | Interpretation |
 | --- | --- | --- |
-| home | version, template, catalog | Schema integer and two version references |
+| home | version, template, catalog, [units], [datum], [level] | Schema, pinned resources, display unit, quoted origin description and level ID |
 | shell | part, lining | One fixed 40-foot shell with its finished interior build-up |
-| wall | from, to, part | Directed partition centerline between two points. Catalog defines thickness and finish. |
-| room | use, at, [label] | Use ID, interior point and optional display string. The point identifies the enclosed region. |
-| window | wall, offset, width, height, sill, [part] | Host ID and four lengths. Product evidence comes from the catalog. |
-| door | wall, offset, width, height, hinge, swing, [part] | Hinge at start or end of the cutout. Swing to the left or right of the directed wall. Sill is zero. |
-| fixture | part, at, size, [wall], [material.ROLE] | Lower-left footprint point, width and depth pair, optional host ID. Furniture, appliances and fixtures share this representation. |
-| fitting | part, host | Each added part references a compatible parent ID, which may itself be a fitting. Reject missing hosts, cycles and duplicate parts in the same catalog position. A parent can host distinct additions. |
+| wall | from, to, part, [level] | Directed partition centerline between two points. Catalog defines thickness and finish. |
+| room | use, at, [label], [parentRoom], [level] | Use ID, interior point and optional display string. The point identifies the enclosed region. |
+| window | wall, offset, width, height, sill, [part], [room] | Host ID and four lengths. Product evidence comes from the catalog. |
+| door | wall, offset, width, height, hinge, swing, [part], [room] | Hinge at start or end of the cutout. Swing to the left or right of the directed wall. Sill is zero. |
+| fixture | part, at, size, [wall], [room], [level], [material.ROLE] | Lower-left footprint point, width and depth pair, optional host ID. Furniture, appliances and fixtures share this representation. |
+| fitting | part, host, [room] | Each added part references a compatible parent ID, which may itself be a fitting. Reject missing hosts, cycles and duplicate parts in the same catalog position. A parent can host distinct additions. |
 | roof | assembly, [evidence] | One roof assembly key and optional evidence version reference |
 | supports | schedule | Optional module support and anchor schedule version reference |
 | site | record | Optional placement and site record version reference |
+| view | kind, [room], [item], [system], [level], [scale] | Named view with optional scope and scale IDs |
+| assumption | text, [item] | Quoted assumption with an optional item reference |
+
+Phase 1 supports one level. The header unit controls display preference. Every length still carries its own unit. Use `parentRoom` for nesting and `room` for membership. A tap can belong to Kitchen while its physical host is Sink1. Changing one relationship does not rewrite the other.
 
 When a door or window omits its part, the template must provide an unambiguous default for that kind. Reject unavailable choices. Count by resolved part and dimensions. Catalog selection alone never proves engineering suitability.
 
@@ -189,7 +193,13 @@ site Lot1 record=SitePlan@5
 
 The catalog resolves roof layers and product details. The support schedule records module connection IDs and positions. The site record holds parcel, placement, fire and foundation facts. See [evidence fields](monterey-checks.md). A panel edit creates a new linked version and updates the reference. Keep old records available for earlier designs.
 
-The exported text carries references. Reconstructing the same design requires access to the referenced catalog and records. If a record is missing, identify it explicitly. Never substitute the newest version. A self-contained archive is outside this proposal.
+The exported text carries references. Reconstructing the same design requires access to the referenced catalog and records. If a record is missing, identify it explicitly. Never substitute the newest version.
+
+### Phase 1 revision bundle
+
+Export a saved revision as `.house.json` to reopen it independently. Version 1 stores `version`, the original `house` ID, `name`, `revision`, exact UTF-8 design text in `source`, and two maps keyed by version reference. `resources` contains the pinned texts and `fingerprints` contains their SHA-256 checksums. Checksums detect data mismatches. They cannot certify engineering evidence.
+
+Import creates a new house at revision 1 with the original internal IDs. It reads only bundled resources. Missing required pins or mismatched checksums block import. Missing optional evidence remains visible in Review. Copies and restores retain the same resource versions. Invalid drafts stay in the browser tab and never enter a revision.
 
 ### Editor and Rule Engine handoff
 

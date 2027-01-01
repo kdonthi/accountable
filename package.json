@@ -1,0 +1,12 @@
+{
+  "name": "houseform",
+  "private": true,
+  "workspaces": ["frontend"],
+  "scripts": {
+    "dev": "concurrently -k \"uv run uvicorn backend.main:app --host 127.0.0.1 --port 8010\" \"npm run dev -w frontend\"",
+    "seed": "uv run python -m backend.seed",
+    "build": "npm run build -w frontend",
+    "test": "uv run python -m pytest backend/tests -q && npm test -w frontend && playwright test"
+  },
+  "devDependencies": {"@playwright/test": "^1.55.0", "concurrently": "^9.2.0"}
+}

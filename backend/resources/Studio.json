@@ -1,0 +1,9 @@
+{
+  "shell": "HighCube40", "lining": "InteriorA",
+  "inside": ["11800mm", "2200mm", "2400mm"],
+  "walls": ["PartitionA"], "roofs": ["RoofA"],
+  "window": "WindowA", "door": "DoorA",
+  "hosts": {"Faucet": ["Sink", "KitchenSink", "Vanity"], "Trap": ["Sink", "KitchenSink", "Vanity"], "Aerator": ["Faucet"]},
+  "scope": "40 ft container, unincorporated Monterey County, California",
+  "assumption": "Nominal shell and lining. Verify dimensions, structure, utilities and site."
+}

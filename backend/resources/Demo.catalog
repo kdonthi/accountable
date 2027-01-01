@@ -1,0 +1,36 @@
+catalog Demo@1
+material WovenWool "Woven wool"
+material Cotton "Cotton"
+material OakFrame "Oak frame"
+material Bedding "Cotton bedding"
+material OakVeneer "Oak veneer"
+material Birch "Birch plywood"
+material Linen "Sage linen"
+material Timber "Timber frame"
+material Oak "White oak"
+material Stainless "Stainless steel"
+material Quartz "Quartz worktop"
+material CeramicGlass "Ceramic glass"
+material Steel "Steel"
+material BrushedSteel "Brushed steel"
+material Clay "Clay pot"
+material China "Vitreous china"
+material Glass "Tempered glass"
+material Tile "Ceramic tile"
+material Porcelain "Porcelain"
+class Rug width=2000mm depth=1300mm height=10mm material.surface=WovenWool,Cotton
+class Bed width=1900mm depth=700mm height=450mm material.frame=OakFrame material.bedding=Bedding
+class Nightstand width=360mm depth=310mm height=450mm material.finish=OakVeneer
+class Wardrobe width=480mm depth=900mm height=1500mm material.body=Birch
+class Sofa width=1800mm depth=750mm height=430mm material.upholstery=Linen material.frame=Timber
+class Table width=860mm depth=600mm height=740mm material.body=Oak
+class Stool width=360mm depth=360mm height=450mm material.body=Oak
+class Plant width=460mm depth=460mm height=520mm material.pot=Clay
+class Sink width=600mm depth=500mm height=900mm material.basin=Stainless material.worktop=Quartz
+class Hob width=620mm depth=610mm height=900mm material.surface=CeramicGlass material.body=Steel
+class Fridge width=450mm depth=610mm height=1350mm material.finish=BrushedSteel
+class Cabinet width=600mm depth=600mm height=900mm material.body=Birch material.worktop=Quartz
+class Toilet width=440mm depth=700mm height=480mm material.body=China
+class Shower width=900mm depth=900mm height=80mm material.screen=Glass material.finish=Tile
+class Vanity width=600mm depth=600mm height=830mm material.basin=Porcelain material.finish=OakVeneer
+class KitchenSink width=800mm depth=500mm height=900mm material.basin=Stainless

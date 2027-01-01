@@ -1,0 +1,42 @@
+home version=1 template=Studio@1 catalog=Demo@1 units=mm datum="SW finished floor" level=L1
+shell H1 part=HighCube40 lining=InteriorA
+view Plan kind=plan level=L1
+view KitchenView kind=plan room=Kitchen
+roof R1 assembly=RoofA
+
+# Sample layout. All dimensions assumed.
+wall P1 from=(9560mm,0mm) to=(9560mm,2200mm) part=PartitionA
+room Sleep use=sleep at=(1200mm,1040mm)
+room Living use=living at=(4800mm,390mm)
+room Kitchen use=kitchen parentRoom=Living at=(8400mm,900mm)
+room Bath use=bath at=(10600mm,930mm)
+
+window W1 wall=South offset=3150mm width=1450mm height=1000mm sill=850mm
+window W2 wall=North offset=900mm width=1200mm height=1000mm sill=850mm
+window W3 wall=North offset=3800mm width=1200mm height=1000mm sill=850mm
+door D1 wall=South offset=5700mm width=900mm height=2100mm hinge=start swing=left
+door D2 wall=P1 offset=160mm width=780mm height=2050mm hinge=start swing=right
+
+fixture Bed1 part=Bed room=Sleep at=(50mm,360mm) size=(2030mm,1470mm)
+fixture Rug1 part=Rug room=Living at=(3570mm,580mm) size=(2250mm,1520mm) material.surface=Cotton
+fixture Sofa1 part=Sofa room=Living at=(3630mm,1340mm) size=(2040mm,810mm)
+fixture Table1 part=Table room=Living at=(4180mm,730mm) size=(950mm,430mm)
+fixture Sink1 part=Sink room=Kitchen at=(7330mm,1590mm) size=(850mm,610mm)
+fitting Tap1 part=Faucet host=Sink1 room=Kitchen
+fixture Hob1 part=Hob room=Kitchen at=(8440mm,1590mm) size=(620mm,610mm)
+fixture WC1 part=Toilet room=Bath at=(9940mm,1480mm) size=(440mm,700mm)
+fixture Bath1 part=Shower room=Bath at=(10900mm,1300mm) size=(900mm,900mm)
+window W4 wall=South offset=7720mm width=1100mm height=1000mm sill=850mm
+window W5 wall=North offset=10000mm width=600mm height=1000mm sill=850mm
+fixture Vanity1 part=Vanity room=Bath at=(11170mm,0mm) size=(630mm,610mm)
+fixture Cab1 part=Cabinet room=Kitchen at=(6690mm,1590mm) size=(640mm,610mm)
+fixture Cab2 part=Cabinet room=Kitchen at=(8180mm,1590mm) size=(260mm,610mm)
+fixture Cold1 part=Fridge room=Kitchen at=(9060mm,1590mm) size=(450mm,610mm)
+fixture Night1 part=Nightstand room=Sleep at=(40mm,1870mm) size=(360mm,310mm)
+fixture Night2 part=Nightstand room=Sleep at=(40mm,20mm) size=(360mm,310mm)
+fixture Ward1 part=Wardrobe room=Sleep at=(2450mm,1030mm) size=(530mm,1170mm)
+fixture Plant1 part=Plant room=Living at=(3090mm,1670mm) size=(460mm,460mm)
+fixture Plant2 part=Plant room=Living at=(5870mm,1670mm) size=(460mm,460mm)
+fixture Bar1 part=Table room=Kitchen at=(6770mm,690mm) size=(330mm,880mm)
+fixture Seat1 part=Stool room=Kitchen at=(7240mm,1170mm) size=(320mm,320mm)
+fixture Seat2 part=Stool room=Kitchen at=(7240mm,720mm) size=(320mm,320mm)
