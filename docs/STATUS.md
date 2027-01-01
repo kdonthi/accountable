@@ -2,7 +2,7 @@
 
 [Workbench](mockups/workbench.html) is the only editor mockup. Open it locally to [edit the plan](mockups/workbench.png), overlay services in Systems or preview a window change in Compare.
 
-The [Workbench implementation plan](plan.md) groups tasks and verification steps into four nested phase checklists. Class editing still needs verification in the founder’s workflow. Application development has not started.
+The [implementation plan](plan.md) uses Workbench as the visual and interaction reference for every phase. Compare matching screenshots and user actions after UI changes. Class editing still needs verification in the founder’s workflow. Application development has not started.
 
 [Workbench](mockups/workbench.html) supports **Classes → New material** and [New class](mockups/custom-class.png). Apply changes, then place a generic fixture from **Add item → Custom classes**. Playwright verified creation, placement, undo, reload and catalog export. Custom geometry is a box and materials carry names only.
 

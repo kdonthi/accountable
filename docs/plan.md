@@ -2,6 +2,8 @@
 
 Build a local editor that lets the founder design a home visually and hand an independent reviewer one reproducible housing document. Start with an empty 40-foot container in unincorporated Monterey County. The editor milestone ends when the reviewer and founder accept the same saved revision for the agreed scope.
 
+**Follow Workbench in every phase.** Open [Workbench](mockups/workbench.html) before building or changing any screen. Match its layout, labels, spacing, colors, controls and click behavior wherever possible. Keep familiar controls in place when adding missing features. Follow `docs/spec.md` when the mockup conflicts with requirements. Start new designs empty. Keep accessibility and data integrity intact. Record deliberate differences and reasons in `docs/STATUS.md`.
+
 ## Files that change
 
 The application paths below are proposed. The repository currently contains specifications and HTML mockups. Use `docs/intent.md` for the product goal, `docs/spec.md` for editor acceptance, and `docs/TECH_STACK.md` for tooling.
@@ -31,6 +33,10 @@ The application paths below are proposed. The repository currently contains spec
     - [ ] Check the base revision before writing. Make copies independent and restore earlier states as new commits.
   - [ ] **Verify Phase 1.** Restart, reopen an export using only pinned resources, compare revisions and restore a copy without changing the original history.
 - [ ] **Phase 2 — Design a home in Workbench**
+  - [ ] Match the Workbench layout before adding features.
+    - [ ] Keep the header, central canvas, bottom tools, room shortcuts, zoom and status footer in place.
+    - [ ] Keep Properties, DSL and Review in the right panel. Keep Systems and Compare inside Workbench.
+    - [ ] Match the selection flow. Click a letter, line or bend to inspect it. Choose Start route to draw.
   - [ ] Build the dimensioned plan and editable 3D view.
     - [ ] Start with an empty container. Support wall-first and room-first editing, including shared spaces.
     - [ ] Add openings, roof changes and decks. Keep living space inside the shell.
@@ -86,6 +92,8 @@ These are planned tests. Run them through `npm test` with a separate test databa
 
 - Verify selection by pointer and keyboard, including adjacent markers, a hidden selection, Properties reopening and synchronized bend highlighting. Inspection and filters must leave the document unchanged.
 - Verify invalid DSL drafts survive tab changes, class previews identify inheriting instances, cancel discards pending changes and revision comparisons show affected items and outputs.
+
+**Check Workbench after each UI change.** Use the same sample house, selection and 1440 × 900 viewport for both versions. Capture matching states in Playwright. Compare against `workbench.png`, `workbench-connections.png`, `fixture-classes.png` and `custom-class.png` in `docs/mockups/`. Compare 3D, Systems and Compare directly with the live mockup. Replay the same clicks and keyboard actions. Check focus, highlighted objects and panel contents. Fix unexplained differences before closing the phase.
 
 **End-to-end tests — Playwright**
 
