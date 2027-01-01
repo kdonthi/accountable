@@ -1,5 +1,7 @@
 # Home Design Engine
 
+[Product intent](intent.md) now calls for a complete construction package from a user-designed floor plan in the MVP. The founder must be able to use it without architectural training. Independent regeneration, professional review and builder understanding remain unverified. Full-package generation is still planned.
+
 [Compare three working editor layouts](mockups/editors.html) on one live design. Canvas uses a compact selection bar, Studio pairs a floor plan and cutaway, and Drafting keeps the drawing index and measurements visible.
 
 [Compare three navigation designs](mockups/navigation.html) using the same house. Rooms hide objects, Objects focuses on one room, and Tasks filters by service connection. All three open the existing editor.
@@ -17,8 +19,6 @@
 [Monterey County requirements](requirements/index.html) maps 37 checks to package evidence, first-level plan inputs and review tests. The [library](requirements/monterey.js) supports scenario export in the guide. [Agent A](../agents/design/AGENTS.md) prepares an editable design and [Agent C](../agents/evaluation/AGENTS.md) independently reviews it. Scope is a new permanent home in the unincorporated county. Run `node docs/requirements/monterey.test.js` for applicability checks.
 
 [Agent C report cards](research/construction-report-cards.html) compare Maryland reACT and Monterey’s 805 Filmore exhibit across 11 sections. The [construction evaluator](../.agents/skills/construction-evaluator/SKILL.md) reviews each discipline before cross-checking interfaces. Neither review establishes permit compliance or reconstruction accuracy.
-
-[Product intent](intent.md) makes the first-level housing plan the source of truth for the entire construction package. The [specification](spec.md#test-the-first-level-housing-plan-for-completeness) defines an independent regeneration test. Full-package generation remains a product goal.
 
 [Reading a house through its systems](research/house-model.html) compares California residential drawings and tests a sink move across layout, connections and pipe paths. A possible model remains an open research question.
 

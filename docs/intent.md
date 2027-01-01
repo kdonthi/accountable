@@ -1,88 +1,77 @@
 # Home Design Engine
 
-**The first-level housing plan is the source of truth for the entire construction drawing package.** It must contain or explicitly reference everything needed to regenerate every required sheet from one saved revision. The floor plan is one view of that housing plan.
+**The user designs the floor plan. The engine works out the rest and generates the entire construction package for professional review.** The user can inspect and override any proposed design decision.
 
-Work backwards from the package. Every dimension, material, system connection, route, detail, calculation and professional decision must be recorded in the plan, linked to a specific version of its source or reproducible from those inputs. A correction made during drawing review belongs back in the plan. No design decision may live only in a finished drawing, a generator script or an AI conversation.
+## Problem and purpose
 
-**Success test.** Give an independent team the saved plan and the resources it identifies. Without seeing the original drawings or asking for missing design decisions, they should be able to reproduce the same design across the entire package. If any required input is missing, the plan must identify the gap and the affected sheets. The package remains incomplete.
+Our ultimate goal is to make permanent, independent homes affordable enough for cities to provide to people experiencing homelessness. Each home should offer privacy, a kitchen, a bathroom and space for everyday life.
 
-**Reference design confirmed.** One 40-foot shipping container in unincorporated Monterey County, California.
+Our immediate priority is to automate construction documentation. Even moving a sink can change pipe routes, material quantities and installation instructions. Coordinating those changes by hand takes expertise and makes inconsistencies easy to miss.
 
-## Problem
+## Users
 
-We want to make permanent, independent homes affordable enough for a city to provide to people experiencing homelessness. Standardizing one home could reduce repeated design work. But even a small change, like adding a window, can leave the floor plan, materials list and builder’s instructions out of sync.
+The first designer is the founder, who has no architectural training. Eventually, anyone should be able to design a home. Architects and engineers should receive an otherwise complete package to review and approve. Builders should be able to understand how to construct the home from that package.
 
-Can a designer change a standard home once and give local professionals a consistent set of documents to review?
+## One plan, many views
 
-## Long-term product vision
+**The first-level housing plan is the source of truth for the entire package.** The floor plan is one view. A saved revision must record, reference by version or make it possible to reproduce every dimension, material, connection, route, detail, calculation and professional decision. Corrections go back into the plan. No decision may live only in a drawing, generator script or AI conversation.
 
-A designer on our housing team can adapt a standard home without redrawing it or updating each document by hand. Local builders, architects and engineers can see what changed, question the assumptions and identify work that still needs professional judgment.
+The designer should be able to explore the house by location, room and object in a calm, uncluttered interface. Show each thing once in context and reveal its details on demand. The designer should never have to reconcile repeated representations across sheets.
 
-The home should give residents privacy, a kitchen, a bathroom and space for everyday life. Eventually, users should be able to design an interior from scratch or ask an AI assistant to revise an existing layout in plain language. Expand to other home designs, construction methods and cities over time. A team should be able to turn a jurisdiction’s published requirements into reviewed, reusable rules and apply them to a design without rebuilding the editor.
+For example, select the kitchen sink to see its connections, proposed routes and materials together. Move it once and the engine updates the floor plan, plumbing drawings, bill of materials and installation instructions. A reviewer can trace the same sink to its services and spot a missing drain connection.
 
 ## MVP
 
-The MVP delivers a subset of the package. The same source-of-truth requirement applies to every output from day one. A designer can start without a parcel and add site evidence and professional decisions to the plan as they become available.
+Prove the full workflow with one 40-foot shipping container in unincorporated Monterey County, California. The container is a constrained example. The longer-term goal includes other home designs, construction methods and jurisdictions.
 
-Build two connected engines. The Home Design Engine turns layout and material choices into a home model. The Rule Engine checks that model against design constraints and applicable regulations before generating the drawings, report, materials list and instructions.
+The housing classification, applicable code path and site evidence for roof and foundation checks remain open for the reference design.
 
-Choose from three editable layouts for a single 40-foot container in unincorporated Monterey County without selecting a parcel. Users can add rooms, combine uses in one space and arrange furniture, appliances, fixtures and fittings from a catalog. They can move interior walls, doors and windows within design constraints. Keep outputs consistent as the design changes and check it against a limited set of California and Monterey County requirements, with unverified checks clearly marked.
+### Design and automation
 
-### Users
+- Design the floor plan visually, including rooms, walls, openings, furniture and fixtures. Use a catalog of components and materials.
+- Derive as much as possible from the layout, catalog, design constraints and applicable rules, including system layouts, connections, routes, sizes and quantities. Let the designer adjust proposals and preserve explicit overrides as the design changes.
+- Start without a parcel and later adapt the same design to a real site. Use reasonable, clearly labeled assumptions when information is missing. Show what depends on each assumption and update affected outputs when evidence arrives.
+- Allow changes that violate a regulation during design. Explain the conflict and block final package completion until it is resolved. An override cannot waive a requirement.
+- Keep drafts useful while evidence is missing. Identify affected sheets and calculations, such as the foundation design when soil conditions are assumed. A generic draft can include every sheet while still lacking the evidence needed for site-specific completion.
 
-The founder is the first designer and has no architectural training. The editor should also be usable by other beginners. Architects and engineers will review the generated documents after the MVP.
+### Required outputs
 
-### Expected inputs
+Generate the following together from one saved revision, ready for professional review.
 
-- A chosen layout template and a catalog of materials and components. Site information is optional.
-- Design constraints and applicable local requirements. Users can optionally supply a housing regulation document.
-- The designer’s choices, entered visually or through a text-based design language (DSL).
+- Architectural drawings, including dimensioned floor plans, elevations and sections
+- Site and foundation plans
+- Structural drawings and calculations
+- Mechanical, electrical and plumbing drawings
+- Energy and regulatory compliance documentation
+- Material specifications and a bill of materials
+- Construction details and instructions
+- A validation report covering the home, the site and their compatibility, with conflicts, assumptions, unverified checks and matters requiring professional review clearly identified
 
-### MVP delivery order
+### Essential constraints
 
-Both steps belong to the MVP.
+- Run locally in a desktop browser. Support multiple saved designs that survive a restart and can be copied and edited independently.
+- Keep an interactive, dimensioned 2D floor plan and a full text-based design language (DSL) editor synchronized. Provide a 3D view of the same design. The visual workflow must stand on its own.
+- Export the floor plan and validation report as PDFs and the editable design as a DSL file.
+- Extract proposed rules from regulation documents, trace them to the source text and preview their effect. Only reviewed rules may affect active validation. Make the limits of automated coverage clear.
+- Generated documents remain drafts until professional review and approval. Generation alone does not authorize construction.
 
-**Step 1 — Design and validation**
+## MVP success criteria
 
-- Two synchronized ways to edit the home directly in the app — an interactive, dimensioned 2D floor plan and a full DSL editor.
-- A 3D view of the same design.
-- A way to generate draft constraints from housing regulations, trace them to the original text and preview their effect on a design.
-- A validation report that distinguishes checks on the home, the site and their compatibility. Explain conflicts, uncertainties and items requiring professional review.
-- PDF exports of the floor plan and validation report, plus an editable DSL file.
+All four outcomes are required.
 
-**Step 2 — Materials and construction guidance**
+1. **Independent use.** The founder can design and revise a home, understand the engine’s choices and resolve issues without architectural training or manually specifying routine technical details.
+2. **Reproducibility and consistency.** An independent team can regenerate the same design across every output from the saved revision and its identified resources, without the original drawings, hidden inputs, follow-up questions or manual corrections.
+3. **Professional review.** Qualified professionals can verify the design, calculations and assumptions and approve the package without substantial redesign.
+4. **Construction clarity.** A builder can determine how to construct the home from the package without guessing at missing or contradictory instructions.
 
-Immediately follow with a bill of materials and draft construction instructions that stay in sync with the design.
+The MVP fails if the designer needs architectural knowledge, must routinely supply decisions the engine could derive, or cannot trust the accuracy and consistency of the drawings.
 
-### Constraints
+## Outside the MVP
 
-- Run locally in a desktop browser and support multiple saved designs.
-- Support metric and imperial measurements.
-- Make the limits of automated checks clear. All documents are drafts for professional review.
+Accuracy takes priority over cost optimization. Starting templates and support for both metric and imperial measurements are optional. Supplier pricing, procurement, delivery management, land discovery, site feasibility studies and neighborhood planning are deferred.
 
-### MVP completion criteria
-
-The MVP is complete when both steps work correctly across all three templates and representative variations.
-
-- Users can configure a standardized home without architectural drafting expertise.
-- Saved designs survive a restart. Editing a copy leaves the original unchanged.
-- Reopening the saved housing plan and resolving its references regenerates every MVP output without manual corrections or hidden project inputs.
-- Users can understand and resolve design issues the engine identifies.
-- Users can compare generated constraints with their sources and identify missing context. Draft constraints cannot change the active validation report.
-
-### Outside the MVP
-
-DXF, IFC and GLB exports, 20-foot container layouts, cloud storage, accounts, sharing and AI-assisted editing are deferred. Only unincorporated Monterey County needs local rule coverage. Comprehensive code extraction, a dedicated rule language and support for additional jurisdictions can follow later.
-
-Land discovery, site feasibility, neighborhood planning, supplier pricing, procurement and delivery management belong outside this release. Full code coverage, permit-ready drawings and construction authorization are also out of scope.
+Other container sizes, additional jurisdictions, exhaustive automated code coverage, a dedicated rule language, conversational AI editing, cloud storage, accounts, sharing and DXF, IFC and GLB exports can follow later. Permit submission and municipal approval are separate milestones.
 
 ## After the MVP
 
-- **Professional review** — Ask an architect, civil engineer or construction engineer qualified and authorized to sign off on the relevant work to verify the rules and review the outputs.
-- **Time savings** — Demonstrate more than 50% less revision time than a comparable manual workflow. Aim for 80% without sacrificing accuracy.
-- **Later municipal review** — Seek acceptance of a generated design from a municipal reviewer.
-
-## Questions deferred to the design stage
-
-- Which housing classification should we use for the example?
-- Which code path and site evidence apply to the selected roof and foundation checks?
+Measure revision time against a comparable manual workflow. Target more than 50% savings and aim for 80% without sacrificing accuracy. Seek municipal acceptance of a generated design.
