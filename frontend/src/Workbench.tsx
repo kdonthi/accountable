@@ -1,3 +1,12 @@
+import { ObjectHeading } from './ObjectHeading'
+import { useDraftPreview } from './useDraftPreview'
+import { objectName, checkText, roomOf } from './names'
+import { Advanced } from './Advanced'
+import { SystemsWorkspace } from './Systems'
+import { ProposalReview, type Proposal } from './Proposal'
+import { hints, endpoints } from './network'
+import { automatic, routeLength } from './diagram'
+import { MarkProperties } from './DiagramLayer'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -12,7 +21,6 @@ import {
   MapPin,
   Plus,
   Redo,
-  Save,
   Undo,
   Upload,
   X,
@@ -21,10 +29,27 @@ import '@fontsource-variable/instrument-sans'
 import '@fontsource-variable/jetbrains-mono'
 import './workbench.css'
 import { api, format, type Design, type Entry } from './house'
-import { Plan } from './Plan'
+import { Canvas } from './Canvas'
+import { Classes } from './Classes'
+import { place } from './placement'
+import { RoomPicker } from './RoomTools'
+import { deleteRoom, initialBox, type RoomAction } from './rooms'
+import { Add } from './Add'
+import { Properties } from './Properties'
+import { find, items, title, patchGeometry, move, takeoff, sizes } from './edit'
+import { List, TriangleAlert, Pencil } from 'lucide-react'
+import './editor.css'
 import { History } from './History'
 
-function Dialog({ title, close, children }: { title: string; close: () => void; children: ReactNode }) {
+function Dialog({
+  title,
+  close,
+  children,
+}: {
+  title: string
+  close: () => void
+  children: ReactNode
+}) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     ref.current?.showModal()
@@ -52,6 +77,11 @@ function download(name: string, text: string) {
 }
 
 function Workbench() {
+  const [proposal, propose] = useState<Proposal>({ summary: 'Bathroom layout' })
+  function review(source?: string, summary = 'Bathroom layout') {
+    propose({ source, summary })
+    show('Review proposal')
+  }
   const [design, setDesign] = useState<Design>()
   const [library, setLibrary] = useState<Entry[]>([])
   const [dialog, setDialog] = useState('')
@@ -64,7 +94,23 @@ function Workbench() {
   const [name, setName] = useState('')
   const [summary, setSummary] = useState('')
   const text = useRef<HTMLTextAreaElement>(null)
+  const [serviceStart, requestService] = useState<string>()
+  const [view, setView] = useState('Plan')
+  const [projection, preview] = useState<Design['model']>()
+  const [editing, setEditing] = useState(false)
+  const [start, setStart] = useState('')
+  const [wallTool, setWallTool] = useState(false)
+  const [roomAction, roomTool] = useState<RoomAction>()
+  function startRoom(action: RoomAction) {
+    setDialog('')
+    setView('Plan')
+    roomTool(action)
+  }
+  const [collapsed, collapse] = useState(false)
   const pending = !!design && draft !== design.working
+  const [original, showOriginal] = useState(false)
+  const draftPreview = useDraftPreview(design, draft, pending && tab === 'DSL' && !stale)
+  const drawing = (!original && draftPreview?.model) || projection
   async function run(action: () => Promise<void>) {
     if (busy) return
     setBusy(true)
@@ -78,7 +124,12 @@ function Workbench() {
     }
   }
   function receive(d: Design, reopen = false) {
+    roomTool(undefined)
+    setWallTool(false)
+    preview(undefined)
     setDesign(d)
+    showOriginal(false)
+    setEditing(false)
     setDialog('')
     setName('')
     setSummary('')
@@ -88,7 +139,10 @@ function Workbench() {
     setStale(!!saved && saved.base !== d.base && saved.text !== d.working)
     setDraft(saved?.text ?? d.working)
     if (reopen) {
+      requestService(undefined)
       select('W1')
+      setView('Plan')
+      collapse(false)
       setTab(saved !== null ? 'DSL' : 'Properties')
     }
   }
@@ -98,18 +152,51 @@ function Workbench() {
   useEffect(() => {
     run(async () => {
       const entries = await api<Entry[]>()
-      const last = entries.find((h) => h.id === localStorage.getItem('lastHouse')) ?? entries[0]
+      const last =
+        entries.find((h) => h.id === localStorage.getItem('lastHouse')) ??
+        entries.find((h) => h.name === 'Drift / 01') ??
+        entries[0]
       if (last) await open(last.id)
       else setDialog('Library')
     })
   }, [])
   function show(value: string) {
+    setWallTool(false)
     setError('')
+    roomTool(undefined)
     setDialog(value)
+  }
+  function add(kind: string, room = '') {
+    if (!design || !item || locked) return
+    const placed = place(design, kind, item, room)
+    if (!placed) {
+      const suggestion =
+        kind === 'Wall'
+          ? 'Draw a shorter wall with the Wall tool.'
+          : room
+            ? 'Choose House or another room, or move an item first.'
+            : 'Move an item or choose a smaller size.'
+      setError('No clear space found for ' + kind + '. ' + suggestion)
+      return
+    }
+    if (view === 'Systems') setView('Plan')
+    apply(placed.source, placed.id)
+  }
+  function canvasAction(action: string) {
+    if (action === 'Draw wall') {
+      setView('Plan')
+      setDialog('')
+      setWallTool(true)
+      return
+    }
+    if (action === 'Window' || action === 'Door')
+      add(action, item?.kind === 'room' ? item.id : String(item?.fields.room ?? ''))
+    else show(action)
   }
   function edit(value: string) {
     if (!design) return
     setError('')
+    showOriginal(false)
     setDraft(value)
     if (value === design.working) {
       sessionStorage.removeItem('draft:' + design.id)
@@ -120,15 +207,53 @@ function Workbench() {
         JSON.stringify({ base: stale ? null : design.base, text: value }),
       )
   }
-  function mutate(action: string, extra: object = {}) {
+  function mutate(action: string, extra: object = {}, id?: string) {
     if (!design) return
     run(async () => {
       const updated = await api<Design>('/' + design.id, { action, base: design.base, ...extra })
       sessionStorage.removeItem('draft:' + design.id)
       receive(updated, action === 'copy')
+      if (id) pick(id, true)
     })
   }
-  function pick(id: string) {
+  function apply(source: string, id?: string) {
+    if (pending || busy || (editing && (id || tab !== 'Properties'))) return
+    mutate('apply', { source }, id)
+  }
+  function classes(id = '') {
+    setStart(id)
+    show('Fixture classes')
+  }
+  function switchTo(v: string) {
+    if (editing) {
+      setError('Apply or discard pending edits first.')
+      return
+    }
+    if (v === 'Systems') {
+      requestService(undefined)
+      collapse(false)
+      setTab('Properties')
+    }
+    roomTool(undefined)
+    if (v === 'Compare') {
+      if (!locked) show('History')
+      else setError('Finish your pending changes before comparing.')
+    } else {
+      setView(v)
+      const link = design?.model.systems.links.find((l) => l.id === selected.split('#')[0])
+      if (v !== 'Systems' && link) pick(link.source)
+    }
+  }
+  function pick(id: string, force = false) {
+    if (editing && !force && id !== selected) {
+      setError('Apply or discard Properties changes before selecting another item.')
+      setTab('Properties')
+      return
+    }
+    setError('')
+    collapse(false)
+    setDialog('')
+    roomTool(undefined)
     select(id)
     setTab('Properties')
   }
@@ -146,9 +271,67 @@ function Workbench() {
     })
   }
   const model = design?.model
-  const item = model?.objects.find((o) => o.id === selected) ?? model?.objects[0]
-  const locked = pending || busy
-  const alert = error && <p role="alert">{error}</p>
+  const derived =
+    model && selected.startsWith('@') ? automatic(model).find((o) => o.id === selected) : undefined
+  const item = derived ?? model?.objects.find((o) => o.id === selected) ?? model?.objects[0]
+  const locked = pending || busy || editing || !!roomAction
+  useEffect(() => {
+    function keys(e: KeyboardEvent) {
+      if (
+        dialog ||
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement
+      )
+        return
+      if (view === 'Systems') return
+      if (e.key === 'Escape') {
+        setWallTool(false)
+        roomTool(undefined)
+        setError('')
+      }
+      if (!design || !item || locked || (e.target instanceof HTMLButtonElement && e.key === ' '))
+        return
+      if (
+        item.kind === 'room' &&
+        !wallTool &&
+        tab === 'Properties' &&
+        !collapsed &&
+        !e.repeat &&
+        ['Backspace', 'Delete'].includes(e.key)
+      ) {
+        e.preventDefault()
+        apply(deleteRoom(design, item), model!.objects[0].id)
+        return
+      }
+      const step = e.shiftKey ? 100 : 10
+      const delta: Record<string, number[]> = {
+        ArrowUp: [0, step],
+        ArrowDown: [0, -step],
+        ArrowLeft: [-step, 0],
+        ArrowRight: [step, 0],
+      }
+      if (Object.hasOwn(delta, e.key)) {
+        const [x, y] = delta[e.key],
+          change = move(design.model, item, x, y)
+        if (item.line && Object.keys(change).length) {
+          e.preventDefault()
+          apply(patchGeometry(design, item, change))
+        }
+      }
+    }
+    window.addEventListener('keydown', keys)
+    return () => window.removeEventListener('keydown', keys)
+  })
+  const panel = (t: string) => {
+    setTab(t)
+    collapse(false)
+  }
+  const paths = model?.objects.filter((t) => t.kind === 'mark' && t.fields.route) ?? []
+  const checks = (model?.gaps.length ?? 0) + 2
+  const alert = error && (
+    <p role="alert">{model && tab !== 'DSL' ? checkText(model, error) : error}</p>
+  )
   return (
     <main>
       <header>
@@ -157,12 +340,17 @@ function Workbench() {
           Houseform
         </strong>
         <i />
-        <button onClick={libraryOpen}>
+        <button
+          aria-label="Library"
+          title="Library"
+          disabled={editing || busy}
+          onClick={libraryOpen}
+        >
           <LayoutGrid />
-          Library
         </button>
-        <b>{design?.name}</b>
+        <b title={design?.name}>{design?.name}</b>
         <small>
+          <Pencil />
           {busy
             ? 'Working…'
             : pending
@@ -171,35 +359,65 @@ function Workbench() {
                 ? 'Unsaved edits'
                 : 'Saved locally'}
         </small>
-        <span className="space" />
-        <button onClick={() => setTab('DSL')}>
-          <CodeXml />
-          DSL
+        <div id="viewTabs" />
+        <button
+          aria-label="Browse"
+          title="Browse"
+          disabled={editing}
+          onClick={() => show('Browse')}
+        >
+          <List />
         </button>
-        <button disabled={!design || locked} onClick={() => show('History')}>
+        <button aria-label="Classes" title="Classes" disabled={locked} onClick={() => classes()}>
+          <Box />
+        </button>
+        <button aria-label="DSL" title="DSL" onClick={() => panel('DSL')}>
+          <CodeXml />
+        </button>
+        <button className="checks" onClick={() => panel('Review')}>
+          <TriangleAlert />
+          {checks} checks
+        </button>
+        <button
+          title="History"
+          aria-label="History"
+          disabled={!design || locked}
+          onClick={() => show('History')}
+        >
           <Clock />
-          History
         </button>
         <div className="group">
-          <button disabled={!design?.undo || locked} onClick={() => mutate('undo')}>
+          <button
+            aria-label="Undo"
+            title="Undo"
+            disabled={!design?.undo || locked}
+            onClick={() => mutate('undo')}
+          >
             <Undo />
-            Undo
           </button>
-          <button disabled={!design?.redo || locked} onClick={() => mutate('redo')}>
+          <button
+            aria-label="Redo"
+            title="Redo"
+            disabled={!design?.redo || locked}
+            onClick={() => mutate('redo')}
+          >
             <Redo />
-            Redo
           </button>
         </div>
-        <button className="light" disabled={!design || locked} onClick={() => show('Export')}>
+        <button
+          aria-label="Export"
+          title="Export"
+          className="light"
+          disabled={!design || locked}
+          onClick={() => show('Export')}
+        >
           <Download />
-          Export
         </button>
         <button
           className="primary"
           disabled={!design?.dirty || locked}
           onClick={() => show('Save revision')}
         >
-          <Save />
           Save
         </button>
       </header>
@@ -207,79 +425,150 @@ function Workbench() {
       {design && model && item && (
         <>
           <div className="workspace">
-            <section className="paper">
-              <div className="row">
-                <b className="tag">Floor plan</b>
-                <button className="light" disabled={locked} onClick={() => show('History')}>
-                  <Copy />
-                  Compare
-                </button>
-                <span className="space" />
-                <small>
-                  Revision {design.head}
-                  {design.dirty ? ' + working edits' : ''}
-                </small>
-              </div>
-              <Plan model={model} active={item.id} pick={pick} />
-              <div className="row rooms">
-                {model.objects
-                  .filter((o) => o.kind === 'room')
-                  .map((o) => (
-                    <button key={o.id} onClick={() => pick(o.id)}>
-                      {String(o.fields.label ?? o.id)}
+            {view === 'Systems' ? (
+              <SystemsWorkspace
+                key={design.id}
+                start={serviceStart}
+                design={drawing ? { ...design, model: drawing } : design}
+                selected={selected}
+                pick={pick}
+                apply={(source, id) => {
+                  if (!pending && !busy) mutate('apply', { source }, id)
+                }}
+                review={review}
+                switchTo={switchTo}
+                panel={panel}
+                tab={tab}
+                disabled={pending || busy}
+                dirty={setEditing}
+              />
+            ) : (
+              <Canvas
+                key={design.id}
+                design={drawing ? { ...design, model: drawing } : design}
+                o={drawing?.objects.find((t) => t.id === item.id) ?? item}
+                selected={item.id}
+                view={view}
+                switchTo={switchTo}
+                pick={pick}
+                apply={apply}
+                wallTool={wallTool}
+                setWallTool={setWallTool}
+                roomAction={roomAction}
+                roomTool={roomTool}
+                busy={busy}
+                show={canvasAction}
+                locked={locked}
+              />
+            )}
+            {view !== 'Systems' && collapsed && (
+              <button onClick={() => collapse(false)}>Properties</button>
+            )}
+            {(view !== 'Systems' || tab !== 'Properties') && (
+              <aside hidden={collapsed} className={tab === 'DSL' ? 'coding' : ''}>
+                <nav>
+                  {['Properties', 'DSL', 'Review'].map((t) => (
+                    <button key={t} aria-pressed={tab === t} onClick={() => panel(t)}>
+                      {t === 'DSL' && <CodeXml />}
+                      {t}
                     </button>
                   ))}
-                <span className="space" />
-                <button onClick={() => setTab('DSL')}>
-                  <CodeXml />
-                  Edit design text
-                </button>
-              </div>
-            </section>
-            <aside className={tab === 'DSL' ? 'coding' : ''}>
-              <nav>
-                {['Properties', 'DSL', 'Review'].map((t) => (
-                  <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
-                    {t === 'DSL' && <CodeXml />}
-                    {t}
+                </nav>
+                {editing && tab !== 'Properties' && (
+                  <button className="notice" onClick={() => panel('Properties')}>
+                    Pending edits · Return to Properties
                   </button>
-                ))}
-              </nav>
-              {pending && tab !== 'DSL' && (
-                <button className="notice" onClick={() => setTab('DSL')}>
-                  Text draft pending · Return to DSL
-                </button>
-              )}
-              {tab === 'Properties' && (
-                <>
-                  <h2>{String(item.fields.part ?? item.kind)}</h2>
+                )}
+                {pending && tab !== 'DSL' && (
+                  <button className="notice" onClick={() => setTab('DSL')}>
+                    Text draft pending · Return to DSL
+                  </button>
+                )}
+                <section hidden={tab !== 'Properties'} className="inspector">
+                  <div className="row">
+                    {derived ? (
+                      <h2>{title(item)}</h2>
+                    ) : (
+                      <ObjectHeading
+                        key={item.id + ':' + design.base}
+                        design={design}
+                        item={item}
+                        apply={apply}
+                        disabled={locked}
+                      />
+                    )}
+                    <button aria-label="Collapse Properties" onClick={() => collapse(true)}>
+                      <X />
+                    </button>
+                  </div>
                   <select
                     aria-label="Selected object"
                     value={item.id}
                     onChange={(e) => pick(e.target.value)}
                   >
-                    {model.objects.map((o) => (
-                      <option value={o.id} key={o.id}>
-                        {o.id} · {o.kind}
+                    {derived && <option value={derived.id}>{title(derived)}</option>}
+                    {model.objects.map((t) => (
+                      <option key={t.id} value={t.id}>
+                        {objectName(model, t.id)}
                       </option>
                     ))}
                   </select>
-                  <h3>Saved properties</h3>
-                  {Object.entries(item.fields).map(([key, val]) => (
-                    <div key={key} className="property">
-                      <small>{key}</small>
-                      <code>{format(val)}</code>
-                    </div>
-                  ))}
-                  {Object.entries(item.materials ?? {}).map(([role, id]) => (
-                    <div className="property" key={role}>
-                      <small>{role}</small>
-                      {model.materials[id]}
-                    </div>
-                  ))}
+                  {model.systems.links
+                    .filter((l) => l.source === item.id || l.target === item.id)
+                    .map((l) => (
+                      <button
+                        key={l.id}
+                        className="light"
+                        disabled={locked}
+                        onClick={() => {
+                          requestService(l.service)
+                          setView('Systems')
+                          pick(l.id)
+                        }}
+                      >
+                        {objectName(model, l.id)}
+                      </button>
+                    ))}
+                  {item.kind === 'room' && String(item.fields.use).startsWith('bath') && (
+                    <button className="light" disabled={locked} onClick={() => review()}>
+                      Propose bathroom
+                    </button>
+                  )}
+                  <fieldset disabled={pending || busy || !!roomAction}>
+                    {item.kind === 'mark' ? (
+                      <MarkProperties
+                        key={design.id + ':' + design.base + ':' + item.id}
+                        design={design}
+                        o={item}
+                        apply={apply}
+                        lock={setEditing}
+                        preview={preview}
+                      />
+                    ) : (
+                      <Properties
+                        key={design.id + ':' + design.base + ':' + item.id}
+                        design={design}
+                        o={item}
+                        pick={pick}
+                        apply={apply}
+                        editClass={() => classes(String(item.fields.part))}
+                        disabled={locked}
+                        enclose={(boundaryOnly = false) =>
+                          startRoom({
+                            room: item.id,
+                            box: initialBox(model, item),
+                            boundaryOnly,
+                          })
+                        }
+                        add={add}
+                        lock={setEditing}
+                      />
+                    )}
+                  </fieldset>
+                  {!derived && <Advanced id={item.id} />}
                   <button
                     className="primary"
-                    disabled={pending}
+                    disabled={pending || !item.line}
                     onClick={() => {
                       setTab('DSL')
                       requestAnimationFrame(() => {
@@ -300,71 +589,130 @@ function Workbench() {
                   <small>
                     {model.header.datum ?? 'SW finished floor'} · {model.header.units ?? 'mm'}
                   </small>
-                </>
-              )}
-              {tab === 'DSL' && (
-                <>
-                  <div className="row">
-                    <h2>Design text</h2>
-                    <small>{pending ? 'Draft · Plan unchanged' : 'In sync'}</small>
-                  </div>
-                  {stale && (
-                    <div className="notice">
-                      This draft started on an older revision. Review the newer plan before applying.
+                </section>
+                {tab === 'DSL' && (
+                  <>
+                    <div className="row">
+                      <h2>Design text</h2>
+                      <small>
+                        {pending
+                          ? stale || draftPreview?.error
+                            ? 'Current design'
+                            : draftPreview?.model
+                              ? original
+                                ? 'Current design'
+                                : 'Preview · Not applied'
+                              : 'Checking draft…'
+                          : 'In sync'}
+                      </small>
+                    </div>
+                    {stale && (
+                      <div className="notice">
+                        This draft started on an older revision. Review the newer plan before
+                        applying.
+                        <button
+                          onClick={() => {
+                            setStale(false)
+                            sessionStorage.setItem(
+                              'draft:' + design.id,
+                              JSON.stringify({ base: design.base, text: draft }),
+                            )
+                          }}
+                        >
+                          Use draft over current plan
+                        </button>
+                      </div>
+                    )}
+                    <textarea
+                      ref={text}
+                      aria-label="Design text"
+                      spellCheck={false}
+                      value={draft}
+                      disabled={busy || editing || !!roomAction}
+                      onChange={(e) => edit(e.target.value)}
+                    />
+                    {draftPreview?.error && (
+                      <div className="notice" role="alert">
+                        {draftPreview.error}
+                      </div>
+                    )}
+                    {draftPreview?.model && (
+                      <section className="draftChanges">
+                        <div className="row">
+                          <b>Proposed changes</b>
+                          <button
+                            type="button"
+                            className="light"
+                            onClick={() => showOriginal(!original)}
+                          >
+                            {original ? 'Show preview' : 'Show current design'}
+                          </button>
+                        </div>
+                        <ul>
+                          {draftPreview.summary?.map((line, i) => (
+                            <li key={i}>{line}</li>
+                          ))}
+                        </ul>
+                      </section>
+                    )}
+                    <div className="row">
+                      <button disabled={!pending || busy} onClick={() => edit(design.working)}>
+                        Discard
+                      </button>
                       <button
-                        onClick={() => {
-                          setStale(false)
-                          sessionStorage.setItem(
-                            'draft:' + design.id,
-                            JSON.stringify({ base: design.base, text: draft }),
-                          )
-                        }}
+                        className="primary"
+                        disabled={!draftPreview?.model || busy || stale || editing}
+                        onClick={() => mutate('apply', { source: draft })}
                       >
-                        Use draft over current plan
+                        <Check />
+                        Apply draft
                       </button>
                     </div>
-                  )}
-                  <textarea
-                    ref={text}
-                    aria-label="Design text"
-                    spellCheck={false}
-                    value={draft}
-                    disabled={busy}
-                    onChange={(e) => edit(e.target.value)}
-                  />
-                  <div className="row">
-                    <button disabled={!pending || busy} onClick={() => edit(design.working)}>
-                      Discard
+                  </>
+                )}
+                {tab === 'Review' && (
+                  <>
+                    {paths.length > 0 && (
+                      <>
+                        <h2>Life safety · Draft</h2>
+                        <small>
+                          Sketch distances to the exit. Recheck paths after layout edits.
+                        </small>
+                        {paths.map((t) => (
+                          <button key={t.id} className="pathKey" onClick={() => pick(t.id)}>
+                            <span className={String(t.fields.route)} />
+                            {t.fields.route === 'evacuation' ? 'Outdoor route' : title(t)}{' '}
+                            <b>{routeLength(model, t)}</b>
+                          </button>
+                        ))}
+                        <h3>Nominal openings</h3>
+                        {items(model, 'door').map((t) => (
+                          <button key={t.id} className="light" onClick={() => pick(t.id)}>
+                            {objectName(model, t.id)} · {Number(t.fields.width) / 1000} mm
+                          </button>
+                        ))}
+                      </>
+                    )}
+                    <button disabled={locked} className="primary" onClick={() => review()}>
+                      Propose bathroom
                     </button>
-                    <button
-                      className="primary"
-                      disabled={!pending || busy || stale}
-                      onClick={() => mutate('apply', { source: draft })}
-                    >
-                      <Check />
-                      Apply draft
-                    </button>
-                  </div>
-                </>
-              )}
-              {tab === 'Review' && (
-                <>
-                  <h2>Design basis</h2>
-                  <p className="notice">{model.assumption}</p>
-                  {model.gaps.map((g) => (
-                    <p className="notice" key={g}>
-                      {g}
-                    </p>
-                  ))}
-                  {model.objects
-                    .filter((o) => o.kind === 'assumption')
-                    .map((o) => (
-                      <p key={o.id}>{String(o.fields.text)}</p>
+                    <h2>Design basis</h2>
+                    <p className="notice">{model.assumption}</p>
+                    {model.gaps.map((g) => (
+                      <p className="notice" key={g}>
+                        {checkText(model, g)}
+                      </p>
                     ))}
-                  <p>Draft only. Site, structural design and regulatory checks require review.</p>
-                </>
-              )}
-            </aside>
+                    {model.objects
+                      .filter((o) => o.kind === 'assumption')
+                      .map((o) => (
+                        <p key={o.id}>{String(o.fields.text)}</p>
+                      ))}
+                    <p>Draft only. Site, structural design and regulatory checks require review.</p>
+                  </>
+                )}
+              </aside>
+            )}
           </div>
           <footer>
             <MapPin /> Monterey County, CA <i />
@@ -372,6 +720,7 @@ function Workbench() {
             <i />
             Draft · Assumed dimensions
             <span className="space" />
+            <small>Revision {design.head}</small>
             <Box /> Local workspace
           </footer>
         </>
@@ -379,6 +728,117 @@ function Workbench() {
       {dialog && (
         <Dialog title={dialog} close={() => show('')}>
           {alert}
+          {dialog === 'Fixture classes' && design && (
+            <Classes
+              design={design}
+              start={start}
+              cancel={() => show('')}
+              apply={(source) => mutate('catalog', { source })}
+            />
+          )}
+          {dialog === 'Review proposal' && design && (
+            <ProposalReview
+              design={design}
+              proposal={proposal}
+              busy={busy}
+              approve={(source, summary) => mutate('approve', { source, summary })}
+            />
+          )}
+          {dialog === 'Room' && <RoomPicker choose={startRoom} />}
+          {['Add item', 'Wall', 'Roof'].includes(dialog) && design && item && (
+            <Add
+              add={add}
+              design={design}
+              o={item}
+              mode={dialog}
+              show={canvasAction}
+              apply={apply}
+              pick={pick}
+            />
+          )}
+          {dialog === 'Browse' && model && (
+            <>
+              <h3>Rooms</h3>
+              {items(model, 'room').map((r) => (
+                <details key={r.id}>
+                  <summary>{objectName(model, r.id)}</summary>
+                  {[r, ...model.objects.filter((t) => roomOf(model, t) === r.id)].map((t) => (
+                    <button key={t.id} onClick={() => pick(t.id)}>
+                      {objectName(model, t.id)}
+                    </button>
+                  ))}
+                </details>
+              ))}
+              <h3>Systems</h3>
+              {model.systems.names.map((n) => (
+                <details key={n}>
+                  <summary>{n === 'Plumbing' ? 'Plumbing · Water supply' : n}</summary>
+                  {[
+                    ...new Set(
+                      Object.keys(model.systems.rules)
+                        .filter((s) => model.systems.rules[s].system === n)
+                        .flatMap((s) => endpoints(model, s)),
+                    ),
+                  ].map((o) => (
+                    <button
+                      key={o.id}
+                      onClick={() => {
+                        requestService(
+                          Object.keys(model.systems.rules).find(
+                            (s) =>
+                              model.systems.rules[s].system === n &&
+                              endpoints(model, s).includes(o),
+                          ),
+                        )
+                        setView('Systems')
+                        pick(o.id)
+                      }}
+                    >
+                      {objectName(model, o.id)}
+                    </button>
+                  ))}
+                </details>
+              ))}
+              <details>
+                <summary>Item schedule</summary>
+                {model.objects
+                  .filter((t) => !['mark', 'view', 'axis'].includes(t.kind))
+                  .map((t) => (
+                    <button key={t.id} onClick={() => pick(t.id)}>
+                      {objectName(model, t.id)}
+                      {t.kind === 'member' && <small>{sizes(t)}</small>}
+                      {t.materials && (
+                        <small>
+                          {sizes(t)} ·{' '}
+                          {Object.values(t.materials)
+                            .map((id) => model.materials[id])
+                            .join(', ')}
+                        </small>
+                      )}
+                      {['window', 'door'].includes(t.kind) && (
+                        <small>
+                          {format(t.fields.width)} × {format(t.fields.height)} ·{' '}
+                          {String(t.fields.wall)} + {format(t.fields.offset)}
+                        </small>
+                      )}
+                    </button>
+                  ))}
+              </details>
+              <details>
+                <summary>Material takeoff</summary>
+                {Object.entries(model.systems.lengths).map(([s, n]) => (
+                  <p key={s}>
+                    {s} · {Math.round(n)} mm routed
+                  </p>
+                ))}
+                {takeoff(model).map(([k, n]) => (
+                  <p key={k}>
+                    {n} × {k}
+                  </p>
+                ))}
+              </details>
+            </>
+          )}
           {dialog === 'Library' && (
             <>
               <form
@@ -399,6 +859,80 @@ function Workbench() {
                   New design
                 </button>
               </form>
+              <details>
+                <summary>Construction examples</summary>
+                <p>Each example opens as an editable copy. Dimensions are illustrative.</p>
+                {model?.systems.available.map((name, i) => (
+                  <button
+                    key={name}
+                    className="library"
+                    disabled={busy}
+                    onClick={() =>
+                      run(async () => {
+                        const sample = await api<Design>('', {
+                          name: name + ' study',
+                          example: name,
+                        })
+                        receive(sample, true)
+                        select(i === 0 ? 'Sink1' : sample.model.systems.links[0].source)
+                        setView('Systems')
+                      })
+                    }
+                  >
+                    {name} study<small>{hints[i]}</small>
+                  </button>
+                ))}
+                {[
+                  ['egress', 'Egress & evacuation plan', 'Trace exit paths in Review', ''],
+                  [
+                    'bearings',
+                    'Posts and beam',
+                    'Layers → Dimensions shows the beam span',
+                    'Header',
+                  ],
+                  [
+                    'overhead',
+                    'Overhead and openings',
+                    'Raise the cut to 2100 mm to reveal the soffit',
+                    'Plan',
+                  ],
+                  [
+                    'references',
+                    'Sections and elevations',
+                    'Follow A–A′ east and E1 north',
+                    'LivingCut',
+                  ],
+                  [
+                    'alignment',
+                    'Grid alignment check',
+                    'Snap the right post to 2 / B, then hide the grid',
+                    'MovePost',
+                  ],
+                ].map(([example, name, hint, focus], step) => (
+                  <button
+                    key={example}
+                    className="library"
+                    disabled={busy}
+                    onClick={() =>
+                      run(async () => {
+                        receive(
+                          await api<Design>('', {
+                            name: example === 'egress' ? 'Egress study' : name,
+                            example,
+                          }),
+                          true,
+                        )
+                        if (focus) select(focus)
+                        else setTab('Review')
+                      })
+                    }
+                  >
+                    {step > 0 && step + ' · '}
+                    {name}
+                    <small>{hint}</small>
+                  </button>
+                ))}
+              </details>
               <h3>Local designs</h3>
               {library.map((h) => (
                 <button
@@ -408,13 +942,15 @@ function Workbench() {
                   onClick={() => run(() => open(h.id))}
                 >
                   {h.name}
-                  <small>
-                    Rev {h.head} · {h.id.slice(0, 6)}
-                  </small>
+                  <small>Rev {h.head}</small>
                 </button>
               ))}
               <div className="row">
-                <button className="light" disabled={!design || locked} onClick={() => mutate('copy')}>
+                <button
+                  className="light"
+                  disabled={!design || locked}
+                  onClick={() => mutate('copy')}
+                >
                   <Copy />
                   Copy current design
                 </button>
@@ -461,25 +997,37 @@ function Workbench() {
           {dialog === 'Export' && design && (
             <>
               <p>
-                Export revision {design.head}. Import the bundle through Library to reopen it with the
-                same resources.
+                Export revision {design.head}. Import the bundle through Library to reopen it with
+                the same resources.
               </p>
               {design.dirty && (
                 <p className="notice">Working edits are excluded. Save first to include them.</p>
               )}
               <div className="row">
-                {['Bundle', 'DSL'].map((label) => (
+                {['Bundle', 'DSL', 'Catalog'].map((label) => (
                   <button
                     className="light"
                     key={label}
                     onClick={() =>
                       run(async () => {
-                        const bundle = await api<{ source: string }>(
-                          '/' + design.id + '/revisions/' + design.head + '/export',
-                        )
+                        const bundle = await api<{
+                          source: string
+                          resources: Record<string, string>
+                        }>('/' + design.id + '/revisions/' + design.head + '/export')
                         download(
-                          design.name + (label === 'DSL' ? '.home' : '.house.json'),
-                          label === 'DSL' ? bundle.source : JSON.stringify(bundle, null, 2),
+                          design.name +
+                            (label === 'DSL'
+                              ? '.home'
+                              : label === 'Catalog'
+                                ? '.catalog'
+                                : '.house.json'),
+                          label === 'DSL'
+                            ? bundle.source
+                            : label === 'Catalog'
+                              ? Object.values(bundle.resources).find((s) =>
+                                  s.trimStart().startsWith('catalog '),
+                                )!
+                              : JSON.stringify(bundle, null, 2),
                         )
                       })
                     }

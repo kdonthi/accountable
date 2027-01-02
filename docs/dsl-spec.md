@@ -90,9 +90,9 @@ header      = "home", fields ;
 shell       = "shell", space, id, fields ;
 object      = kind, space, id, fields ;
 kind        = "wall" | "room" | "window" | "door" | "fixture" | "fitting"
-            | "roof" | "supports" | "site" | "view" | "assumption" ;
+            | "deck" | "node" | "roof" | "supports" | "site" | "view" | "assumption" ;
 fields      = space, field, { space, field } ;
-field       = [ "material." ], id, "=", value ;
+field       = [ "material." | "cold." | "link." ], id, "=", value ;
 value       = id | string | integer | versionRef | length | point ;
 point       = "(", length, ",", length, ")" ;
 versionRef  = id, "@", integer ;
@@ -103,25 +103,61 @@ The grammar describes logical lines after removing comments and blanks. Space me
 
 ### Object fields
 
+Physical objects accept an optional quoted display name, for example `fixture Sink1 name="Prep sink" part=Sink room=Kitchen at=(7330mm,1590mm) size=(850mm,610mm)`. This applies to shell, member, wall, door, window, fixture, fitting, roof, deck and node declarations. Use 1–60 printable characters with at least one non-space character. Omit `name` to generate a location-based name. References still use `Sink1`. Room and annotation labels keep their existing syntax.
+
 Brackets indicate optional fields. A part or assembly is a key in the pinned catalog. A version reference identifies an immutable record.
 
 | Declaration | Fields | Interpretation |
 | --- | --- | --- |
 | home | version, template, catalog, [units], [datum], [level] | Schema, pinned resources, display unit, quoted origin description and level ID |
-| shell | part, lining | One fixed 40-foot shell with its finished interior build-up |
-| wall | from, to, part, [level] | Directed partition centerline between two points. Catalog defines thickness and finish. |
-| room | use, at, [label], [parentRoom], [level] | Use ID, interior point and optional display string. The point identifies the enclosed region. |
+| shell | part, lining, [systems] | One fixed 40-foot shell with its finished interior build-up and active system definitions |
+| wall | from, to, part, [level], [bearing] | Directed centerline. Optional `bearing=proposed` flags an unverified structural decision. |
+| mark | view, style, at, [label], [route], [from, to], [start, startEdge, startRatio], [end, endEdge, endRatio] | Authored annotation on a plan View. Never counted as an Item. |
+| room | use, at, [label], [from, to], [level] | Use ID, interior point and optional display string. The point identifies the enclosed region. |
 | window | wall, offset, width, height, sill, [part], [room] | Host ID and four lengths. Product evidence comes from the catalog. |
 | door | wall, offset, width, height, hinge, swing, [part], [room] | Hinge at start or end of the cutout. Swing to the left or right of the directed wall. Sill is zero. |
-| fixture | part, at, size, [wall], [room], [level], [material.ROLE] | Lower-left footprint point, width and depth pair, optional host ID. Furniture, appliances and fixtures share this representation. |
+| fixture | part, at, size, [height], [wall], [room], [level], [material.ROLE], [cold.ID], [link.ID] | Lower-left footprint point, width and depth pair, optional host ID. Furniture, appliances and fixtures share this representation. |
 | fitting | part, host, [room] | Each added part references a compatible parent ID, which may itself be a fitting. Reject missing hosts, cycles and duplicate parts in the same catalog position. A parent can host distinct additions. |
-| roof | assembly, [evidence] | One roof assembly key and optional evidence version reference |
+| roof | assembly, [evidence], [rise] | Single assembly, optional evidence pin and rise from the south to north edge. Zero is flat. |
+| deck | wall, offset, width, depth | Exterior side, offset along it, attached span and outward projection. Excluded from interior area. |
+| node | part, at, [room], [spec], [circuits], [fuel], [cold.ID], [link.ID] | Service component. Position is a drawing coordinate in an unscaled schematic. Panel circuits are numbered from 1. |
 | supports | schedule | Optional module support and anchor schedule version reference |
 | site | record | Optional placement and site record version reference |
-| view | kind, [room], [item], [system], [level], [scale] | Named view with optional scope and scale IDs |
+| member | part, at, size, elevation, height, [shape], [room], [seat], [host], [seatEnd], [endHost] | Physical Item. Column (Square or Round), Beam, Support, Skylight, Soffit or Void. Bearing points are offsets from the southwest footprint corner. A beam can reference a second host. Base elevations use finished floor as datum. |
+| view | kind, [room], [item], [system], [level], [scale], [cutHeight], [plan, direction, offset, label] | Plan cut height defaults to 1,200 mm. Sections and elevations require a source plan, cardinal viewing direction, position and identifier. The view ID is the target of the derived marker. |
+| axis | plan, direction, offset, label | Vertical axes and east/west views measure from the west edge. Horizontal axes and north/south views measure from the south edge. |
 | assumption | text, [item] | Quoted assumption with an optional item reference |
 
-Phase 1 supports one level. The header unit controls display preference. Every length still carries its own unit. Use `parentRoom` for nesting and `room` for membership. A tap can belong to Kitchen while its physical host is Sink1. Changing one relationship does not rewrite the other.
+Use `style=Label` for floating text, `Zone` for a rectangle, `Flow` for a directed path, `Callout` for a leader or `Dimension` for a measured span. Quote the label for all except dimensions. The point `at` locates the text and sets the flow bend. Zones, flows and dimensions require separate `from` and `to` points.
+
+The [container example](../backend/resources/Egress.home) uses two kinds of Flow marks. A dashed `route=egress` ends on an exterior door span. Its displayed distance sums the two segments through `at` using the resolved door point. A solid `route=evacuation` starts on an exterior door span and ends at a proposed outdoor meeting location. A missing door suppresses the route and flags the reference. Moving a bend edits the sketch. No automatic pathfinding, site verification or code check is implied.
+
+A callout requires a `from` point and a start anchor. Dimension endpoints may be free or anchored. Each anchor stores the object ID, an edge and a ratio from 0 to 1. Use `span` along a directed wall or opening, or a named side of a shell, room bounds or fixture footprint. Horizontal sides run west to east and vertical sides run south to north. Resolve references on every edit. A missing target leaves a warning at the fallback point until repaired. Automatic dimensions, swing conflicts and nearest gaps are derived.
+
+```text
+mark Dimension1 view=Plan style=Dimension at=(1200mm,1450mm) from=(0mm,1100mm) to=(2400mm,1100mm) start=H1 startEdge=West startRatio=0.5 end=P1 endEdge=span endRatio=0.5
+```
+
+Phase 1 supports one level. The header unit controls display preference. Every length still carries its own unit. Use `room` for item membership. Rooms belong directly to the house. Existing `parentRoom` links remain readable for compatibility. Reject new ones. A tap can belong to Kitchen while its physical host is Sink1. Changing one relationship does not rewrite the other.
+
+### Phase 2 visual edits
+
+A room declaration identifies a use and an interior anchor. Optional `label` holds the display name. Workbench saves southwest and northeast corners in `from` and `to`. Both must be present together, inside or on the shell, with the label strictly inside. Clip the dotted area to the physical region containing the label. Adjacent rooms may share edges. Reject overlaps. For older labels without corners, infer a 2400 mm strip centered on the label and divide competing strips at label midpoints. Resizing saves explicit corners. Placement writes only a room declaration. Confirming the enclosure adds only the missing wall segments. Removing a divider keeps all labels. Deleting a label clears references to that room and keeps its contents.
+
+Rebuild polygons from the shell and the union of all measured wall segments. Split intersections for the calculation without changing saved wall IDs. Each physical region contributes area once, even when it contains several labels. Partial walls form a room only when they complete a boundary. Reject overlapping spans and labels on boundaries. The Phase 2 projection uses centerlines. Finished-face areas require assembly thicknesses.
+
+### System relationships
+
+The shell lists the built-in vocabulary version and chosen systems, for example `systems="Systems@1:Electrical:Plumbing"`. An absent list means an empty selection, except for older cold-water sketches. The application rejects unknown versions. The rules for this version live in `backend/systems.py`.
+
+Each `link.ID` appears once on its source. Its value is a quoted JSON object with a service, target ID, property map and optional ordered XYZ points in millimetres at the house level. The ID survives changing either endpoint. The service and direction identify the ports, including peer ports for alarms. The editor derives incoming relationships. Component properties live in `spec` using the same quoted property map format.
+
+```text
+node Switch1 part=Switch at=(2m,1m) link.Control1="{\"service\":\"Lighting control\",\"target\":\"Light1\",\"values\":{\"Mode\":\"Dimmer\"}}"
+node Light1 part=Light at=(3m,1m)
+```
+
+An empty path contributes no length. A logical control link does not establish a power feed. The draft takeoff counts identical segments once per service. Crossings do not join branches. A moved endpoint invalidates the old length until the path is replaced. Older `cold.Sink1=direct` and `cold.Sink1=(7755mm,1160mm)` forms remain readable as sketches without measured height.
 
 When a door or window omits its part, the template must provide an unambiguous default for that kind. Reject unavailable choices. Count by resolved part and dimensions. Catalog selection alone never proves engineering suitability.
 
@@ -162,6 +198,8 @@ property    = ( "width" | "depth" | "height" ), "=", integer, "mm"
 - Resolve materials by role for Properties, schedules, takeoffs and export. Group quantities by class, dimensions and resolved materials. Reopening must use the pinned catalog. A change to a class or its defaults requires a new catalog version.
 - Reject invalid edits without replacing the last valid design. Test two rugs through save, reopen and reset. Check that the second rug’s override does not affect the first. Reject unknown roles, disallowed material IDs and duplicate overrides.
 
+The class editor validates the batch against the current working revision before applying. A new design-specific catalog pin and any newly explicit heights enter undo history together. If a class height changes, existing instances without a height keep their previous height in the text. Old saved revisions resolve their original pins. The revision bundle includes the catalog selected by that revision.
+
 This grammar covers generic fixtures, including furniture and appliances. Shell assemblies, openings and hosted fittings retain their existing catalog references.
 
 ### Geometry and linked records
@@ -172,10 +210,10 @@ Measure opening offset from the host start to the first cut edge. A window occup
 
 Derive room boundaries from finished wall faces, treating openings as part of the room boundary. A room point must lie strictly inside one region. Multiple room points can share one region. Compute its physical area once. Keep each use and ID separate. Moving a point across a partition changes which space has that use. A point on the boundary is ambiguous. Request a corrected point. Do not store a second set of editable room dimensions.
 
-For example, these declarations add a kitchen use to the existing bathroom in the complete example and attach a faucet to the existing sink. Room use alone has no effect on the sink or its location.
+For example, these declarations add a study on unassigned floor in the complete example and attach a faucet to the existing sink. Room use alone has no effect on the sink or its location.
 
 ```text
-room Kitchen2 use=kitchen at=(10600mm,600mm)
+room Study use=study at=(3m,1m) from=(2.5m,0m) to=(3.5m,2m)
 fitting Tap1 part=Faucet host=Sink1
 fitting Trap1 part=Trap host=Sink1
 fitting Aerator1 part=Aerator host=Tap1

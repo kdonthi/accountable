@@ -40,6 +40,31 @@ def catalog(text, pin):
             continue
         if kind != "class":
             raise ValueError(f"Unknown catalog declaration {kind}")
+        if key.lower() in {
+            "wall",
+            "shell",
+            "room",
+            "door",
+            "window",
+            "deck",
+            "roof",
+            "view",
+            "node",
+            "fixture",
+            "fitting",
+            "faucet",
+            "trap",
+            "aerator",
+            "site",
+            "supports",
+            "assumption",
+            "house",
+            "north",
+            "south",
+            "east",
+            "west",
+        }:
+            raise ValueError(f"Reserved item type {key}")
         properties = {}
         for field in fields.split():
             name, value = field.split("=", 1)
@@ -48,6 +73,8 @@ def catalog(text, pin):
             if name in ("width", "depth", "height") and re.fullmatch(
                 "[1-9][0-9]*mm", value
             ):
+                if int(value[:-2]) > (2**53 - 1) // 1000:
+                    raise ValueError("Dimension too large")
                 properties[name] = value
             elif re.fullmatch(r"material\." + ID, name):
                 properties[name] = value.split(",")

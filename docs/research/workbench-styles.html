@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Lucide icons
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2023 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2025.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The MIT License (MIT) (for portions derived from Feather)
+
+Copyright (c) 2013-2023 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<title>Houseform · Workbench visual study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ecece8;color:#222521;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header,footer{max-width:1440px;margin:auto;padding:22px 3vw;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header b{font-size:20px;letter-spacing:-.8px}span.grow{flex:1}button{font:inherit;cursor:pointer;border:none;background:none;color:inherit;padding:10px 15px;border-radius:6px}button[aria-pressed=true]{background:#262923;color:white}
+#board{margin:auto;position:relative}article{width:1260px;height:708px;position:absolute;overflow:hidden;transform-origin:top left;background:var(--bg);color:var(--ink);box-shadow:0 9px 28px #1b28241c;border:1px solid var(--rule);font-size:15px}
+.a{--bg:#faf8f1;--panel:#f2efe6;--ink:#2d302c;--rule:#dcd8cc;--mute:#676960;--accent:#296052;--water:#275dc4;--sel:#bc4e2b;--floor:#f5eddc;--wall:#373b34;--fill:#fffdf7}
+.b{--bg:#151c2b;--panel:#1d2637;--ink:#e7ecf4;--rule:#374254;--mute:#a1afc6;--accent:#c7f07f;--water:#60caff;--sel:#c7f07f;--floor:#202b3c;--wall:#9caac2;--fill:#28374d}
+.c{--bg:#f5f6fa;--panel:#fff;--ink:#262337;--rule:#e1e1ec;--mute:#676479;--accent:#5742b5;--water:#146eb5;--sel:#da552d;--floor:#f0edf7;--wall:#474257;--fill:#fff}
+.row,nav,.bar,.foot,.tools,.pill,.rail div{display:flex;align-items:center;gap:12px}
+i{display:inline-flex}i svg{height:18px;width:18px;stroke-width:1.7}
+.bar{height:64px;padding:0 24px;border-bottom:1px solid var(--rule);background:var(--panel);gap:20px}
+.logo{font-size:22px;font-weight:650;letter-spacing:-1px;gap:8px}.logo i svg{width:25px;height:25px;color:var(--accent)}
+nav{gap:26px;margin-left:88px;font-weight:500;color:var(--mute);height:100%}nav b{height:100%;display:flex;align-items:center;color:var(--accent);border-bottom:3px solid}
+.pill{color:white;background:var(--accent);padding:9px 16px;border-radius:5px;font-weight:600;justify-content:center;gap:7px}.b .pill{color:#142118}
+article.d .grid{grid-template-columns:68px 1fr 290px}.d aside{color:var(--ink)}.d aside .pill{color:white}
+.grid{height:606px;display:grid;grid-template-columns:205px 1fr 290px}
+.rail,aside{background:var(--panel);padding:26px 20px;border-right:1px solid var(--rule)}
+.rail div{height:44px}.rail div i:last-child:not(:first-child){margin-left:auto}.rail .on{color:var(--accent);font-weight:650}.rail .sub{padding-left:29px;font-size:14px;height:35px;color:var(--mute)}
+.sub.selected{color:var(--water);font-weight:600}.sub.selected:before,.route:before{content:'';background:var(--water);width:8px;height:8px;border-radius:50%}
+small,.mono{font:12px ui-monospace,Menlo,monospace;color:var(--mute)}small{display:block;text-transform:uppercase;letter-spacing:1.3px;font-size:11px;font-weight:550;margin:0 0 15px}
+main{position:relative;min-height:0;min-width:0;background-image:radial-gradient(var(--rule) .9px,transparent .9px);background-size:22px 22px}
+.subbar{position:absolute;inset:24px 26px auto;justify-content:space-between;font-weight:600}
+.tools{padding:6px;background:var(--panel);position:absolute;left:50%;bottom:29px;transform:translateX(-50%);border:1px solid var(--rule);border-radius:9px;gap:4px;box-shadow:0 4px 15px #15152410}
+.tools i{padding:11px}.tools i:first-child{background:var(--ink);color:var(--bg);border-radius:5px}
+.plan{width:100%;height:100%;display:block}.plan text{font:13px ui-monospace,Menlo,monospace;fill:var(--mute);stroke:none}.plan .room{font:600 15px Arial;letter-spacing:2px;fill:var(--ink)}
+aside{border-left:1px solid var(--rule);border-right:none;padding:28px 24px}aside h2{display:flex;align-items:center;gap:12px;font-size:24px;letter-spacing:-.8px;margin:26px 0 7px}
+.a h2,.a .logo{font:normal 31px Georgia,serif;letter-spacing:-1px}.a .logo{font-size:25px}
+aside .line{display:flex;justify-content:space-between;align-items:center;height:40px;font-size:14px}hr{border:0;border-top:1px solid var(--rule);margin:24px 0}
+.route{color:var(--water)}.route:before{display:none}.foot{height:36px;border-top:1px solid var(--rule);padding:0 22px;background:var(--panel);font-size:12px;color:var(--mute)}
+.b .grid{grid-template-columns:68px 1fr 282px}.b .rail{padding:24px 0}.b .rail div{font-size:0;justify-content:center;gap:0;height:56px}.b .rail div i:nth-child(2),.b .rail small,.b .rail .sub{display:none}
+.b .rail .on{border-left:3px solid;background:#c7f07f10}.b .tools{bottom:20px}.b .plan,.c .plan{padding:27px 0 13px}.b main{background-size:16px 16px}
+.b .bar{height:54px}.b .grid{height:616px}
+.c .grid{display:block;position:relative}.c main{position:absolute;inset:0 294px 0 0;background-image:none}
+.c .rail{display:none}.c aside{position:absolute;right:14px;top:15px;width:282px;height:576px;border-radius:18px;box-shadow:0 5px 24px #38215c0b;border:1px solid var(--rule)}
+.c .tools{border-radius:28px}.c .tools i:first-child{border-radius:50%;background:var(--accent);color:white}.c .pill{border-radius:24px}
+.c .subbar>.row{background:white;padding:12px 18px;border-radius:24px;border:1px solid var(--rule)}
+.c nav b{border:0;background:#edeafd;height:34px;border-radius:22px;padding:0 15px}
+footer{align-items:start}footer p{margin:0;line-height:1.55;max-width:650px}#swatches{display:flex;gap:14px}#swatches span{font:11px Menlo,monospace}#swatches b{display:block;height:27px;border-radius:4px;margin-bottom:7px;border:1px solid #8883}
+a{color:inherit}details{max-width:1440px;margin:auto;padding:0 3vw 24px;line-height:1.9}summary{cursor:pointer}
+</style>
+<header><b>Houseform</b>Workbench visual study<span class="grow"></span><div id="tabs"><button>A　Studio</button><button>B　Night shift</button><button>C　Gallery</button><button>D　Hybrid</button><button>Compare all</button></div></header>
+<div id="board"></div>
+<template>
+<article>
+<div class="bar"><div class="row logo"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></i> Houseform</div><span style="opacity:.4">/</span>Drift 01 <i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></i>
+<nav>Plan　 3D <b>Systems</b>Compare</nav><span class="grow"></span><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-undo2 lucide-undo-2" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"></path></svg></i> <i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-redo2 lucide-redo-2" aria-hidden="true"><path d="m15 14 5-5-5-5"></path><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"></path></svg></i> <i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-history" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg></i> <div class="pill">Save</div></div>
+<div class="grid"><section class="rail">
+<small>Systems</small><div class="on"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"></path></svg></i> Plumbing <i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></i></div>
+<div class="sub selected">Cold water</div><div class="sub">Hot water</div><div class="sub">Waste</div><div class="sub">Vent</div><hr>
+<div><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></i> Electrical <i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye-off" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"></path><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"></path><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"></path><path d="m2 2 20 20"></path></svg></i></div><div><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-fan" aria-hidden="true"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"></path><path d="M12 12v.01"></path></svg></i> HVAC <i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye-off" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"></path><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"></path><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"></path><path d="m2 2 20 20"></path></svg></i></div><div><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></i> Add system</div>
+</section>
+<main>
+<div class="row subbar"><div class="row"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplet" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg></i> <span class="service">Cold water</span> <i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></i></div><div class="row"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg></i> Layers</div></div>
+<svg class="plan" viewBox="0 0 760 564">
+<defs><pattern id="grain" width="108" height="16" patternUnits="userSpaceOnUse"><path d="M0 0H108M28 0V16" stroke="var(--mute)" opacity=".16" fill="none"/></pattern><pattern id="tile" width="31" height="31" patternUnits="userSpaceOnUse"><path d="M0 31V0H31" fill="none" stroke="var(--mute)" opacity=".27"/></pattern></defs>
+<g stroke="var(--mute)" fill="none" stroke-width="1.3">
+<path d="M55 127H705M55 113V148M705 113V148M49 133l12-12M699 133l12-12"/><rect x="330" y="111" width="100" height="26" fill="var(--bg)" stroke="none"/><text x="380" y="130" text-anchor="middle">4 850 mm</text>
+<path d="M54 153H706V437H54Z" fill="var(--floor)"/><path d="M54 153H463V437H54Z" fill="url(#grain)"/><path d="M463 153H706V437H463Z" fill="url(#tile)"/>
+<g fill="var(--fill)">
+<rect x="54" y="153" width="328" height="79"/><path d="M141 153V232M279 153V232"/><rect x="296" y="163" width="69" height="59" rx="4"/><circle cx="314" cy="180" r="10"/><circle cx="345" cy="180" r="10"/><circle cx="314" cy="206" r="10"/><circle cx="345" cy="206" r="10"/>
+<rect x="384" y="153" width="77" height="79" rx="4"/><path d="M388 225h69"/>
+<rect x="54" y="274" width="100" height="160" rx="4"/><circle cx="181" cy="314" r="21"/><circle cx="181" cy="388" r="21"/>
+<rect x="467" y="154" width="108" height="69"/><rect x="485" y="165" rx="10" width="71" height="42"/><circle cx="520" cy="180" r="3"/>
+<rect x="587" y="153" width="119" height="120"/><path d="M587 153L706 273M706 153L587 273"/><circle cx="647" cy="213" r="6"/>
+<path d="M692 342H648a27 27 0 0 0 0 54H692Z"/><rect x="682" y="337" width="23" height="64" rx="4"/><ellipse cx="651" cy="369" rx="20" ry="17"/>
+</g>
+<path d="M54 437H705V153H54M463 153V291M463 391V437" stroke="var(--wall)" stroke-width="9"/>
+<path d="M463 391H563M463 291A100 100 0 0 1 563 391" stroke-dasharray="5 3"/>
+<path d="M224 437H378M135 153H267" stroke="var(--bg)" stroke-width="11"/><path d="M224 434H378M224 440H378M135 150H267M135 156H267"/>
+<text class="room" x="268" y="357">KITCHEN</text><text class="room" x="502" y="322">BATH</text>
+<rect x="152" y="166" width="113" height="54" rx="7" stroke="var(--sel)" stroke-width="2.5" fill="var(--fill)"/><rect x="160" y="172" width="97" height="41" rx="6"/><circle cx="209" cy="190" r="4"/>
+<path d="M431 433V250H209V218M431 250H644V227M521 250V209M644 250V337" stroke="var(--water)" stroke-width="4"/>
+<g fill="var(--fill)" stroke="var(--water)" stroke-width="3"><circle cx="431" cy="250" r="7"/><circle cx="521" cy="250" r="6"/><circle cx="644" cy="250" r="6"/><circle cx="644" cy="337" r="5"/><circle cx="644" cy="227" r="5"/><circle cx="521" cy="209" r="5"/><circle cx="209" cy="218" r="5"/></g>
+<path d="M209 167V86H116" stroke="var(--sel)"/><text x="112" y="76" style="fill:var(--sel);font-weight:bold">Kitchen sink</text>
+</g></svg>
+<div class="tools"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mouse-pointer2 lucide-mouse-pointer-2" aria-hidden="true"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"></path></svg></i> <i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hand" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg></i> <i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplet" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg></i> <i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-fork" aria-hidden="true"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path><path d="M12 12v3"></path></svg></i> <i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shower-head" aria-hidden="true"><path d="m4 4 2.5 2.5"></path><path d="M13.5 6.5a4.95 4.95 0 0 0-7 7"></path><path d="M15 5 5 15"></path><path d="M14 17v.01"></path><path d="M10 16v.01"></path><path d="M13 13v.01"></path><path d="M16 10v.01"></path><path d="M11 20v.01"></path><path d="M17 14v.01"></path><path d="M20 11v.01"></path></svg></i> <i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-toilet" aria-hidden="true"><path d="M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18"></path><path d="M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8"></path></svg></i> <i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ruler" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path><path d="m14.5 12.5 2-2"></path><path d="m11.5 9.5 2-2"></path><path d="m8.5 6.5 2-2"></path><path d="m17.5 15.5 2-2"></path></svg></i></div>
+</main>
+<aside><div class="row"><b>Properties</b><span class="grow"></span>DSL　 Review</div>
+<hr><h2>Kitchen sink <i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg></i></h2><span style="color:var(--mute)">Kitchen · Fixture</span>
+<hr><small>Connections</small><div class="line route">Cold water <b>Bath tee　›</b></div><div class="line">Hot water <span>Open　›</span></div><div class="line">Waste <span>Open　›</span></div><div style="margin-top:12px" class="pill"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></i> Add connection</div>
+<hr><small>Placement</small><div class="line">West offset <span class="mono">7 330 mm</span></div><div class="line">South offset <span class="mono">1 590 mm</span></div></aside></div>
+<div class="foot"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scan" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></i> Kitchen + bath　 /　 Detail 01<span class="grow"></span>Draft　 ·　 Illustrative layout<span class="grow"></span>−　 125%　 +</div></article>
+</template>
+<footer><p id="note"></p><span class="grow"></span><div id="swatches"></div></footer>
+<details><summary>Design references &amp; scope</summary>
+Static design studies. Use the buttons above to compare. Dimensions and connections are illustrative. No edits are made to a house.<br>
+<a href="https://www.rayon.design/industry/interior-design">Rayon</a> · line weights and textures　
+<a href="https://linear.app/now/how-we-redesigned-the-linear-ui">Linear</a> · hierarchy and alignment　
+<a href="https://concepts.app/en/manual/settings">Concepts</a> · canvas and grid　
+<a href="https://support.shapr3d.com/hc/en-us/articles/7378907587484-Accessing-tools">Shapr3D</a> · contextual tools
+</details>
+<script>
+const board=document.querySelector('#board'), buttons=[...document.querySelectorAll('button')],notes=[
+'<b>A　Studio</b><br>Warm paper, ink walls and a flat explorer. Blue is reserved for water. A thin terracotta edge marks the selected fixture.',
+'<b>B　Night shift</b><br>A compact tool rail gives the plan more width. High contrast favors route tracing. Lime highlights selected objects.',
+'<b>C　Gallery</b><br>Floating controls and a single inspector. More room for the plan, with less context about other systems.',
+'<b>D　Hybrid · Selected direction</b><br>Night shift’s navy canvas and compact tools with Studio’s warm Properties panel, serif heading and spruce action button.',
+'<b>Compare all</b><br>Same selection and route in all four studies. Choose a direction above for a larger view.']
+const views=['a','b','c','d'].map((k,i)=>{
+const el=document.createElement('div')
+el.innerHTML=document.querySelector('template').innerHTML.replaceAll('grain','grain'+k).replaceAll('tile','tile'+k)
+const art=el.firstElementChild;art.className=k
+if(k==='d'){art.classList.add('b');art.querySelector('aside').classList.add('a')}
+if(i)art.querySelector('.service').textContent='Plumbing　/　Cold water'
+board.append(art);return art})
+let active=3
+function draw(index){
+ active=index
+ const all=index===views.length,cols=all&&innerWidth>850?2:1,rows=all?Math.ceil(views.length/cols):1,w=Math.min(innerWidth*.94,all?2100:1350),width=(w-16*(cols-1))/cols,scale=width/1260,h=708*scale
+ board.style.width=w+'px';board.style.height=(rows*h+(rows-1)*16)+'px'
+ views.forEach((art,i)=>{art.hidden=!all&&i!==index;art.style.transform='scale('+scale+')';art.style.left=all?(i%cols)*(width+16)+'px':'0';art.style.top=all?Math.floor(i/cols)*(h+16)+'px':'0'})
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+ document.querySelector('#note').innerHTML=notes[index]
+ document.querySelector('#swatches').innerHTML=all?'':['--bg','--panel','--ink','--accent','--water','--sel'].map(v=>{const panel=index===3&&['--panel','--ink','--accent'].includes(v);const c=getComputedStyle(panel?views[index].querySelector('aside'):views[index]).getPropertyValue(v);return '<span><b style="background:'+c+'"></b>'+c+'</span>'}).join('')
+}
+buttons.forEach((b,i)=>b.onclick=()=>draw(i));onresize=()=>draw(active);draw(active)
+</script></html>

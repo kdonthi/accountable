@@ -1,0 +1,11 @@
+home version=1 template=Studio@1 catalog=Demo@1 units=mm datum="SW finished floor" level=L1
+shell H1 part=HighCube40 lining=InteriorA
+view Plan kind=plan level=L1
+roof R1 assembly=RoofA
+# Illustrative study only. Dimensions and engineering are unverified.
+member RoofLight part=Skylight at=(1200mm,850mm) size=(1600mm,950mm) elevation=2400mm height=120mm host=R1
+member Bulkhead part=Soffit at=(4400mm,1100mm) size=(3000mm,700mm) elevation=2050mm height=350mm host=R1
+member FloorOpening part=Void at=(9100mm,800mm) size=(1300mm,1100mm) elevation=-120mm height=120mm host=H1
+mark LightLabel view=Plan style=Label at=(2000mm,400mm) label="Skylight"
+mark EdgeLabel view=Plan style=Label at=(5900mm,400mm) label="Soffit · 2050 mm"
+mark VoidLabel view=Plan style=Label at=(9750mm,400mm) label="Open below"

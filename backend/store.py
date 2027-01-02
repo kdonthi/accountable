@@ -8,7 +8,8 @@ import sqlalchemy as sa
 from fastapi import HTTPException
 
 from .catalog import ROOT
-from .dsl import parse
+from .dsl import parse, revise
+from .spaces import validate_room_edit
 
 metadata = sa.MetaData()
 houses = sa.Table(
@@ -131,6 +132,14 @@ def state(db, key):
     }
 
 
+def project_edit(house, source):
+    updated = parse(source, house["resources"])
+    rooms = [o for o in updated["objects"] if o["kind"] == "room"]
+    if any("parentRoom" in o["fields"] or "from" not in o["fields"] for o in rooms):
+        validate_room_edit(rooms, parse(house["working"], house["resources"]))
+    return updated
+
+
 def change(db, key, request):
     if request.action == "copy":
         h = get(db, key)
@@ -156,9 +165,24 @@ def change(db, key, request):
         )
     h = get(db, key)
     source, past, future, head = h["working"], h["past"], h["future"], h["head"]
-    if request.action == "apply":
-        parse(request.source, h["resources"])
-        if source != request.source:
+    if request.action == "catalog":
+        updated, resources, _ = revise(source, h["resources"], request.source, key)
+        db.execute(
+            houses.update().where(houses.c.id == key).values(resources=resources)
+        )
+        past, source, future = [*past, source], updated, []
+    elif request.action in ("apply", "approve"):
+        project_edit(h, request.source)
+        if request.action == "approve":
+            if source == request.source or not request.summary.strip():
+                raise ValueError("Review a changed proposal before approval")
+            if revision(db, key, head)["source"] != source:
+                head += 1
+                add_commit(db, key, head, "Manual edits before proposal", source)
+            head += 1
+            add_commit(db, key, head, "Approved · " + request.summary, request.source)
+            past, source, future = [], request.source, []
+        elif source != request.source:
             past, source, future = [*past, source], request.source, []
     elif request.action == "undo" and past:
         past, source, future = past[:-1], past[-1], [*future, source]

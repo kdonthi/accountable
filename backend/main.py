@@ -2,14 +2,15 @@ from contextlib import asynccontextmanager
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from sqlalchemy import select
 
 from . import store
 from .catalog import PIN
-from .dsl import parse
+from .dsl import parse, revise
+from .examples import STUDIES, study
 
 
 @asynccontextmanager
@@ -56,10 +57,16 @@ class Bundle(Input):
 class New(Input):
     name: Name
     bundle: Bundle | None = None
+    example: (
+        Literal["egress", "bearings", "overhead", "references", "alignment", *STUDIES]
+        | None
+    ) = None
 
 
 class Edit(Input):
-    action: Literal["copy", "apply", "undo", "redo", "save", "restore"]
+    action: Literal[
+        "copy", "catalog", "apply", "undo", "redo", "save", "restore", "approve"
+    ]
     base: int = Field(ge=1)
     name: Name | None = None
     source: str = ""
@@ -82,7 +89,18 @@ def library():
 def new(request: New):
     with app.state.engine.begin() as db:
         b = request.bundle
-        if b:
+        if request.example:
+            if b:
+                raise ValueError("Choose an example or import a bundle")
+            source = (
+                study(request.example)
+                if request.example in STUDIES
+                else (store.ROOT / f"{request.example.capitalize()}.home").read_text()
+            )
+            key = store.create(
+                db, request.name, source, summary=f"Open {request.example} study"
+            )
+        elif b:
             for pin in b.fingerprints:
                 if pin not in b.resources:
                     raise ValueError(
@@ -108,6 +126,18 @@ def open_house(key: str):
         return store.state(db, key)
 
 
+@app.post("/api/houses/{key}/preview")
+def preview(key: str, request: Edit):
+    with app.state.engine.connect() as db:
+        h = store.get(db, key)
+        if request.base != h["base"]:
+            raise ValueError("A newer version exists. Reopen the design before applying.")
+        if request.action in ("apply", "approve"):
+            return store.project_edit(h, request.source)
+        _, _, affected = revise(h["working"], h["resources"], request.source, key)
+        return affected
+
+
 @app.post("/api/houses/{key}")
 def edit(key: str, request: Edit):
     with app.state.engine.begin() as db:
@@ -128,12 +158,19 @@ def snapshot(key: str, number: int):
 def export(key: str, number: int):
     with app.state.engine.connect() as db:
         h = store.get(db, key)
+        source = store.revision(db, key, number)["source"]
+        header = parse(source, h["resources"])["header"]
+        resources = {
+            k: v
+            for k, v in h["resources"].items()
+            if not v.startswith("catalog ") or k == header["catalog"]
+        }
         return Bundle(
             version=1,
             house=key,
             revision=number,
             name=h["name"],
-            source=store.revision(db, key, number)["source"],
-            resources=h["resources"],
-            fingerprints=store.fingerprints(h["resources"]),
+            source=source,
+            resources=resources,
+            fingerprints=store.fingerprints(resources),
         )

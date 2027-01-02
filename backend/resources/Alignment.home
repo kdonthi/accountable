@@ -1,0 +1,13 @@
+home version=1 template=Studio@1 catalog=Demo@1 units=mm datum="SW finished floor" level=L1
+shell H1 part=HighCube40 lining=InteriorA
+view Plan kind=plan level=L1
+roof R1 assembly=RoofA
+# Illustrative study only. Dimensions and engineering are unverified.
+axis LeftGrid plan=Plan direction=Vertical offset=2800mm label="1"
+axis RightGrid plan=Plan direction=Vertical offset=9000mm label="2"
+axis CenterGrid plan=Plan direction=Horizontal offset=1100mm label="B"
+member FixedPost part=Column shape=Square at=(2650mm,950mm) size=(300mm,300mm) elevation=0mm height=2200mm
+member MovePost part=Column shape=Square at=(7850mm,950mm) size=(300mm,300mm) elevation=0mm height=2200mm
+view CheckCut kind=section plan=Plan label="C" direction=West offset=5600mm
+mark Target view=Plan style=Label at=(9000mm,450mm) label="Move post to 2 / B"
+mark Aligned view=Plan style=Label at=(2800mm,450mm) label="Aligned · 1 / B"

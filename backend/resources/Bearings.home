@@ -1,0 +1,13 @@
+home version=1 template=Studio@1 catalog=Demo@1 units=mm datum="SW finished floor" level=L1
+shell H1 part=HighCube40 lining=InteriorA
+view Plan kind=plan level=L1
+roof R1 assembly=RoofA
+# Illustrative study only. Dimensions and engineering are unverified.
+member PadWest part=Support at=(2400mm,800mm) size=(600mm,600mm) elevation=-450mm height=450mm seat=(300mm,300mm)
+member PadEast part=Support at=(8800mm,800mm) size=(600mm,600mm) elevation=-450mm height=450mm seat=(300mm,300mm)
+member SquarePost part=Column shape=Square at=(2550mm,950mm) size=(300mm,300mm) elevation=0mm height=2100mm seat=(150mm,150mm) host=PadWest
+member RoundPost part=Column shape=Round at=(8950mm,950mm) size=(300mm,300mm) elevation=0mm height=2100mm seat=(150mm,150mm) host=PadEast
+member Header part=Beam at=(2550mm,1000mm) size=(6700mm,200mm) elevation=2100mm height=300mm seat=(150mm,100mm) host=SquarePost seatEnd=(6550mm,100mm) endHost=RoundPost
+mark WestLabel view=Plan style=Label at=(2700mm,430mm) label="Square post"
+mark EastLabel view=Plan style=Label at=(9100mm,430mm) label="Round post"
+mark BeamLabel view=Plan style=Label at=(5900mm,1700mm) label="Beam · two bearings"

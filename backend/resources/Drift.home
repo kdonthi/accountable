@@ -8,7 +8,7 @@ roof R1 assembly=RoofA
 wall P1 from=(9560mm,0mm) to=(9560mm,2200mm) part=PartitionA
 room Sleep use=sleep at=(1200mm,1040mm)
 room Living use=living at=(4800mm,390mm)
-room Kitchen use=kitchen parentRoom=Living at=(8400mm,900mm)
+room Kitchen use=kitchen at=(8400mm,900mm)
 room Bath use=bath at=(10600mm,930mm)
 
 window W1 wall=South offset=3150mm width=1450mm height=1000mm sill=850mm
@@ -40,3 +40,5 @@ fixture Plant2 part=Plant room=Living at=(5870mm,1670mm) size=(460mm,460mm)
 fixture Bar1 part=Table room=Kitchen at=(6770mm,690mm) size=(330mm,880mm)
 fixture Seat1 part=Stool room=Kitchen at=(7240mm,1170mm) size=(320mm,320mm)
 fixture Seat2 part=Stool room=Kitchen at=(7240mm,720mm) size=(320mm,320mm)
+node Node1 part=Inlet at=(9640mm,200mm) cold.Node10=direct
+node Node10 part=Tee at=(9640mm,1160mm) cold.Sink1=(7755mm,1160mm) cold.WC1=(10160mm,1160mm)

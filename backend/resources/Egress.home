@@ -1,0 +1,28 @@
+home version=1 template=Studio@1 catalog=Demo@1 units=mm datum="SW finished floor" level=L1
+shell H1 part=HighCube40 lining=InteriorA
+view Plan kind=plan level=L1
+roof Roof1 assembly=RoofA
+# A05 · Single-container design study. Illustrative geometry, no surveyed site.
+wall Divider from=(9000mm,0mm) to=(9000mm,2200mm) part=PartitionA
+room Sleep use=Sleep at=(1320mm,1700mm) from=(0mm,0mm) to=(2750mm,2200mm)
+room Living use=Living at=(3550mm,1870mm) from=(2750mm,0mm) to=(5300mm,2200mm)
+room Kitchen use=Kitchen at=(6160mm,1190mm) from=(5300mm,0mm) to=(9000mm,2200mm)
+room Bath use=Bath at=(11120mm,780mm) from=(9000mm,0mm) to=(11800mm,2200mm)
+door Entry wall=South offset=4250mm width=900mm height=2100mm hinge=start swing=left
+door Inside wall=Divider offset=120mm width=770mm height=2050mm hinge=start swing=left
+fixture Bed1 part=Bed room=Sleep at=(120mm,120mm) size=(1940mm,1070mm)
+fixture Sofa1 part=Sofa room=Living at=(2820mm,90mm) size=(1350mm,710mm)
+fixture Sink1 part=Sink room=Kitchen at=(5600mm,1600mm) size=(800mm,600mm)
+fixture Worktop part=Cabinet room=Kitchen at=(6400mm,1600mm) size=(1300mm,600mm)
+fixture Hob1 part=Hob room=Kitchen at=(7700mm,1600mm) size=(620mm,600mm)
+fixture WC1 part=Toilet room=Bath at=(9480mm,1500mm) size=(440mm,700mm)
+fixture Shower1 part=Shower room=Bath at=(10900mm,1300mm) size=(900mm,900mm)
+
+# Interior travel is measured to the midpoint of Entry. The outside leg is schematic.
+mark FromSleep view=Plan style=Flow route=egress label="Sleep" from=(2350mm,1140mm) at=(4700mm,1140mm) to=(4700mm,0mm) end=Entry endEdge=span endRatio=0.5
+mark FromBath view=Plan style=Flow route=egress label="Bath" from=(10500mm,505mm) at=(4700mm,505mm) to=(4700mm,0mm) end=Entry endEdge=span endRatio=0.5
+mark Outside view=Plan style=Flow route=evacuation label="Meeting point · proposed" from=(4700mm,0mm) at=(4700mm,-1650mm) to=(1350mm,-1650mm) start=Entry startEdge=span startRatio=0.5
+mark ExitNote view=Plan style=Callout label="Main exit" at=(5900mm,-490mm) from=(5150mm,0mm) start=Entry startEdge=span startRatio=1
+mark BathNote view=Plan style=Callout label="Bath door" at=(10050mm,-510mm) from=(9000mm,120mm) start=Inside startEdge=span startRatio=0
+assumption Interior text="A05 · This study assumes one exterior door. Verify clear widths, door operation, unobstructed travel and sleeping-area escape. No secondary exit has been established."
+assumption Exterior text="The outdoor route and meeting point are illustrative. Confirm the landing, grade, hazards and assembly location against the actual site before use."

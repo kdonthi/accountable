@@ -26,7 +26,7 @@ def test_exact_units_and_model(library):
     model = parse(b["source"], b["resources"])
     items = {o["id"]: o for o in model["objects"]}
     assert items["Tap1"]["fields"] == dict(part="Faucet", host="Sink1", room="Kitchen")
-    assert items["Kitchen"]["fields"]["parentRoom"] == "Living"
+    assert "parentRoom" not in items["Kitchen"]["fields"]
     assert items["KitchenView"]["fields"]["room"] == "Kitchen"
     assert (
         model["materials"][items["Rug1"]["materials"]["material.surface"]] == "Cotton"
@@ -38,6 +38,8 @@ def test_exact_units_and_model(library):
     "line",
     [
         "room Kitchen use=kitchen at=(5mm,5mm)",
+        "room Study use=study parentRoom=Kitchen at=(3m,1m)",
+        "room Study use=study at=(8400mm,500mm)",
         "room R2 use=study parentRoom=R2 at=(5mm,5mm)",
         "fitting Tap2 part=Faucet host=Missing",
         "fitting Loop part=Tap host=Loop",
@@ -93,7 +95,10 @@ def test_export_after_restart_and_import_without_defaults(
     saved = library.post(
         url, json=dict(action="save", base=2, summary="Link site")
     ).json()
-    assert saved["model"]["gaps"] == ["Lot · Missing Survey@3 for site"]
+    assert saved["model"]["gaps"] == [
+        "Lot · Missing Survey@3 for site",
+        *parse(b["source"], b["resources"])["gaps"],
+    ]
     bundle = library.get(url + "/revisions/2/export").json()
     engine = store.initialize(store.database_path())
     with engine.connect() as db:
@@ -147,3 +152,17 @@ def test_restart_and_restore_window_in_copy(tmp_path, monkeypatch):
         assert restored["head"] == 3 and restored["model"] == before["model"]
         assert client.get(url + "/revisions/2/export").json() == bundle
         assert client.get(original).json() == before
+
+
+def test_object_name_and_preview_preserve_identity(library):
+    key = library.get("/api/houses").json()[0]["id"]
+    url = f"/api/houses/{key}"
+    before = library.get(url).json()
+    source = before["working"].replace("fixture Sink1 ", 'fixture Sink1 name="Prep sink" ')
+    body = dict(action="apply", base=before["base"], source=source)
+    preview = library.post(url + "/preview", json=body).json()
+    assert library.get(url).json() == before
+    sink = next(o for o in preview["objects"] if o["id"] == "Sink1")
+    assert sink["fields"]["name"] == "Prep sink"
+    assert preview["systems"]["links"] == before["model"]["systems"]["links"]
+    assert library.post(url, json=body).json()["model"] == preview

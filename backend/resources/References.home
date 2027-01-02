@@ -1,0 +1,17 @@
+home version=1 template=Studio@1 catalog=Demo@1 units=mm datum="SW finished floor" level=L1
+shell H1 part=HighCube40 lining=InteriorA
+view Plan kind=plan level=L1
+roof R1 assembly=RoofA
+# Illustrative study only. Dimensions and engineering are unverified.
+axis WestGrid plan=Plan direction=Vertical offset=2100mm label="1"
+axis EastGrid plan=Plan direction=Vertical offset=9700mm label="2"
+axis CenterGrid plan=Plan direction=Horizontal offset=1100mm label="B"
+view LivingCut kind=section plan=Plan label="A" direction=East offset=4600mm
+view FrontElevation kind=elevation plan=Plan label="E1" direction=North offset=0mm
+wall Partition from=(9700mm,0mm) to=(9700mm,2200mm) part=PartitionA
+window W1 wall=North offset=3150mm width=1800mm height=1000mm sill=850mm
+door Front wall=South offset=7100mm width=900mm height=2100mm hinge=start swing=left
+door BathDoor wall=Partition offset=250mm width=800mm height=2050mm hinge=start swing=left
+fixture Sofa1 part=Sofa at=(850mm,1350mm) size=(2300mm,800mm)
+fixture Counter part=Cabinet at=(6200mm,1500mm) size=(3000mm,650mm)
+fixture BathSink part=Vanity at=(10800mm,1400mm) size=(900mm,600mm)

@@ -1,0 +1,401 @@
+.systemsSide,
+.networkBottom,
+.systemGallery,
+.networkProperties details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.systemsSide {
+  width: 72px;
+  background: var(--chrome);
+  color: var(--bright);
+  padding: 20px 0;
+  overflow: auto;
+  border-right: 1px solid var(--edge);
+  gap: 4px;
+}
+.systemsSide .row {
+  gap: 0;
+}
+.systemsSide button {
+  padding: 0;
+  height: 50px;
+  border-radius: 0;
+}
+.systemsSide .systemName {
+  flex: 1;
+}
+.systemsSide .row > button[aria-label] {
+  width: 24px;
+  color: var(--soft);
+}
+.systemsSide .row > button[aria-label] svg {
+  width: 14px;
+}
+.systemsSide .row:has(.systemName[aria-pressed='true']) {
+  box-shadow: inset 3px 0 var(--lime);
+  background: #ffffff09;
+  color: var(--lime);
+}
+.systemsSide .primary {
+  background: transparent;
+  color: inherit;
+}
+.systemsSide button:hover,
+.paper .systemGallery button:hover {
+  background: var(--edge);
+}
+.trade {
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  width: 32px;
+  height: 32px;
+  background: color-mix(in srgb, var(--accent) 10%, white);
+  color: var(--accent);
+}
+.systemsSide .trade,
+.networkTop .trade {
+  background: none;
+  color: inherit;
+}
+.networkTop .row > button {
+  padding: 0 7px;
+}
+.networkTop .row > button[aria-pressed='true'] {
+  color: var(--lime);
+  background: var(--chrome);
+}
+.systemsBoard {
+  padding: 16px;
+  overflow: hidden;
+}
+.networkTop > .row,
+.networkBottom > .row,
+.relations.row {
+  flex-wrap: wrap;
+}
+.networkTop > small {
+  display: block;
+  margin-top: 8px;
+}
+.networkTop select {
+  width: auto;
+  max-width: 100%;
+  font-family: inherit;
+  color: inherit;
+  padding: 6px;
+  font-weight: 700;
+}
+.networkDrawing {
+  min-height: 0;
+  overflow: hidden;
+}
+.networkDrawing [role='button'] {
+  cursor: pointer;
+}
+.networkDrawing.placing * {
+  cursor: crosshair !important;
+}
+.networkDrawing [data-underlay] {
+  pointer-events: none;
+}
+.networkBottom {
+  min-width: 0;
+  align-items: center;
+}
+.relations button,
+.nodeTools button {
+  min-height: 30px;
+  height: auto;
+  white-space: normal;
+  padding: 6px 9px;
+  font-size: 12px;
+}
+#serviceLinks h3,
+.networkProperties h3 {
+  font: 600 11px var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.networkProperties .relationRow {
+  background: var(--paper);
+}
+.browseLinks {
+  anchor-name: --browse-links;
+}
+#serviceLinks {
+  position-anchor: --browse-links;
+  position-area: top center;
+  margin: auto auto 8px;
+  width: min(330px, 90vw);
+  max-height: min(46vh, 400px);
+  border: 1px solid var(--paper);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 6px 26px #073b4c28;
+  color: var(--ink);
+}
+#serviceLinks h3 {
+  margin: 8px;
+}
+#serviceLinks button {
+  width: 100%;
+  justify-content: start;
+  text-align: left;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#serviceLinks .linkChoice {
+  padding-left: 26px;
+  font-weight: 500;
+}
+#serviceLinks button:hover {
+  background: var(--paper);
+}
+#serviceLinks button b,
+.networkProperties .verb {
+  color: var(--accent);
+}
+.networkBottom button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.networkBottom > .row {
+  justify-content: center;
+  gap: 5px;
+}
+.networkBottom .nodeTools {
+  gap: 2px;
+}
+.nodeTools button {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+}
+.nodeTools button svg:not(.plan) {
+  width: 21px;
+  height: 21px;
+}
+.nodeTools button[aria-pressed='true'] {
+  background: var(--accent);
+  color: white;
+}
+.nodeTools button:is(:hover, :focus-visible)::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  background: var(--ink);
+  color: white;
+  white-space: nowrap;
+  border-radius: 6px;
+  padding: 6px 9px;
+  pointer-events: none;
+  z-index: 3;
+}
+.nodeTools button:first-child::after {
+  left: 0;
+}
+.nodeTools button:last-child::after {
+  right: 0;
+}
+.systemsBoard .accent {
+  background: var(--lime);
+  color: var(--canvas);
+}
+.networkProperties .accent {
+  background: var(--green);
+  color: white;
+}
+.networkProperties h2,
+.networkProperties h3 {
+  margin: 4px 0;
+}
+.networkProperties .fields input,
+.networkProperties .fields select {
+  width: 100%;
+  min-width: 0;
+}
+.networkProperties .fields .row {
+  gap: 4px;
+}
+.networkProperties .row input {
+  padding: 5px;
+}
+.networkProperties .fields button {
+  height: auto;
+  min-height: 35px;
+  white-space: normal;
+}
+.networkProperties details summary {
+  background: var(--paper);
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.networkProperties details .relationRow {
+  background: white;
+}
+.networkProperties .relationRow {
+  width: 100%;
+  justify-content: start;
+  font-size: 13px;
+}
+.networkProperties .relationRow:hover {
+  background: #e3f6f1;
+}
+.networkProperties .focusBend {
+  outline: 2px solid var(--green);
+  border-radius: 8px;
+}
+.systemGallery {
+  overflow: auto;
+  padding: 18px;
+}
+.systemGallery > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.systemGallery > div button {
+  flex-direction: column;
+  align-items: start;
+  text-align: left;
+  height: auto;
+  padding: 15px;
+  white-space: normal;
+  background: var(--chrome);
+  border: 1px solid var(--edge);
+}
+@media (max-width: 1150px) {
+  .networkProperties {
+    width: 246px;
+  }
+  .systemsBoard {
+    padding: 10px;
+  }
+  .networkTop .strip button {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 850px) {
+  .workspace:has(.systemsSide) {
+    flex-direction: column;
+    overflow: auto;
+  }
+  .systemsSide,
+  .networkProperties {
+    width: 100%;
+    flex: none;
+  }
+  .systemsBoard {
+    min-height: 660px;
+  }
+  .systemsSide {
+    flex-direction: row;
+    padding: 4px;
+    align-items: center;
+  }
+  .systemsSide > * {
+    flex: 0 0 72px;
+  }
+}
+
+.systemsBoard .networkTop .strip button {
+  flex: none;
+  padding: 0 10px;
+}
+.systemsBoard .networkTop .strip {
+  flex: initial;
+}
+.networkProperties .fields > fieldset {
+  gap: 10px;
+}
+.networkProperties .serviceGroup button {
+  width: 100%;
+  background: transparent;
+  font-weight: 500;
+  font-size: 14px;
+  text-align: right;
+  padding-inline: 0;
+}
+.networkProperties .serviceGroup button:hover {
+  background: var(--paper);
+}
+.networkProperties .serviceGroup button span {
+  margin-right: auto;
+  text-align: left;
+  max-width: 47%;
+  flex-shrink: 0;
+}
+.networkProperties .serviceGroup .relationRow {
+  color: #275dc4;
+}
+.networkProperties .serviceGroup {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.networkProperties .serviceGroup b {
+  min-width: 0;
+}
+.networkProperties details {
+  padding: 0;
+  background: transparent;
+}
+.networkProperties details summary {
+  margin-bottom: 4px;
+}
+
+.systemsSide button,
+.networkProperties button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 36px;
+  height: auto;
+}
+
+.systemsSide .row button[aria-label] {
+  flex-shrink: 0;
+}
+.networkProperties select {
+  font-family: inherit;
+  text-transform: none;
+}
+.networkProperties .row > button {
+  flex-shrink: 1;
+}
+.networkProperties .row input {
+  flex: 1;
+}
+.networkProperties nav button {
+  flex: 1 0 auto;
+  white-space: nowrap;
+}
+
+.relationshipAction {
+  position: relative;
+}
+.relationshipAction button {
+  width: 100%;
+}
+.relationshipAction [role='tooltip'] {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  width: 220px;
+  padding: 10px 12px;
+  background: var(--ink);
+  color: white;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.4;
+  z-index: 2;
+  pointer-events: none;
+}
+.relationshipAction:not(:hover, :focus-visible) [role='tooltip'] {
+  display: none;
+}

@@ -11,7 +11,7 @@ The [housing document](mockups/workbench.html) exports a [single-level subset fo
 | Concept | Question | Example | Store once |
 | --- | --- | --- | --- |
 | [House](research/entities.html#house) | What are we designing? | Cypress 40 | Identity, revision, units, coordinate system, levels, site, scope and versioned resources |
-| [Room](research/entities.html#rooms) | What happens here? | Kitchen | ID, name or use, level and position of its label |
+| [Room](research/entities.html#rooms) | What happens here? | Kitchen | ID, name or use, level, label position and dotted boundary |
 | [View](research/entities.html#views) | What do I want to see? | Water supply | ID, projection, extent, selection rules and drawing settings |
 | [Item](research/entities.html#items) | Which particular thing is this? | Sink-01 | ID, type reference, placement, host, choices and relationships |
 | [Material](research/entities.html#materials) | What is it made of? | Stainless steel | ID, name, specification and source revision |
@@ -60,7 +60,8 @@ type House struct {
 ```go
 type Room struct {
     ID    RoomID   `json:"id"`
-    ParentRoom RoomID `json:"parentRoom,omitempty"`
+    From *[2]int64 `json:"from,omitempty"`
+    To   *[2]int64 `json:"to,omitempty"`
     Use   string   `json:"use"` // e.g. Kitchen
     Label string   `json:"label,omitempty"` // defaults to Use
     Level string   `json:"level"`
@@ -68,7 +69,7 @@ type Room struct {
 }
 ```
 
-**View** holds instructions for producing a drawing or table. Within each list, match any ID. Across populated filters, require all conditions. An omitted filter imposes no restriction. A room filter includes its nested rooms and their items. Use geometry for surrounding context. Shared open spaces can make two room views overlap.
+**View** holds instructions for producing a drawing or table. Within each list, match any ID. Across populated filters, require all conditions. An omitted filter imposes no restriction. A room filter includes its assigned items. Use geometry for surrounding context. Shared open spaces can make two room views overlap.
 
 ```go
 type View struct {
@@ -142,13 +143,11 @@ A project can begin without a parcel. Track unresolved survey, utility, structur
 
 ## Rooms
 
-Use **Add room** anywhere. Kitchen and Living can share the same open floor. The label identifies the use. Finished wall faces determine enclosed area. Count the shared area once. Without an explicit division, kitchen-only square footage is unknown.
+Use **Add room** on empty floor. Kitchen and Living can share the same open floor. The label identifies the use. Finished wall faces determine enclosed area. Count the shared area once. Without an explicit division, kitchen-only square footage is unknown.
 
 When a wall would close a room, preview the split and ask the user to choose or confirm the room use. This also applies to one partition spanning an existing shell. Removing the partition preserves the labels. See the [room interaction](spec.md#room-and-object-catalog).
 
-**Rooms are folders. Items are leaves.** Each room or item stores one optional `parentRoom` ID. Omit it for direct house membership. Reject missing parents, self-parenting and loops. A physical host stays a separate link. A shared partition can stay at the house level and appear in multiple views.
-
-In the [editor](mockups/workbench.html), the example sink belongs to Kitchen and Kitchen belongs to Living. Following parents gives the Eraser-style inner-to-outer group path. Display it as **House → Living → Kitchen → Sink**. Drag a row onto a room or change **Parent room**. Moving a branch preserves all coordinates. Dragging a label in the drawing changes only its position. Removing a room promotes its direct children one level. Earlier saves without parents start at house level.
+Rooms belong directly to the house. Dotted areas can meet without overlapping. They identify different uses and contribute no wall quantities. An item can belong to one room and have a separate physical host. For example, **House → Kitchen → Sink**. Removing Kitchen keeps the sink in place and clears its room assignment.
 
 ## Items
 
